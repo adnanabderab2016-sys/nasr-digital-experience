@@ -21930,6 +21930,7 @@ table[data-block-diff-cell-selection="left"] .left-side-diff-cell, table[data-bl
 }
 
 /* Focused repairs for the observed repository popups. */
+.markdown-body .highlight pre { white-space: pre; }
 .Box_6__yyTyGl { position: relative; }
 .site-import-code-popover,
 .site-import-branch-popover {

@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  staticData: { importedDocument: { html: { "lang": "en", "data-color-mode": "auto", "data-light-theme": "light", "data-dark-theme": "dark" }, body: { "className": "page-responsive", "data-site-import-popup-incomplete": "document-menu-ownership", "style": { overflowWrap: "break-word" } } } },
+  staticData: { importedDocument: { html: { "lang": "en", "data-color-mode": "auto", "data-light-theme": "light", "data-dark-theme": "dark" }, body: { "className": "page-responsive", "style": { overflowWrap: "break-word" } } } },
   component: Index,
 });
 
@@ -1942,8 +1942,7 @@ function Index() {
                                                             </a>
                                                           </div>
                                                           <div className="highlight position-relative overflow-auto" dir="auto">
-                                                            <pre>bun install --frozen-lockfile
-      bun run dev</pre>
+                                                            <pre>{"bun install --frozen-lockfile\nbun run dev"}</pre>
                                                             <div className="zeroclipboard-container">
                                                               <div data-ce="clipboard-copy" className={"ClipboardButton btn btn-invisible m-2 p-0 d-flex \x66lex-justify-center \x66lex-items-center"} aria-label="Copy code to clipboard" tabIndex={0} role="button" {...({ value: "bun install --frozen-lockfile\nbun run dev" } as any)}><svg className="octicon octicon-copy" aria-hidden="true" height="16" viewBox="0 0 16 16" width="16" {...({ version: "1.1" } as any)}>{"\n    "}<path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z" /><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z" />{"\n"}</svg><svg className="octicon octicon-check color-fg-success d-none" aria-hidden="true" height="16" viewBox="0 0 16 16" width="16" {...({ version: "1.1" } as any)}>{"\n    "}<path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z" />{"\n"}</svg></div>
                                                             </div>
