@@ -10,33 +10,1033 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AddressesRouteImport } from './routes/addresses'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as BarcodeRouteImport } from './routes/barcode'
+import { Route as CartRouteImport } from './routes/cart'
+import { Route as CatalogRouteImport } from './routes/catalog'
+import { Route as CategoriesRouteImport } from './routes/categories'
+import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as CollectionsRouteImport } from './routes/collections'
+import { Route as CompareRouteImport } from './routes/compare'
+import { Route as FinanceRouteImport } from './routes/finance'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as HelpRouteImport } from './routes/help'
+import { Route as InvoicesRouteImport } from './routes/invoices'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as MyDevicesRouteImport } from './routes/my-devices'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as OffersRouteImport } from './routes/offers'
+import { Route as OfflineRouteImport } from './routes/offline'
+import { Route as OrdersRouteImport } from './routes/orders'
+import { Route as PaymentsRouteImport } from './routes/payments'
+import { Route as ProductsRouteImport } from './routes/products'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as QuotesRouteImport } from './routes/quotes'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as ReorderRouteImport } from './routes/reorder'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ReturnsRouteImport } from './routes/returns'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as ServiceCasesRouteImport } from './routes/service-cases'
+import { Route as ShoppingListsRouteImport } from './routes/shopping-lists'
+import { Route as StatementRouteImport } from './routes/statement'
+import { Route as StoreRouteImport } from './routes/store'
+import { Route as WishlistRouteImport } from './routes/wishlist'
+import { Route as AccountPasswordRouteImport } from './routes/account.password'
+import { Route as AdminAiRouteImport } from './routes/admin_.ai'
+import { Route as AdminArchitectureRouteImport } from './routes/admin_.architecture'
+import { Route as AdminAuditRouteImport } from './routes/admin_.audit'
+import { Route as AdminCategoriesRouteImport } from './routes/admin_.categories'
+import { Route as AdminCustomersRouteImport } from './routes/admin_.customers'
+import { Route as AdminDataRouteImport } from './routes/admin_.data'
+import { Route as AdminDevicesRouteImport } from './routes/admin_.devices'
+import { Route as AdminEngineStatusRouteImport } from './routes/admin_.engine-status'
+import { Route as AdminErrorLogRouteImport } from './routes/admin_.error-log'
+import { Route as AdminExportsRouteImport } from './routes/admin_.exports'
+import { Route as AdminFinanceRouteImport } from './routes/admin_.finance'
+import { Route as AdminIntelligenceRouteImport } from './routes/admin_.intelligence'
+import { Route as AdminInventoryTransfersRouteImport } from './routes/admin_.inventory-transfers'
+import { Route as AdminNotificationsRouteImport } from './routes/admin_.notifications'
+import { Route as AdminOffersRouteImport } from './routes/admin_.offers'
+import { Route as AdminOperationsRouteImport } from './routes/admin_.operations'
+import { Route as AdminOrdersRouteImport } from './routes/admin_.orders'
+import { Route as AdminPricingRouteImport } from './routes/admin_.pricing'
+import { Route as AdminProductsRouteImport } from './routes/admin_.products'
+import { Route as AdminPurchaseOrdersRouteImport } from './routes/admin_.purchase-orders'
+import { Route as AdminQuotesRouteImport } from './routes/admin_.quotes'
+import { Route as AdminReportsRouteImport } from './routes/admin_.reports'
+import { Route as AdminServiceDeskRouteImport } from './routes/admin_.service-desk'
+import { Route as AdminSettingsRouteImport } from './routes/admin_.settings'
+import { Route as AdminStockCountRouteImport } from './routes/admin_.stock-count'
+import { Route as AdminSuppliersRouteImport } from './routes/admin_.suppliers'
+import { Route as AdminSystemHealthRouteImport } from './routes/admin_.system-health'
+import { Route as AdminTasksRouteImport } from './routes/admin_.tasks'
+import { Route as ApiStatementPdfRouteImport } from './routes/api.statement-pdf'
+import { Route as CategorySlugRouteImport } from './routes/category.$slug'
+import { Route as CompanyAcceptInvitationRouteImport } from './routes/company.accept-invitation'
+import { Route as CompanyContactsRouteImport } from './routes/company.contacts'
+import { Route as CompanyMembersRouteImport } from './routes/company.members'
+import { Route as InviteTokenRouteImport } from './routes/invite.$token'
+import { Route as OrdersIndexRouteImport } from './routes/orders.index'
+import { Route as OrdersIdRouteImport } from './routes/orders.$id'
+import { Route as ProductIdRouteImport } from './routes/product.$id'
+import { Route as SearchAdvancedRouteImport } from './routes/search.advanced'
+import { Route as ApiInvoicePdfInvoiceIdRouteImport } from './routes/api.invoice-pdf.$invoiceId'
+import { Route as CustomerActivateTokenRouteImport } from './routes/customer.activate.$token'
+import { Route as StaffActivateTokenRouteImport } from './routes/staff.activate.$token'
+import { Route as CategorySlugSubcategorySubcategorySlugRouteImport } from './routes/category.$slug.subcategory.$subcategorySlug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AddressesRoute = AddressesRouteImport.update({
+  id: '/addresses',
+  path: '/addresses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssistantRoute = AssistantRouteImport.update({
+  id: '/assistant',
+  path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BarcodeRoute = BarcodeRouteImport.update({
+  id: '/barcode',
+  path: '/barcode',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CatalogRoute = CatalogRouteImport.update({
+  id: '/catalog',
+  path: '/catalog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoriesRoute = CategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CollectionsRoute = CollectionsRouteImport.update({
+  id: '/collections',
+  path: '/collections',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinanceRoute = FinanceRouteImport.update({
+  id: '/finance',
+  path: '/finance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InvoicesRoute = InvoicesRouteImport.update({
+  id: '/invoices',
+  path: '/invoices',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyDevicesRoute = MyDevicesRouteImport.update({
+  id: '/my-devices',
+  path: '/my-devices',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OffersRoute = OffersRouteImport.update({
+  id: '/offers',
+  path: '/offers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfflineRoute = OfflineRouteImport.update({
+  id: '/offline',
+  path: '/offline',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrdersRoute = OrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaymentsRoute = PaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsRoute = ProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuotesRoute = QuotesRouteImport.update({
+  id: '/quotes',
+  path: '/quotes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReorderRoute = ReorderRouteImport.update({
+  id: '/reorder',
+  path: '/reorder',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReturnsRoute = ReturnsRouteImport.update({
+  id: '/returns',
+  path: '/returns',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceCasesRoute = ServiceCasesRouteImport.update({
+  id: '/service-cases',
+  path: '/service-cases',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShoppingListsRoute = ShoppingListsRouteImport.update({
+  id: '/shopping-lists',
+  path: '/shopping-lists',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StatementRoute = StatementRouteImport.update({
+  id: '/statement',
+  path: '/statement',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoreRoute = StoreRouteImport.update({
+  id: '/store',
+  path: '/store',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WishlistRoute = WishlistRouteImport.update({
+  id: '/wishlist',
+  path: '/wishlist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountPasswordRoute = AccountPasswordRouteImport.update({
+  id: '/account/password',
+  path: '/account/password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminAiRoute = AdminAiRouteImport.update({
+  id: '/admin_/ai',
+  path: '/admin/ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminArchitectureRoute = AdminArchitectureRouteImport.update({
+  id: '/admin_/architecture',
+  path: '/admin/architecture',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminAuditRoute = AdminAuditRouteImport.update({
+  id: '/admin_/audit',
+  path: '/admin/audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminCategoriesRoute = AdminCategoriesRouteImport.update({
+  id: '/admin_/categories',
+  path: '/admin/categories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminCustomersRoute = AdminCustomersRouteImport.update({
+  id: '/admin_/customers',
+  path: '/admin/customers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminDataRoute = AdminDataRouteImport.update({
+  id: '/admin_/data',
+  path: '/admin/data',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminDevicesRoute = AdminDevicesRouteImport.update({
+  id: '/admin_/devices',
+  path: '/admin/devices',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminEngineStatusRoute = AdminEngineStatusRouteImport.update({
+  id: '/admin_/engine-status',
+  path: '/admin/engine-status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminErrorLogRoute = AdminErrorLogRouteImport.update({
+  id: '/admin_/error-log',
+  path: '/admin/error-log',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminExportsRoute = AdminExportsRouteImport.update({
+  id: '/admin_/exports',
+  path: '/admin/exports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminFinanceRoute = AdminFinanceRouteImport.update({
+  id: '/admin_/finance',
+  path: '/admin/finance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIntelligenceRoute = AdminIntelligenceRouteImport.update({
+  id: '/admin_/intelligence',
+  path: '/admin/intelligence',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminInventoryTransfersRoute = AdminInventoryTransfersRouteImport.update({
+  id: '/admin_/inventory-transfers',
+  path: '/admin/inventory-transfers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminNotificationsRoute = AdminNotificationsRouteImport.update({
+  id: '/admin_/notifications',
+  path: '/admin/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminOffersRoute = AdminOffersRouteImport.update({
+  id: '/admin_/offers',
+  path: '/admin/offers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminOperationsRoute = AdminOperationsRouteImport.update({
+  id: '/admin_/operations',
+  path: '/admin/operations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminOrdersRoute = AdminOrdersRouteImport.update({
+  id: '/admin_/orders',
+  path: '/admin/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminPricingRoute = AdminPricingRouteImport.update({
+  id: '/admin_/pricing',
+  path: '/admin/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminProductsRoute = AdminProductsRouteImport.update({
+  id: '/admin_/products',
+  path: '/admin/products',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminPurchaseOrdersRoute = AdminPurchaseOrdersRouteImport.update({
+  id: '/admin_/purchase-orders',
+  path: '/admin/purchase-orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminQuotesRoute = AdminQuotesRouteImport.update({
+  id: '/admin_/quotes',
+  path: '/admin/quotes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminReportsRoute = AdminReportsRouteImport.update({
+  id: '/admin_/reports',
+  path: '/admin/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminServiceDeskRoute = AdminServiceDeskRouteImport.update({
+  id: '/admin_/service-desk',
+  path: '/admin/service-desk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/admin_/settings',
+  path: '/admin/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminStockCountRoute = AdminStockCountRouteImport.update({
+  id: '/admin_/stock-count',
+  path: '/admin/stock-count',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSuppliersRoute = AdminSuppliersRouteImport.update({
+  id: '/admin_/suppliers',
+  path: '/admin/suppliers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSystemHealthRoute = AdminSystemHealthRouteImport.update({
+  id: '/admin_/system-health',
+  path: '/admin/system-health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminTasksRoute = AdminTasksRouteImport.update({
+  id: '/admin_/tasks',
+  path: '/admin/tasks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiStatementPdfRoute = ApiStatementPdfRouteImport.update({
+  id: '/api/statement-pdf',
+  path: '/api/statement-pdf',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategorySlugRoute = CategorySlugRouteImport.update({
+  id: '/category/$slug',
+  path: '/category/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompanyAcceptInvitationRoute = CompanyAcceptInvitationRouteImport.update({
+  id: '/company/accept-invitation',
+  path: '/company/accept-invitation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompanyContactsRoute = CompanyContactsRouteImport.update({
+  id: '/company/contacts',
+  path: '/company/contacts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompanyMembersRoute = CompanyMembersRouteImport.update({
+  id: '/company/members',
+  path: '/company/members',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InviteTokenRoute = InviteTokenRouteImport.update({
+  id: '/invite/$token',
+  path: '/invite/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrdersIndexRoute = OrdersIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => OrdersRoute,
+} as any)
+const OrdersIdRoute = OrdersIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => OrdersRoute,
+} as any)
+const ProductIdRoute = ProductIdRouteImport.update({
+  id: '/product/$id',
+  path: '/product/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchAdvancedRoute = SearchAdvancedRouteImport.update({
+  id: '/advanced',
+  path: '/advanced',
+  getParentRoute: () => SearchRoute,
+} as any)
+const ApiInvoicePdfInvoiceIdRoute = ApiInvoicePdfInvoiceIdRouteImport.update({
+  id: '/api/invoice-pdf/$invoiceId',
+  path: '/api/invoice-pdf/$invoiceId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomerActivateTokenRoute = CustomerActivateTokenRouteImport.update({
+  id: '/customer/activate/$token',
+  path: '/customer/activate/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffActivateTokenRoute = StaffActivateTokenRouteImport.update({
+  id: '/staff/activate/$token',
+  path: '/staff/activate/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategorySlugSubcategorySubcategorySlugRoute =
+  CategorySlugSubcategorySubcategorySlugRouteImport.update({
+    id: '/subcategory/$subcategorySlug',
+    path: '/subcategory/$subcategorySlug',
+    getParentRoute: () => CategorySlugRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/addresses': typeof AddressesRoute
+  '/admin': typeof AdminRoute
+  '/assistant': typeof AssistantRoute
+  '/barcode': typeof BarcodeRoute
+  '/cart': typeof CartRoute
+  '/catalog': typeof CatalogRoute
+  '/categories': typeof CategoriesRoute
+  '/checkout': typeof CheckoutRoute
+  '/collections': typeof CollectionsRoute
+  '/compare': typeof CompareRoute
+  '/finance': typeof FinanceRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/help': typeof HelpRoute
+  '/invoices': typeof InvoicesRoute
+  '/login': typeof LoginRoute
+  '/my-devices': typeof MyDevicesRoute
+  '/notifications': typeof NotificationsRoute
+  '/offers': typeof OffersRoute
+  '/offline': typeof OfflineRoute
+  '/orders': typeof OrdersRouteWithChildren
+  '/payments': typeof PaymentsRoute
+  '/products': typeof ProductsRoute
+  '/profile': typeof ProfileRoute
+  '/quotes': typeof QuotesRoute
+  '/register': typeof RegisterRoute
+  '/reorder': typeof ReorderRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/returns': typeof ReturnsRoute
+  '/search': typeof SearchRouteWithChildren
+  '/service-cases': typeof ServiceCasesRoute
+  '/shopping-lists': typeof ShoppingListsRoute
+  '/statement': typeof StatementRoute
+  '/store': typeof StoreRoute
+  '/wishlist': typeof WishlistRoute
+  '/account/password': typeof AccountPasswordRoute
+  '/admin/ai': typeof AdminAiRoute
+  '/admin/architecture': typeof AdminArchitectureRoute
+  '/admin/audit': typeof AdminAuditRoute
+  '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/customers': typeof AdminCustomersRoute
+  '/admin/data': typeof AdminDataRoute
+  '/admin/devices': typeof AdminDevicesRoute
+  '/admin/engine-status': typeof AdminEngineStatusRoute
+  '/admin/error-log': typeof AdminErrorLogRoute
+  '/admin/exports': typeof AdminExportsRoute
+  '/admin/finance': typeof AdminFinanceRoute
+  '/admin/intelligence': typeof AdminIntelligenceRoute
+  '/admin/inventory-transfers': typeof AdminInventoryTransfersRoute
+  '/admin/notifications': typeof AdminNotificationsRoute
+  '/admin/offers': typeof AdminOffersRoute
+  '/admin/operations': typeof AdminOperationsRoute
+  '/admin/orders': typeof AdminOrdersRoute
+  '/admin/pricing': typeof AdminPricingRoute
+  '/admin/products': typeof AdminProductsRoute
+  '/admin/purchase-orders': typeof AdminPurchaseOrdersRoute
+  '/admin/quotes': typeof AdminQuotesRoute
+  '/admin/reports': typeof AdminReportsRoute
+  '/admin/service-desk': typeof AdminServiceDeskRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/stock-count': typeof AdminStockCountRoute
+  '/admin/suppliers': typeof AdminSuppliersRoute
+  '/admin/system-health': typeof AdminSystemHealthRoute
+  '/admin/tasks': typeof AdminTasksRoute
+  '/api/statement-pdf': typeof ApiStatementPdfRoute
+  '/category/$slug': typeof CategorySlugRouteWithChildren
+  '/company/accept-invitation': typeof CompanyAcceptInvitationRoute
+  '/company/contacts': typeof CompanyContactsRoute
+  '/company/members': typeof CompanyMembersRoute
+  '/invite/$token': typeof InviteTokenRoute
+  '/orders/$id': typeof OrdersIdRoute
+  '/product/$id': typeof ProductIdRoute
+  '/search/advanced': typeof SearchAdvancedRoute
+  '/orders/': typeof OrdersIndexRoute
+  '/api/invoice-pdf/$invoiceId': typeof ApiInvoicePdfInvoiceIdRoute
+  '/customer/activate/$token': typeof CustomerActivateTokenRoute
+  '/staff/activate/$token': typeof StaffActivateTokenRoute
+  '/category/$slug/subcategory/$subcategorySlug': typeof CategorySlugSubcategorySubcategorySlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/addresses': typeof AddressesRoute
+  '/admin': typeof AdminRoute
+  '/assistant': typeof AssistantRoute
+  '/barcode': typeof BarcodeRoute
+  '/cart': typeof CartRoute
+  '/catalog': typeof CatalogRoute
+  '/categories': typeof CategoriesRoute
+  '/checkout': typeof CheckoutRoute
+  '/collections': typeof CollectionsRoute
+  '/compare': typeof CompareRoute
+  '/finance': typeof FinanceRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/help': typeof HelpRoute
+  '/invoices': typeof InvoicesRoute
+  '/login': typeof LoginRoute
+  '/my-devices': typeof MyDevicesRoute
+  '/notifications': typeof NotificationsRoute
+  '/offers': typeof OffersRoute
+  '/offline': typeof OfflineRoute
+  '/payments': typeof PaymentsRoute
+  '/products': typeof ProductsRoute
+  '/profile': typeof ProfileRoute
+  '/quotes': typeof QuotesRoute
+  '/register': typeof RegisterRoute
+  '/reorder': typeof ReorderRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/returns': typeof ReturnsRoute
+  '/search': typeof SearchRouteWithChildren
+  '/service-cases': typeof ServiceCasesRoute
+  '/shopping-lists': typeof ShoppingListsRoute
+  '/statement': typeof StatementRoute
+  '/store': typeof StoreRoute
+  '/wishlist': typeof WishlistRoute
+  '/account/password': typeof AccountPasswordRoute
+  '/admin/ai': typeof AdminAiRoute
+  '/admin/architecture': typeof AdminArchitectureRoute
+  '/admin/audit': typeof AdminAuditRoute
+  '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/customers': typeof AdminCustomersRoute
+  '/admin/data': typeof AdminDataRoute
+  '/admin/devices': typeof AdminDevicesRoute
+  '/admin/engine-status': typeof AdminEngineStatusRoute
+  '/admin/error-log': typeof AdminErrorLogRoute
+  '/admin/exports': typeof AdminExportsRoute
+  '/admin/finance': typeof AdminFinanceRoute
+  '/admin/intelligence': typeof AdminIntelligenceRoute
+  '/admin/inventory-transfers': typeof AdminInventoryTransfersRoute
+  '/admin/notifications': typeof AdminNotificationsRoute
+  '/admin/offers': typeof AdminOffersRoute
+  '/admin/operations': typeof AdminOperationsRoute
+  '/admin/orders': typeof AdminOrdersRoute
+  '/admin/pricing': typeof AdminPricingRoute
+  '/admin/products': typeof AdminProductsRoute
+  '/admin/purchase-orders': typeof AdminPurchaseOrdersRoute
+  '/admin/quotes': typeof AdminQuotesRoute
+  '/admin/reports': typeof AdminReportsRoute
+  '/admin/service-desk': typeof AdminServiceDeskRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/stock-count': typeof AdminStockCountRoute
+  '/admin/suppliers': typeof AdminSuppliersRoute
+  '/admin/system-health': typeof AdminSystemHealthRoute
+  '/admin/tasks': typeof AdminTasksRoute
+  '/api/statement-pdf': typeof ApiStatementPdfRoute
+  '/category/$slug': typeof CategorySlugRouteWithChildren
+  '/company/accept-invitation': typeof CompanyAcceptInvitationRoute
+  '/company/contacts': typeof CompanyContactsRoute
+  '/company/members': typeof CompanyMembersRoute
+  '/invite/$token': typeof InviteTokenRoute
+  '/orders/$id': typeof OrdersIdRoute
+  '/product/$id': typeof ProductIdRoute
+  '/search/advanced': typeof SearchAdvancedRoute
+  '/orders': typeof OrdersIndexRoute
+  '/api/invoice-pdf/$invoiceId': typeof ApiInvoicePdfInvoiceIdRoute
+  '/customer/activate/$token': typeof CustomerActivateTokenRoute
+  '/staff/activate/$token': typeof StaffActivateTokenRoute
+  '/category/$slug/subcategory/$subcategorySlug': typeof CategorySlugSubcategorySubcategorySlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/addresses': typeof AddressesRoute
+  '/admin': typeof AdminRoute
+  '/assistant': typeof AssistantRoute
+  '/barcode': typeof BarcodeRoute
+  '/cart': typeof CartRoute
+  '/catalog': typeof CatalogRoute
+  '/categories': typeof CategoriesRoute
+  '/checkout': typeof CheckoutRoute
+  '/collections': typeof CollectionsRoute
+  '/compare': typeof CompareRoute
+  '/finance': typeof FinanceRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/help': typeof HelpRoute
+  '/invoices': typeof InvoicesRoute
+  '/login': typeof LoginRoute
+  '/my-devices': typeof MyDevicesRoute
+  '/notifications': typeof NotificationsRoute
+  '/offers': typeof OffersRoute
+  '/offline': typeof OfflineRoute
+  '/orders': typeof OrdersRouteWithChildren
+  '/payments': typeof PaymentsRoute
+  '/products': typeof ProductsRoute
+  '/profile': typeof ProfileRoute
+  '/quotes': typeof QuotesRoute
+  '/register': typeof RegisterRoute
+  '/reorder': typeof ReorderRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/returns': typeof ReturnsRoute
+  '/search': typeof SearchRouteWithChildren
+  '/service-cases': typeof ServiceCasesRoute
+  '/shopping-lists': typeof ShoppingListsRoute
+  '/statement': typeof StatementRoute
+  '/store': typeof StoreRoute
+  '/wishlist': typeof WishlistRoute
+  '/account/password': typeof AccountPasswordRoute
+  '/admin_/ai': typeof AdminAiRoute
+  '/admin_/architecture': typeof AdminArchitectureRoute
+  '/admin_/audit': typeof AdminAuditRoute
+  '/admin_/categories': typeof AdminCategoriesRoute
+  '/admin_/customers': typeof AdminCustomersRoute
+  '/admin_/data': typeof AdminDataRoute
+  '/admin_/devices': typeof AdminDevicesRoute
+  '/admin_/engine-status': typeof AdminEngineStatusRoute
+  '/admin_/error-log': typeof AdminErrorLogRoute
+  '/admin_/exports': typeof AdminExportsRoute
+  '/admin_/finance': typeof AdminFinanceRoute
+  '/admin_/intelligence': typeof AdminIntelligenceRoute
+  '/admin_/inventory-transfers': typeof AdminInventoryTransfersRoute
+  '/admin_/notifications': typeof AdminNotificationsRoute
+  '/admin_/offers': typeof AdminOffersRoute
+  '/admin_/operations': typeof AdminOperationsRoute
+  '/admin_/orders': typeof AdminOrdersRoute
+  '/admin_/pricing': typeof AdminPricingRoute
+  '/admin_/products': typeof AdminProductsRoute
+  '/admin_/purchase-orders': typeof AdminPurchaseOrdersRoute
+  '/admin_/quotes': typeof AdminQuotesRoute
+  '/admin_/reports': typeof AdminReportsRoute
+  '/admin_/service-desk': typeof AdminServiceDeskRoute
+  '/admin_/settings': typeof AdminSettingsRoute
+  '/admin_/stock-count': typeof AdminStockCountRoute
+  '/admin_/suppliers': typeof AdminSuppliersRoute
+  '/admin_/system-health': typeof AdminSystemHealthRoute
+  '/admin_/tasks': typeof AdminTasksRoute
+  '/api/statement-pdf': typeof ApiStatementPdfRoute
+  '/category/$slug': typeof CategorySlugRouteWithChildren
+  '/company/accept-invitation': typeof CompanyAcceptInvitationRoute
+  '/company/contacts': typeof CompanyContactsRoute
+  '/company/members': typeof CompanyMembersRoute
+  '/invite/$token': typeof InviteTokenRoute
+  '/orders/$id': typeof OrdersIdRoute
+  '/product/$id': typeof ProductIdRoute
+  '/search/advanced': typeof SearchAdvancedRoute
+  '/orders/': typeof OrdersIndexRoute
+  '/api/invoice-pdf/$invoiceId': typeof ApiInvoicePdfInvoiceIdRoute
+  '/customer/activate/$token': typeof CustomerActivateTokenRoute
+  '/staff/activate/$token': typeof StaffActivateTokenRoute
+  '/category/$slug/subcategory/$subcategorySlug': typeof CategorySlugSubcategorySubcategorySlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/addresses'
+    | '/admin'
+    | '/assistant'
+    | '/barcode'
+    | '/cart'
+    | '/catalog'
+    | '/categories'
+    | '/checkout'
+    | '/collections'
+    | '/compare'
+    | '/finance'
+    | '/forgot-password'
+    | '/help'
+    | '/invoices'
+    | '/login'
+    | '/my-devices'
+    | '/notifications'
+    | '/offers'
+    | '/offline'
+    | '/orders'
+    | '/payments'
+    | '/products'
+    | '/profile'
+    | '/quotes'
+    | '/register'
+    | '/reorder'
+    | '/reset-password'
+    | '/returns'
+    | '/search'
+    | '/service-cases'
+    | '/shopping-lists'
+    | '/statement'
+    | '/store'
+    | '/wishlist'
+    | '/account/password'
+    | '/admin/ai'
+    | '/admin/architecture'
+    | '/admin/audit'
+    | '/admin/categories'
+    | '/admin/customers'
+    | '/admin/data'
+    | '/admin/devices'
+    | '/admin/engine-status'
+    | '/admin/error-log'
+    | '/admin/exports'
+    | '/admin/finance'
+    | '/admin/intelligence'
+    | '/admin/inventory-transfers'
+    | '/admin/notifications'
+    | '/admin/offers'
+    | '/admin/operations'
+    | '/admin/orders'
+    | '/admin/pricing'
+    | '/admin/products'
+    | '/admin/purchase-orders'
+    | '/admin/quotes'
+    | '/admin/reports'
+    | '/admin/service-desk'
+    | '/admin/settings'
+    | '/admin/stock-count'
+    | '/admin/suppliers'
+    | '/admin/system-health'
+    | '/admin/tasks'
+    | '/api/statement-pdf'
+    | '/category/$slug'
+    | '/company/accept-invitation'
+    | '/company/contacts'
+    | '/company/members'
+    | '/invite/$token'
+    | '/orders/$id'
+    | '/product/$id'
+    | '/search/advanced'
+    | '/orders/'
+    | '/api/invoice-pdf/$invoiceId'
+    | '/customer/activate/$token'
+    | '/staff/activate/$token'
+    | '/category/$slug/subcategory/$subcategorySlug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/addresses'
+    | '/admin'
+    | '/assistant'
+    | '/barcode'
+    | '/cart'
+    | '/catalog'
+    | '/categories'
+    | '/checkout'
+    | '/collections'
+    | '/compare'
+    | '/finance'
+    | '/forgot-password'
+    | '/help'
+    | '/invoices'
+    | '/login'
+    | '/my-devices'
+    | '/notifications'
+    | '/offers'
+    | '/offline'
+    | '/payments'
+    | '/products'
+    | '/profile'
+    | '/quotes'
+    | '/register'
+    | '/reorder'
+    | '/reset-password'
+    | '/returns'
+    | '/search'
+    | '/service-cases'
+    | '/shopping-lists'
+    | '/statement'
+    | '/store'
+    | '/wishlist'
+    | '/account/password'
+    | '/admin/ai'
+    | '/admin/architecture'
+    | '/admin/audit'
+    | '/admin/categories'
+    | '/admin/customers'
+    | '/admin/data'
+    | '/admin/devices'
+    | '/admin/engine-status'
+    | '/admin/error-log'
+    | '/admin/exports'
+    | '/admin/finance'
+    | '/admin/intelligence'
+    | '/admin/inventory-transfers'
+    | '/admin/notifications'
+    | '/admin/offers'
+    | '/admin/operations'
+    | '/admin/orders'
+    | '/admin/pricing'
+    | '/admin/products'
+    | '/admin/purchase-orders'
+    | '/admin/quotes'
+    | '/admin/reports'
+    | '/admin/service-desk'
+    | '/admin/settings'
+    | '/admin/stock-count'
+    | '/admin/suppliers'
+    | '/admin/system-health'
+    | '/admin/tasks'
+    | '/api/statement-pdf'
+    | '/category/$slug'
+    | '/company/accept-invitation'
+    | '/company/contacts'
+    | '/company/members'
+    | '/invite/$token'
+    | '/orders/$id'
+    | '/product/$id'
+    | '/search/advanced'
+    | '/orders'
+    | '/api/invoice-pdf/$invoiceId'
+    | '/customer/activate/$token'
+    | '/staff/activate/$token'
+    | '/category/$slug/subcategory/$subcategorySlug'
+  id:
+    | '__root__'
+    | '/'
+    | '/addresses'
+    | '/admin'
+    | '/assistant'
+    | '/barcode'
+    | '/cart'
+    | '/catalog'
+    | '/categories'
+    | '/checkout'
+    | '/collections'
+    | '/compare'
+    | '/finance'
+    | '/forgot-password'
+    | '/help'
+    | '/invoices'
+    | '/login'
+    | '/my-devices'
+    | '/notifications'
+    | '/offers'
+    | '/offline'
+    | '/orders'
+    | '/payments'
+    | '/products'
+    | '/profile'
+    | '/quotes'
+    | '/register'
+    | '/reorder'
+    | '/reset-password'
+    | '/returns'
+    | '/search'
+    | '/service-cases'
+    | '/shopping-lists'
+    | '/statement'
+    | '/store'
+    | '/wishlist'
+    | '/account/password'
+    | '/admin_/ai'
+    | '/admin_/architecture'
+    | '/admin_/audit'
+    | '/admin_/categories'
+    | '/admin_/customers'
+    | '/admin_/data'
+    | '/admin_/devices'
+    | '/admin_/engine-status'
+    | '/admin_/error-log'
+    | '/admin_/exports'
+    | '/admin_/finance'
+    | '/admin_/intelligence'
+    | '/admin_/inventory-transfers'
+    | '/admin_/notifications'
+    | '/admin_/offers'
+    | '/admin_/operations'
+    | '/admin_/orders'
+    | '/admin_/pricing'
+    | '/admin_/products'
+    | '/admin_/purchase-orders'
+    | '/admin_/quotes'
+    | '/admin_/reports'
+    | '/admin_/service-desk'
+    | '/admin_/settings'
+    | '/admin_/stock-count'
+    | '/admin_/suppliers'
+    | '/admin_/system-health'
+    | '/admin_/tasks'
+    | '/api/statement-pdf'
+    | '/category/$slug'
+    | '/company/accept-invitation'
+    | '/company/contacts'
+    | '/company/members'
+    | '/invite/$token'
+    | '/orders/$id'
+    | '/product/$id'
+    | '/search/advanced'
+    | '/orders/'
+    | '/api/invoice-pdf/$invoiceId'
+    | '/customer/activate/$token'
+    | '/staff/activate/$token'
+    | '/category/$slug/subcategory/$subcategorySlug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AddressesRoute: typeof AddressesRoute
+  AdminRoute: typeof AdminRoute
+  AssistantRoute: typeof AssistantRoute
+  BarcodeRoute: typeof BarcodeRoute
+  CartRoute: typeof CartRoute
+  CatalogRoute: typeof CatalogRoute
+  CategoriesRoute: typeof CategoriesRoute
+  CheckoutRoute: typeof CheckoutRoute
+  CollectionsRoute: typeof CollectionsRoute
+  CompareRoute: typeof CompareRoute
+  FinanceRoute: typeof FinanceRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
+  HelpRoute: typeof HelpRoute
+  InvoicesRoute: typeof InvoicesRoute
+  LoginRoute: typeof LoginRoute
+  MyDevicesRoute: typeof MyDevicesRoute
+  NotificationsRoute: typeof NotificationsRoute
+  OffersRoute: typeof OffersRoute
+  OfflineRoute: typeof OfflineRoute
+  OrdersRoute: typeof OrdersRouteWithChildren
+  PaymentsRoute: typeof PaymentsRoute
+  ProductsRoute: typeof ProductsRoute
+  ProfileRoute: typeof ProfileRoute
+  QuotesRoute: typeof QuotesRoute
+  RegisterRoute: typeof RegisterRoute
+  ReorderRoute: typeof ReorderRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  ReturnsRoute: typeof ReturnsRoute
+  SearchRoute: typeof SearchRouteWithChildren
+  ServiceCasesRoute: typeof ServiceCasesRoute
+  ShoppingListsRoute: typeof ShoppingListsRoute
+  StatementRoute: typeof StatementRoute
+  StoreRoute: typeof StoreRoute
+  WishlistRoute: typeof WishlistRoute
+  AccountPasswordRoute: typeof AccountPasswordRoute
+  AdminAiRoute: typeof AdminAiRoute
+  AdminArchitectureRoute: typeof AdminArchitectureRoute
+  AdminAuditRoute: typeof AdminAuditRoute
+  AdminCategoriesRoute: typeof AdminCategoriesRoute
+  AdminCustomersRoute: typeof AdminCustomersRoute
+  AdminDataRoute: typeof AdminDataRoute
+  AdminDevicesRoute: typeof AdminDevicesRoute
+  AdminEngineStatusRoute: typeof AdminEngineStatusRoute
+  AdminErrorLogRoute: typeof AdminErrorLogRoute
+  AdminExportsRoute: typeof AdminExportsRoute
+  AdminFinanceRoute: typeof AdminFinanceRoute
+  AdminIntelligenceRoute: typeof AdminIntelligenceRoute
+  AdminInventoryTransfersRoute: typeof AdminInventoryTransfersRoute
+  AdminNotificationsRoute: typeof AdminNotificationsRoute
+  AdminOffersRoute: typeof AdminOffersRoute
+  AdminOperationsRoute: typeof AdminOperationsRoute
+  AdminOrdersRoute: typeof AdminOrdersRoute
+  AdminPricingRoute: typeof AdminPricingRoute
+  AdminProductsRoute: typeof AdminProductsRoute
+  AdminPurchaseOrdersRoute: typeof AdminPurchaseOrdersRoute
+  AdminQuotesRoute: typeof AdminQuotesRoute
+  AdminReportsRoute: typeof AdminReportsRoute
+  AdminServiceDeskRoute: typeof AdminServiceDeskRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminStockCountRoute: typeof AdminStockCountRoute
+  AdminSuppliersRoute: typeof AdminSuppliersRoute
+  AdminSystemHealthRoute: typeof AdminSystemHealthRoute
+  AdminTasksRoute: typeof AdminTasksRoute
+  ApiStatementPdfRoute: typeof ApiStatementPdfRoute
+  CategorySlugRoute: typeof CategorySlugRouteWithChildren
+  CompanyAcceptInvitationRoute: typeof CompanyAcceptInvitationRoute
+  CompanyContactsRoute: typeof CompanyContactsRoute
+  CompanyMembersRoute: typeof CompanyMembersRoute
+  InviteTokenRoute: typeof InviteTokenRoute
+  ProductIdRoute: typeof ProductIdRoute
+  ApiInvoicePdfInvoiceIdRoute: typeof ApiInvoicePdfInvoiceIdRoute
+  CustomerActivateTokenRoute: typeof CustomerActivateTokenRoute
+  StaffActivateTokenRoute: typeof StaffActivateTokenRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +1048,660 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/addresses': {
+      id: '/addresses'
+      path: '/addresses'
+      fullPath: '/addresses'
+      preLoaderRoute: typeof AddressesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assistant': {
+      id: '/assistant'
+      path: '/assistant'
+      fullPath: '/assistant'
+      preLoaderRoute: typeof AssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/barcode': {
+      id: '/barcode'
+      path: '/barcode'
+      fullPath: '/barcode'
+      preLoaderRoute: typeof BarcodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catalog': {
+      id: '/catalog'
+      path: '/catalog'
+      fullPath: '/catalog'
+      preLoaderRoute: typeof CatalogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/categories': {
+      id: '/categories'
+      path: '/categories'
+      fullPath: '/categories'
+      preLoaderRoute: typeof CategoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collections': {
+      id: '/collections'
+      path: '/collections'
+      fullPath: '/collections'
+      preLoaderRoute: typeof CollectionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finance': {
+      id: '/finance'
+      path: '/finance'
+      fullPath: '/finance'
+      preLoaderRoute: typeof FinanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/invoices': {
+      id: '/invoices'
+      path: '/invoices'
+      fullPath: '/invoices'
+      preLoaderRoute: typeof InvoicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-devices': {
+      id: '/my-devices'
+      path: '/my-devices'
+      fullPath: '/my-devices'
+      preLoaderRoute: typeof MyDevicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/offers': {
+      id: '/offers'
+      path: '/offers'
+      fullPath: '/offers'
+      preLoaderRoute: typeof OffersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/offline': {
+      id: '/offline'
+      path: '/offline'
+      fullPath: '/offline'
+      preLoaderRoute: typeof OfflineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/orders': {
+      id: '/orders'
+      path: '/orders'
+      fullPath: '/orders'
+      preLoaderRoute: typeof OrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/payments': {
+      id: '/payments'
+      path: '/payments'
+      fullPath: '/payments'
+      preLoaderRoute: typeof PaymentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products': {
+      id: '/products'
+      path: '/products'
+      fullPath: '/products'
+      preLoaderRoute: typeof ProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quotes': {
+      id: '/quotes'
+      path: '/quotes'
+      fullPath: '/quotes'
+      preLoaderRoute: typeof QuotesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reorder': {
+      id: '/reorder'
+      path: '/reorder'
+      fullPath: '/reorder'
+      preLoaderRoute: typeof ReorderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/returns': {
+      id: '/returns'
+      path: '/returns'
+      fullPath: '/returns'
+      preLoaderRoute: typeof ReturnsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-cases': {
+      id: '/service-cases'
+      path: '/service-cases'
+      fullPath: '/service-cases'
+      preLoaderRoute: typeof ServiceCasesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shopping-lists': {
+      id: '/shopping-lists'
+      path: '/shopping-lists'
+      fullPath: '/shopping-lists'
+      preLoaderRoute: typeof ShoppingListsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/statement': {
+      id: '/statement'
+      path: '/statement'
+      fullPath: '/statement'
+      preLoaderRoute: typeof StatementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/store': {
+      id: '/store'
+      path: '/store'
+      fullPath: '/store'
+      preLoaderRoute: typeof StoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wishlist': {
+      id: '/wishlist'
+      path: '/wishlist'
+      fullPath: '/wishlist'
+      preLoaderRoute: typeof WishlistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account/password': {
+      id: '/account/password'
+      path: '/account/password'
+      fullPath: '/account/password'
+      preLoaderRoute: typeof AccountPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/ai': {
+      id: '/admin_/ai'
+      path: '/admin/ai'
+      fullPath: '/admin/ai'
+      preLoaderRoute: typeof AdminAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/architecture': {
+      id: '/admin_/architecture'
+      path: '/admin/architecture'
+      fullPath: '/admin/architecture'
+      preLoaderRoute: typeof AdminArchitectureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/audit': {
+      id: '/admin_/audit'
+      path: '/admin/audit'
+      fullPath: '/admin/audit'
+      preLoaderRoute: typeof AdminAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/categories': {
+      id: '/admin_/categories'
+      path: '/admin/categories'
+      fullPath: '/admin/categories'
+      preLoaderRoute: typeof AdminCategoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/customers': {
+      id: '/admin_/customers'
+      path: '/admin/customers'
+      fullPath: '/admin/customers'
+      preLoaderRoute: typeof AdminCustomersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/data': {
+      id: '/admin_/data'
+      path: '/admin/data'
+      fullPath: '/admin/data'
+      preLoaderRoute: typeof AdminDataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/devices': {
+      id: '/admin_/devices'
+      path: '/admin/devices'
+      fullPath: '/admin/devices'
+      preLoaderRoute: typeof AdminDevicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/engine-status': {
+      id: '/admin_/engine-status'
+      path: '/admin/engine-status'
+      fullPath: '/admin/engine-status'
+      preLoaderRoute: typeof AdminEngineStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/error-log': {
+      id: '/admin_/error-log'
+      path: '/admin/error-log'
+      fullPath: '/admin/error-log'
+      preLoaderRoute: typeof AdminErrorLogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/exports': {
+      id: '/admin_/exports'
+      path: '/admin/exports'
+      fullPath: '/admin/exports'
+      preLoaderRoute: typeof AdminExportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/finance': {
+      id: '/admin_/finance'
+      path: '/admin/finance'
+      fullPath: '/admin/finance'
+      preLoaderRoute: typeof AdminFinanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/intelligence': {
+      id: '/admin_/intelligence'
+      path: '/admin/intelligence'
+      fullPath: '/admin/intelligence'
+      preLoaderRoute: typeof AdminIntelligenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/inventory-transfers': {
+      id: '/admin_/inventory-transfers'
+      path: '/admin/inventory-transfers'
+      fullPath: '/admin/inventory-transfers'
+      preLoaderRoute: typeof AdminInventoryTransfersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/notifications': {
+      id: '/admin_/notifications'
+      path: '/admin/notifications'
+      fullPath: '/admin/notifications'
+      preLoaderRoute: typeof AdminNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/offers': {
+      id: '/admin_/offers'
+      path: '/admin/offers'
+      fullPath: '/admin/offers'
+      preLoaderRoute: typeof AdminOffersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/operations': {
+      id: '/admin_/operations'
+      path: '/admin/operations'
+      fullPath: '/admin/operations'
+      preLoaderRoute: typeof AdminOperationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/orders': {
+      id: '/admin_/orders'
+      path: '/admin/orders'
+      fullPath: '/admin/orders'
+      preLoaderRoute: typeof AdminOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/pricing': {
+      id: '/admin_/pricing'
+      path: '/admin/pricing'
+      fullPath: '/admin/pricing'
+      preLoaderRoute: typeof AdminPricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/products': {
+      id: '/admin_/products'
+      path: '/admin/products'
+      fullPath: '/admin/products'
+      preLoaderRoute: typeof AdminProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/purchase-orders': {
+      id: '/admin_/purchase-orders'
+      path: '/admin/purchase-orders'
+      fullPath: '/admin/purchase-orders'
+      preLoaderRoute: typeof AdminPurchaseOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/quotes': {
+      id: '/admin_/quotes'
+      path: '/admin/quotes'
+      fullPath: '/admin/quotes'
+      preLoaderRoute: typeof AdminQuotesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/reports': {
+      id: '/admin_/reports'
+      path: '/admin/reports'
+      fullPath: '/admin/reports'
+      preLoaderRoute: typeof AdminReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/service-desk': {
+      id: '/admin_/service-desk'
+      path: '/admin/service-desk'
+      fullPath: '/admin/service-desk'
+      preLoaderRoute: typeof AdminServiceDeskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/settings': {
+      id: '/admin_/settings'
+      path: '/admin/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/stock-count': {
+      id: '/admin_/stock-count'
+      path: '/admin/stock-count'
+      fullPath: '/admin/stock-count'
+      preLoaderRoute: typeof AdminStockCountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/suppliers': {
+      id: '/admin_/suppliers'
+      path: '/admin/suppliers'
+      fullPath: '/admin/suppliers'
+      preLoaderRoute: typeof AdminSuppliersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/system-health': {
+      id: '/admin_/system-health'
+      path: '/admin/system-health'
+      fullPath: '/admin/system-health'
+      preLoaderRoute: typeof AdminSystemHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin_/tasks': {
+      id: '/admin_/tasks'
+      path: '/admin/tasks'
+      fullPath: '/admin/tasks'
+      preLoaderRoute: typeof AdminTasksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/statement-pdf': {
+      id: '/api/statement-pdf'
+      path: '/api/statement-pdf'
+      fullPath: '/api/statement-pdf'
+      preLoaderRoute: typeof ApiStatementPdfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/category/$slug': {
+      id: '/category/$slug'
+      path: '/category/$slug'
+      fullPath: '/category/$slug'
+      preLoaderRoute: typeof CategorySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/company/accept-invitation': {
+      id: '/company/accept-invitation'
+      path: '/company/accept-invitation'
+      fullPath: '/company/accept-invitation'
+      preLoaderRoute: typeof CompanyAcceptInvitationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/company/contacts': {
+      id: '/company/contacts'
+      path: '/company/contacts'
+      fullPath: '/company/contacts'
+      preLoaderRoute: typeof CompanyContactsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/company/members': {
+      id: '/company/members'
+      path: '/company/members'
+      fullPath: '/company/members'
+      preLoaderRoute: typeof CompanyMembersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/invite/$token': {
+      id: '/invite/$token'
+      path: '/invite/$token'
+      fullPath: '/invite/$token'
+      preLoaderRoute: typeof InviteTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/orders/': {
+      id: '/orders/'
+      path: '/'
+      fullPath: '/orders/'
+      preLoaderRoute: typeof OrdersIndexRouteImport
+      parentRoute: typeof OrdersRoute
+    }
+    '/orders/$id': {
+      id: '/orders/$id'
+      path: '/$id'
+      fullPath: '/orders/$id'
+      preLoaderRoute: typeof OrdersIdRouteImport
+      parentRoute: typeof OrdersRoute
+    }
+    '/product/$id': {
+      id: '/product/$id'
+      path: '/product/$id'
+      fullPath: '/product/$id'
+      preLoaderRoute: typeof ProductIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search/advanced': {
+      id: '/search/advanced'
+      path: '/advanced'
+      fullPath: '/search/advanced'
+      preLoaderRoute: typeof SearchAdvancedRouteImport
+      parentRoute: typeof SearchRoute
+    }
+    '/api/invoice-pdf/$invoiceId': {
+      id: '/api/invoice-pdf/$invoiceId'
+      path: '/api/invoice-pdf/$invoiceId'
+      fullPath: '/api/invoice-pdf/$invoiceId'
+      preLoaderRoute: typeof ApiInvoicePdfInvoiceIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customer/activate/$token': {
+      id: '/customer/activate/$token'
+      path: '/customer/activate/$token'
+      fullPath: '/customer/activate/$token'
+      preLoaderRoute: typeof CustomerActivateTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff/activate/$token': {
+      id: '/staff/activate/$token'
+      path: '/staff/activate/$token'
+      fullPath: '/staff/activate/$token'
+      preLoaderRoute: typeof StaffActivateTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/category/$slug/subcategory/$subcategorySlug': {
+      id: '/category/$slug/subcategory/$subcategorySlug'
+      path: '/subcategory/$subcategorySlug'
+      fullPath: '/category/$slug/subcategory/$subcategorySlug'
+      preLoaderRoute: typeof CategorySlugSubcategorySubcategorySlugRouteImport
+      parentRoute: typeof CategorySlugRoute
+    }
   }
 }
 
+interface OrdersRouteChildren {
+  OrdersIdRoute: typeof OrdersIdRoute
+  OrdersIndexRoute: typeof OrdersIndexRoute
+}
+
+const OrdersRouteChildren: OrdersRouteChildren = {
+  OrdersIdRoute: OrdersIdRoute,
+  OrdersIndexRoute: OrdersIndexRoute,
+}
+
+const OrdersRouteWithChildren =
+  OrdersRoute._addFileChildren(OrdersRouteChildren)
+
+interface SearchRouteChildren {
+  SearchAdvancedRoute: typeof SearchAdvancedRoute
+}
+
+const SearchRouteChildren: SearchRouteChildren = {
+  SearchAdvancedRoute: SearchAdvancedRoute,
+}
+
+const SearchRouteWithChildren =
+  SearchRoute._addFileChildren(SearchRouteChildren)
+
+interface CategorySlugRouteChildren {
+  CategorySlugSubcategorySubcategorySlugRoute: typeof CategorySlugSubcategorySubcategorySlugRoute
+}
+
+const CategorySlugRouteChildren: CategorySlugRouteChildren = {
+  CategorySlugSubcategorySubcategorySlugRoute:
+    CategorySlugSubcategorySubcategorySlugRoute,
+}
+
+const CategorySlugRouteWithChildren = CategorySlugRoute._addFileChildren(
+  CategorySlugRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AddressesRoute: AddressesRoute,
+  AdminRoute: AdminRoute,
+  AssistantRoute: AssistantRoute,
+  BarcodeRoute: BarcodeRoute,
+  CartRoute: CartRoute,
+  CatalogRoute: CatalogRoute,
+  CategoriesRoute: CategoriesRoute,
+  CheckoutRoute: CheckoutRoute,
+  CollectionsRoute: CollectionsRoute,
+  CompareRoute: CompareRoute,
+  FinanceRoute: FinanceRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
+  HelpRoute: HelpRoute,
+  InvoicesRoute: InvoicesRoute,
+  LoginRoute: LoginRoute,
+  MyDevicesRoute: MyDevicesRoute,
+  NotificationsRoute: NotificationsRoute,
+  OffersRoute: OffersRoute,
+  OfflineRoute: OfflineRoute,
+  OrdersRoute: OrdersRouteWithChildren,
+  PaymentsRoute: PaymentsRoute,
+  ProductsRoute: ProductsRoute,
+  ProfileRoute: ProfileRoute,
+  QuotesRoute: QuotesRoute,
+  RegisterRoute: RegisterRoute,
+  ReorderRoute: ReorderRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  ReturnsRoute: ReturnsRoute,
+  SearchRoute: SearchRouteWithChildren,
+  ServiceCasesRoute: ServiceCasesRoute,
+  ShoppingListsRoute: ShoppingListsRoute,
+  StatementRoute: StatementRoute,
+  StoreRoute: StoreRoute,
+  WishlistRoute: WishlistRoute,
+  AccountPasswordRoute: AccountPasswordRoute,
+  AdminAiRoute: AdminAiRoute,
+  AdminArchitectureRoute: AdminArchitectureRoute,
+  AdminAuditRoute: AdminAuditRoute,
+  AdminCategoriesRoute: AdminCategoriesRoute,
+  AdminCustomersRoute: AdminCustomersRoute,
+  AdminDataRoute: AdminDataRoute,
+  AdminDevicesRoute: AdminDevicesRoute,
+  AdminEngineStatusRoute: AdminEngineStatusRoute,
+  AdminErrorLogRoute: AdminErrorLogRoute,
+  AdminExportsRoute: AdminExportsRoute,
+  AdminFinanceRoute: AdminFinanceRoute,
+  AdminIntelligenceRoute: AdminIntelligenceRoute,
+  AdminInventoryTransfersRoute: AdminInventoryTransfersRoute,
+  AdminNotificationsRoute: AdminNotificationsRoute,
+  AdminOffersRoute: AdminOffersRoute,
+  AdminOperationsRoute: AdminOperationsRoute,
+  AdminOrdersRoute: AdminOrdersRoute,
+  AdminPricingRoute: AdminPricingRoute,
+  AdminProductsRoute: AdminProductsRoute,
+  AdminPurchaseOrdersRoute: AdminPurchaseOrdersRoute,
+  AdminQuotesRoute: AdminQuotesRoute,
+  AdminReportsRoute: AdminReportsRoute,
+  AdminServiceDeskRoute: AdminServiceDeskRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
+  AdminStockCountRoute: AdminStockCountRoute,
+  AdminSuppliersRoute: AdminSuppliersRoute,
+  AdminSystemHealthRoute: AdminSystemHealthRoute,
+  AdminTasksRoute: AdminTasksRoute,
+  ApiStatementPdfRoute: ApiStatementPdfRoute,
+  CategorySlugRoute: CategorySlugRouteWithChildren,
+  CompanyAcceptInvitationRoute: CompanyAcceptInvitationRoute,
+  CompanyContactsRoute: CompanyContactsRoute,
+  CompanyMembersRoute: CompanyMembersRoute,
+  InviteTokenRoute: InviteTokenRoute,
+  ProductIdRoute: ProductIdRoute,
+  ApiInvoicePdfInvoiceIdRoute: ApiInvoicePdfInvoiceIdRoute,
+  CustomerActivateTokenRoute: CustomerActivateTokenRoute,
+  StaffActivateTokenRoute: StaffActivateTokenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
