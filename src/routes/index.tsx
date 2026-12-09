@@ -6,7 +6,16 @@ import { createFileRoute } from "@tanstack/react-router";
 import capturedCSS from "../styles/site.css?raw";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "GitHub - Report-Engainall/Nasr1 · GitHub" }] }),
+  head: () => ({
+    meta: [
+      { title: "GitHub - Report-Engainall/Nasr1 · GitHub" },
+      { name: "description", content: "Browse the Nasr1 repository file list, branches, README, contributors, and languages." },
+      { property: "og:title", content: "GitHub - Report-Engainall/Nasr1 · GitHub" },
+      { property: "og:description", content: "Browse the Nasr1 repository file list, branches, README, contributors, and languages." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   staticData: { importedDocument: { html: { "lang": "en", "data-color-mode": "auto", "data-light-theme": "light", "data-dark-theme": "dark" }, body: { "className": "page-responsive", "data-site-import-popup-incomplete": "document-menu-ownership", "style": { overflowWrap: "break-word" } } } },
   component: Index,
 });
@@ -405,8 +414,8 @@ function Index() {
                                                         </div>
                                                         <p className="site-import-clone-help">{cloneMethod === "https" ? "Clone using the web URL." : <>Work fast with our official CLI. <a href="https://cli.github.com/" target="_blank" rel="noreferrer">Learn more</a>.</>}</p>
                                                         <div className="site-import-repository-actions">
-                                                          <button type="button"><span aria-hidden="true">●</span> Open in GitHub Copilot app</button>
-                                                          <a href="/Report-Engainall/Nasr1/archive/refs/heads/main.zip"><span aria-hidden="true">▧</span> Download ZIP</a>
+                                                          <button type="button"><svg className="octicon octicon-mark-github" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.73c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.995 7.995 0 0 0 16 8c0-4.42-3.58-8-8-8Z" /></svg> Open in GitHub Copilot app</button>
+                                                          <a href="/Report-Engainall/Nasr1/archive/refs/heads/main.zip"><svg className="octicon octicon-file-zip" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M3.5 1.75v11.5c0 .09.048.173.126.217a.75.75 0 0 1-.752 1.298A1.748 1.748 0 0 1 2 13.25V1.75C2 .784 2.784 0 3.75 0h5.586c.464 0 .909.185 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v8.586A1.75 1.75 0 0 1 12.25 15h-.5a.75.75 0 0 1 0-1.5h.5a.25.25 0 0 0 .25-.25V4.664a.25.25 0 0 0-.073-.177L9.513 1.573a.25.25 0 0 0-.177-.073H7.25a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5h-3a.25.25 0 0 0-.25.25Zm3.75 8.75h.5c.966 0 1.75.784 1.75 1.75v3a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1-.75-.75v-3c0-.966.784-1.75 1.75-1.75ZM6 5.25a.75.75 0 0 1 .75-.75h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 6 5.25Zm.75 2.25h.5a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5ZM8 6.75A.75.75 0 0 1 8.75 6h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 8 6.75ZM8.75 3h.5a.75.75 0 0 1 0 1.5h-.5a.75.75 0 0 1 0-1.5ZM8 9.75A.75.75 0 0 1 8.75 9h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 8 9.75Zm-1 2.5v2.25h1v-2.25a.25.25 0 0 0-.25-.25h-.5a.25.25 0 0 0-.25.25Z" /></svg> Download ZIP</a>
                                                         </div>
                                                       </div>
                                                     )}
