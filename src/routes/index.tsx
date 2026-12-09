@@ -385,6 +385,31 @@ function Index() {
                                                         </span>
                                                       </span>
                                                     </button>
+                                                    {codeOpen && (
+                                                      <div className="site-import-code-popover" role="dialog" aria-label="Clone repository">
+                                                        <div className="site-import-clone-heading">
+                                                          <svg className="octicon octicon-terminal" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M0 2.75C0 1.784.784 1 1.75 1h12.5c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 14.25 15H1.75A1.75 1.75 0 0 1 0 13.25Zm1.75-.25a.25.25 0 0 0-.25.25v10.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V2.75a.25.25 0 0 0-.25-.25ZM7.25 8a.749.749 0 0 1-.22.53l-2.25 2.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L5.44 8 3.72 6.28a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215l2.25 2.25c.141.14.22.331.22.53Zm1.5 1.5h3a.75.75 0 0 1 0 1.5h-3a.75.75 0 0 1 0-1.5Z" /></svg>
+                                                          <strong>Clone</strong>
+                                                          <a href="https://docs.github.com/articles/which-remote-url-should-i-use" target="_blank" rel="noreferrer" aria-label="Which remote URL should I use?">?</a>
+                                                        </div>
+                                                        <div className="site-import-clone-tabs" role="group" aria-label="Remote URL selector">
+                                                          <button type="button" aria-label="Clone with HTTPS" aria-pressed={cloneMethod === "https"} onClick={() => { setCloneMethod("https"); setCopied(false); }}>HTTPS</button>
+                                                          <button type="button" aria-label="Clone with GitHub CLI" aria-pressed={cloneMethod === "cli"} onClick={() => { setCloneMethod("cli"); setCopied(false); }}>GitHub CLI</button>
+                                                        </div>
+                                                        <div className="site-import-clone-input">
+                                                          <label className="sr-only" htmlFor="site-import-clone-url">{cloneMethod === "https" ? "Clone with HTTPS url" : "Clone with GitHub CLI"}</label>
+                                                          <input id="site-import-clone-url" readOnly value={cloneMethod === "https" ? "https://github.com/Report-Engainall/Nasr1.git" : "gh repo clone Report-Engainall/Nasr1"} onFocus={event => event.target.select()} />
+                                                          <button type="button" aria-label={copied ? "Copied" : "Copy URL to clipboard"} onClick={async () => { try { await navigator.clipboard.writeText(cloneMethod === "https" ? "https://github.com/Report-Engainall/Nasr1.git" : "gh repo clone Report-Engainall/Nasr1"); setCopied(true); } catch { setCopied(false); } }}>
+                                                            <svg className="octicon octicon-copy" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z" /><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z" /></svg>
+                                                          </button>
+                                                        </div>
+                                                        <p className="site-import-clone-help">{cloneMethod === "https" ? "Clone using the web URL." : <>Work fast with our official CLI. <a href="https://cli.github.com/" target="_blank" rel="noreferrer">Learn more</a>.</>}</p>
+                                                        <div className="site-import-repository-actions">
+                                                          <button type="button"><span aria-hidden="true">●</span> Open in GitHub Copilot app</button>
+                                                          <a href="/Report-Engainall/Nasr1/archive/refs/heads/main.zip"><span aria-hidden="true">▧</span> Download ZIP</a>
+                                                        </div>
+                                                      </div>
+                                                    )}
                                                     <div className="Box_10__Oxn5mw">
                                                       <button className="prc-Button-ButtonBase-9n-Xk prc-Button-IconButton-fyge7" data-component="IconButton" type="button" aria-haspopup="true" aria-expanded="false" tabIndex={0} data-loading="false" data-no-visuals="true" data-size="medium" data-variant="default" aria-labelledby="_r_u_" id="_r_r_" data-site-import-responsive="1595">
                                                         <svg className="octicon" style={{ verticalAlign: "text-bottom" }} aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" {...({ focusable: "false", display: "inline-block", overflow: "visible" } as any)}>
