@@ -259,8 +259,8 @@ function Index() {
                                                 <div className="Box__uA826a" />
                                                 <div className="Box_1__424Y1a">
                                                   <div className="Box_2__ya9av3">
-                                                    <div className="Box_3__YmizrJ">
-                                                      <button className="prc-Button-ButtonBase-9n-Xk overview-ref-selector width-full RefSelectorOverlayBtn__KrS-QJ" style={{ minWidth: "0px", anchorName: "--anchored-overlay-anchor-_r_8_" } as CSSProperties} type="button" aria-haspopup="true" aria-expanded="false" tabIndex={0} aria-label="main branch" data-loading="false" data-size="medium" data-variant="default" id="ref-picker-repos-header-ref-selector">
+                                                    <div className="Box_3__YmizrJ" ref={branchControlRef}>
+                                                      <button className="prc-Button-ButtonBase-9n-Xk overview-ref-selector width-full RefSelectorOverlayBtn__KrS-QJ" style={{ minWidth: "0px", anchorName: "--anchored-overlay-anchor-_r_8_" } as CSSProperties} type="button" aria-haspopup="true" aria-expanded={branchOpen} tabIndex={0} aria-label="main branch" ref={branchTriggerRef} onClick={() => { setBranchOpen(open => !open); setCodeOpen(false); }} data-loading="false" data-size="medium" data-variant="default" id="ref-picker-repos-header-ref-selector">
                                                         <span className="prc-Button-ButtonContent-Iohp5" data-component="buttonContent" data-align="center">
                                                           <span className="prc-Button-Visual-YNt2F prc-Button-LeadingVisual-UySKu prc-Button-VisualWrap-E4cnq" data-component="leadingVisual">
                                                             <svg className="octicon" style={{ verticalAlign: "text-bottom" }} aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" {...({ focusable: "false", display: "inline-block", overflow: "visible" } as any)}>
@@ -322,7 +322,7 @@ function Index() {
                                                       </a>
                                                     </div>
                                                   </div>
-                                                  <div className="Box_6__yyTyGl">
+                                                  <div className="Box_6__yyTyGl" ref={codeControlRef}>
                                                     <div className="Box_7___EeUQ3">
                                                       <div className="d-none" />
                                                       <div className="Box_8__HUWALD">
@@ -346,7 +346,7 @@ function Index() {
                                                         </button>
                                                       </div>
                                                     </div>
-                                                    <button className="prc-Button-ButtonBase-9n-Xk" type="button" aria-haspopup="true" aria-expanded="false" tabIndex={0} data-loading="false" data-size="medium" data-variant="primary" id="_r_o_">
+                                                    <button className="prc-Button-ButtonBase-9n-Xk" type="button" aria-haspopup="true" aria-expanded={codeOpen} tabIndex={0} data-loading="false" data-size="medium" data-variant="primary" id="_r_o_" ref={codeTriggerRef} onClick={() => { setCodeOpen(open => !open); setBranchOpen(false); }}>
                                                       <span className="prc-Button-ButtonContent-Iohp5" data-component="buttonContent" data-align="center">
                                                         <span className="prc-Button-Visual-YNt2F prc-Button-LeadingVisual-UySKu prc-Button-VisualWrap-E4cnq" data-component="leadingVisual">
                                                           <svg className="octicon hide-sm" style={{ verticalAlign: "text-bottom" }} aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" {...({ focusable: "false", display: "inline-block", overflow: "visible" } as any)}>
