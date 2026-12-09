@@ -7,27 +7,85 @@ import capturedCSS from "../styles/site.css?raw";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: "GitHub - Report-Engainall/Nasr1 · GitHub" }] }),
-  staticData: { importedDocument: { html: { "lang": "en" }, body: { "className": "page-responsive", "data-site-import-popup-incomplete": "document-menu-ownership", "style": { overflowWrap: "break-word" } } } },
+  staticData: { importedDocument: { html: { "lang": "en", "data-color-mode": "auto", "data-light-theme": "light", "data-dark-theme": "dark" }, body: { "className": "page-responsive", "data-site-import-popup-incomplete": "document-menu-ownership", "style": { overflowWrap: "break-word" } } } },
   component: Index,
 });
 
 function Index() {
   const [openMenu0, setOpenMenu0] = useState(null as string | null);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [codeOpen, setCodeOpen] = useState(false);
+  const [branchOpen, setBranchOpen] = useState(false);
+  const [cloneMethod, setCloneMethod] = useState<"https" | "cli">("https");
+  const [branchQuery, setBranchQuery] = useState("");
+  const [copied, setCopied] = useState(false);
   const menuRoot0 = useRef<Element | null>(null);
   const menuRoot1 = useRef<Element | null>(null);
   const menuRoot2 = useRef<Element | null>(null);
   const menuRoot3 = useRef<Element | null>(null);
   const menuRoot4 = useRef<Element | null>(null);
+  const lastMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const mobileToggleRef = useRef<HTMLButtonElement | null>(null);
+  const codeTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const branchTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const codeControlRef = useRef<HTMLDivElement | null>(null);
+  const branchControlRef = useRef<HTMLDivElement | null>(null);
+  const observedBranches = [
+    "main",
+    "p1/supplier-finance-account-retry-20261127",
+    "p1/storefront-server-catalog-filters-20261206",
+    "p1/storefront-saved-cart-lists-20261120",
+    "p1/storefront-safe-rpc-errors-20261127",
+    "p1/storefront-product-card-order-20261205",
+    "p1/storefront-filters-ui-20261120",
+    "p1/storefront-filters-ui-20261120-v2",
+  ];
+  const visibleBranches = observedBranches.filter(branch => branch.toLowerCase().includes(branchQuery.toLowerCase()));
   useEffect(() => {
     if (!openMenu0) return;
     const closeOutside = (event: MouseEvent) => {
       if (event.target instanceof Node && ![menuRoot0.current, menuRoot1.current, menuRoot2.current, menuRoot3.current, menuRoot4.current].some(root => root?.contains(event.target as Node))) setOpenMenu0(null);
     };
-    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setOpenMenu0(null); };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpenMenu0(null);
+        lastMenuTriggerRef.current?.focus();
+      }
+    };
     document.addEventListener("click", closeOutside);
     document.addEventListener("keydown", closeOnEscape);
     return () => { document.removeEventListener("click", closeOutside); document.removeEventListener("keydown", closeOnEscape); };
   }, [openMenu0]);
+  useEffect(() => {
+    if (!codeOpen && !branchOpen && !mobileNavOpen) return;
+    const closeOutside = (event: MouseEvent) => {
+      if (!(event.target instanceof Node)) return;
+      if (codeOpen && codeControlRef.current && !codeControlRef.current.contains(event.target)) setCodeOpen(false);
+      if (branchOpen && branchControlRef.current && !branchControlRef.current.contains(event.target)) setBranchOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (codeOpen) {
+        setCodeOpen(false);
+        codeTriggerRef.current?.focus();
+      }
+      if (branchOpen) {
+        setBranchOpen(false);
+        branchTriggerRef.current?.focus();
+      }
+      if (mobileNavOpen) {
+        setMobileNavOpen(false);
+        setOpenMenu0(null);
+        mobileToggleRef.current?.focus();
+      }
+    };
+    document.addEventListener("click", closeOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("click", closeOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [branchOpen, codeOpen, mobileNavOpen]);
   return (
     <>
       <style>{capturedCSS}</style>
