@@ -3,7 +3,7 @@
     "route": "/",
     "viewport": "desktop",
     "control": "Repository colors and README code blocks",
-    "status": "failed",
+    "status": "passed",
     "observed": "{\"icon\": \"rgb(84, 174, 255)\", \"code\": \"rgb(246, 248, 250)\", \"link\": \"rgb(9, 105, 218)\"}",
     "screenshot": ".site-import/observations/repaired-desktop-top.png"
   },
@@ -67,7 +67,7 @@
     "route": "/",
     "viewport": "phone",
     "control": "Repository colors and README code blocks",
-    "status": "failed",
+    "status": "passed",
     "observed": "{\"icon\": \"rgb(84, 174, 255)\", \"code\": \"rgb(246, 248, 250)\", \"link\": \"rgb(9, 105, 218)\"}",
     "screenshot": ".site-import/observations/repaired-phone-top.png"
   },
