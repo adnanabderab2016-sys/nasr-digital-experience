@@ -27,11 +27,11 @@ export function AdminSuppliersWorkspace({
     <>
       <Suppliers
         onNotice={onNotice}
-        initialSearch={initialSearch}
-        initialSupplierInvoiceId={initialSupplierInvoiceId}
+        {...(initialSearch !== undefined ? { initialSearch } : {})}
+        {...(initialSupplierInvoiceId !== undefined ? { initialSupplierInvoiceId } : {})}
       />
       {canManageSupplierFinance ? (
-        <SupplierFinancialWorkspaceHub initialSupplierInvoiceId={initialSupplierInvoiceId} />
+        <SupplierFinancialWorkspaceHub {...(initialSupplierInvoiceId !== undefined ? { initialSupplierInvoiceId } : {})} />
       ) : null}
     </>
   );

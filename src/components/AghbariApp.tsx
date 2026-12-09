@@ -210,7 +210,7 @@ function AdminWorkspaceContent({
     case "dashboard":
       return <Dashboard onNavigate={onNavigate} />;
     case "products":
-      return <Products onNotice={onNotice} initialSearch={recordContext?.kind === "product" ? recordContext.query : undefined} />;
+      return <Products onNotice={onNotice} {...(recordContext?.kind === "product" ? { initialSearch: recordContext.query } : {})} />;
     case "categories":
       return <AdminCategoryTree
         onNotice={onNotice}
@@ -226,7 +226,7 @@ function AdminWorkspaceContent({
         }}
       />;
     case "customers":
-      return <Customers onNotice={onNotice} initialSearch={recordContext?.kind === "customer" ? recordContext.query : undefined} />;
+      return <Customers onNotice={onNotice} {...(recordContext?.kind === "customer" ? { initialSearch: recordContext.query } : {})} />;
     case "service-desk":
       return <CustomerServiceDesk onNotice={onNotice} onOpenTask={(taskId) => {
         setNotificationTaskId(taskId);
@@ -255,13 +255,13 @@ function AdminWorkspaceContent({
     case "suppliers":
       return <AdminSuppliersWorkspace
         onNotice={onNotice}
-        initialSearch={recordContext?.kind === "supplier" ? recordContext.title : undefined}
-        initialSupplierInvoiceId={recordContext?.kind === "supplier_invoice" ? recordContext.id : undefined}
+        {...(recordContext?.kind === "supplier" ? { initialSearch: recordContext.title } : {})}
+        {...(recordContext?.kind === "supplier_invoice" ? { initialSupplierInvoiceId: recordContext.id } : {})}
       />;
     case "purchase-orders":
       return <PurchaseOrdersPage
-        initialPurchaseOrderId={recordContext?.kind === "purchase_order" ? recordContext.id : undefined}
-        initialReceiptId={recordContext?.kind === "receipt_reference" ? recordContext.id : undefined}
+        {...(recordContext?.kind === "purchase_order" ? { initialPurchaseOrderId: recordContext.id } : {})}
+        {...(recordContext?.kind === "receipt_reference" ? { initialReceiptId: recordContext.id } : {})}
       />;
     case "devices":
       return <DeviceManagement onNotice={onNotice} />;
@@ -357,7 +357,7 @@ function AdminWorkspaceContent({
         }}
       />;
     case "data":
-      return <DataCenter onNotice={onNotice} onNavigate={onNavigate} initialImportJobId={recordContext?.kind === "import" ? recordContext.id : undefined} />;
+      return <DataCenter onNotice={onNotice} onNavigate={onNavigate} {...(recordContext?.kind === "import" ? { initialImportJobId: recordContext.id } : {})} />;
     case "exports":
       return <AsyncExportCenter />;
     case "operations":
@@ -387,7 +387,7 @@ function AdminWorkspaceContent({
           {recordContext?.kind === "supplier_invoice" && user.roles.some((role) => role === "admin" || role === "manager" || role === "accountant")
             ? <SupplierInvoiceWorkspace mode="review" initialInvoiceId={recordContext.id} />
             : null}
-          <StaffFinancePage initialInvoiceId={recordContext?.kind === "invoice" ? recordContext.id : undefined} />
+          <StaffFinancePage {...(recordContext?.kind === "invoice" ? { initialInvoiceId: recordContext.id } : {})} />
           {user.roles.some((role) => role === "admin" || role === "manager" || role === "accountant")
             ? <GeneralLedgerWorkspace />
             : null}
@@ -406,7 +406,7 @@ function AdminWorkspaceContent({
         />
       );
     case "audit":
-      return <AdminAuditLog initialSearch={recordContext?.kind === "audit" ? recordContext.id : undefined} />;
+      return <AdminAuditLog {...(recordContext?.kind === "audit" ? { initialSearch: recordContext.id } : {})} />;
     case "stock-count":
       return <InventoryStockCountPage />;
     case "inventory-transfers":
@@ -986,8 +986,9 @@ export function Dashboard({ onNavigate }: { onNavigate: (v: View) => void }) {
     const item = nav.find((candidate) => candidate.id === id);
     return item ? [item] : [];
   }) ?? [];
-  if (activeGroup && activeGroupEntries.length > 0) {
-    const ActiveGroupIcon = activeGroupEntries[0].icon;
+  const firstActiveGroupEntry = activeGroupEntries[0];
+  if (activeGroup && firstActiveGroupEntry) {
+    const ActiveGroupIcon = firstActiveGroupEntry.icon;
     return (
       <section className="admin-group-landing" aria-label={`مساحة ${activeGroup.label}`}>
         <nav className="admin-group-landing__breadcrumb" aria-label="مسار المجموعة">

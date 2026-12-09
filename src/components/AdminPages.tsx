@@ -1408,7 +1408,7 @@ export function Suppliers({ onNotice, initialSearch, initialSupplierInvoiceId }:
       </>
     }
     <Suspense fallback={<div role="status" style={{ marginBlock: 16, color: 'var(--muted-foreground, #64748b)' }}>جار تحميل المساحات المالية للموردين...</div>}>
-      <SupplierFinancialWorkspaceHub initialSupplierInvoiceId={initialSupplierInvoiceId} />
+      <SupplierFinancialWorkspaceHub {...(initialSupplierInvoiceId !== undefined ? { initialSupplierInvoiceId } : {})} />
     </Suspense>
     {modal && <SupplierModal onClose={() => setModal(false)} onSaved={() => { setModal(false); void refetch(); onNotice('تمت إضافة المورد'); }} />}
   </AdminPage>;
@@ -1674,7 +1674,8 @@ function StorefrontAnnouncementManager({ onNotice }: { onNotice: (message: strin
     try {
       await persist({ id: row.id, title: row.title, content: row.content, href: row.href, color: row.color,
         priority: row.priority, is_active: !row.is_active, starts_at: row.starts_at, ends_at: row.ends_at,
-        audience: row.audience, visual_key: row.visual_key });
+        audience: row.audience,
+        ...(row.visual_key !== undefined ? { visual_key: row.visual_key } : {}) });
       onNotice(row.is_active ? 'تم تعطيل الإعلان.' : 'تم تفعيل الإعلان وفق فترة النشر المحددة.');
     } catch (cause) { onNotice(cause instanceof Error ? cause.message : 'تعذر تغيير حالة الإعلان.'); }
     finally { setBusyId(null); }
