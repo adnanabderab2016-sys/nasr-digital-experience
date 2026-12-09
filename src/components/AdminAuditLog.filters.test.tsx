@@ -4,11 +4,21 @@ import type { ReactNode, ButtonHTMLAttributes } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 
+type AuditQuery = {
+  select: ReturnType<typeof vi.fn>;
+  eq: ReturnType<typeof vi.fn>;
+  gte: ReturnType<typeof vi.fn>;
+  lt: ReturnType<typeof vi.fn>;
+  or: ReturnType<typeof vi.fn>;
+  order: ReturnType<typeof vi.fn>;
+  range: ReturnType<typeof vi.fn>;
+};
+
 const mocks = vi.hoisted(() => ({
   useAuth: vi.fn(),
   getCurrentTenantScope: vi.fn(),
   from: vi.fn(),
-  queries: [] as Array<Record<string, ReturnType<typeof vi.fn>>>,
+  queries: [] as AuditQuery[],
 }));
 
 vi.mock("@/lib/auth", () => ({ useAuth: mocks.useAuth }));
@@ -141,7 +151,7 @@ describe("AdminAuditLog server-side filters", () => {
     expect(query.or).toHaveBeenCalledWith(
       "action.ilike.*category\\_renamed*,entity_type.ilike.*category\\_renamed*",
     );
-    expect(query.or.mock.invocationCallOrder[0]).toBeLessThan(query.range.mock.invocationCallOrder[0]);
+    expect(query.or.mock.invocationCallOrder[0]!).toBeLessThan(query.range.mock.invocationCallOrder[0]!);
     expect(query.eq).toHaveBeenCalledWith("organization_id", "org-current");
   });
 
@@ -163,7 +173,7 @@ describe("AdminAuditLog server-side filters", () => {
     const filter = query.or.mock.calls[0]?.[0];
     expect(filter).toContain("entity_id.lt.20000001-0000-0000-0000-000000000000");
     expect(query.eq).toHaveBeenCalledWith("organization_id", "org-current");
-    expect(query.or.mock.invocationCallOrder[0]).toBeLessThan(query.range.mock.invocationCallOrder[0]);
+    expect(query.or.mock.invocationCallOrder[0]!).toBeLessThan(query.range.mock.invocationCallOrder[0]!);
   });
 
   it("does not query audit records for a staff-only session", async () => {

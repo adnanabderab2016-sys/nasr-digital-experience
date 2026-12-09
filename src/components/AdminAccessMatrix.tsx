@@ -218,7 +218,7 @@ function AllRolesComparison({ views, searchQuery, filter, selectedRoleIds, diffe
 function SingleRoleDetails({ selectedRole, searchQuery, filter }: {
   selectedRole: AdminRoleId; searchQuery: string; filter: SingleRoleFilter;
 }) {
-  const role = ADMIN_ACCESS_ROLES.find((item) => item.id === selectedRole) ?? ADMIN_ACCESS_ROLES[0];
+  const role = ADMIN_ACCESS_ROLES.find((item) => item.id === selectedRole) ?? ADMIN_ACCESS_ROLES[0]!;
   const pages = useMemo(() => ADMIN_NAV_GROUPS.flatMap((group) => group.views.map((view) => {
     const reason = pageAccessReason(selectedRole, view);
     return { group: group.label, view, reason, allowed: reason.startsWith("مسموح") };

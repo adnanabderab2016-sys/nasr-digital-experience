@@ -880,11 +880,11 @@ export function OrderDetail({ orderId, onBack, onNotice, onBlockedChange }: { or
       });
       if (rpcError) throw rpcError;
       if (!data || typeof data !== 'object' || Array.isArray(data)
-        || (data as Record<string, unknown>).order_id !== orderId
-        || (data as Record<string, unknown>).status !== 'returned_for_adjustment') {
+        || (data as Record<string, unknown>)['order_id'] !== orderId
+        || (data as Record<string, unknown>)['status'] !== 'returned_for_adjustment') {
         throw new Error('لم يؤكد الخادم إعادة الطلب للعميل؛ لم تُعرض العملية كناجحة.');
       }
-      const customerNotified = (data as Record<string, unknown>).customer_notified === true;
+      const customerNotified = (data as Record<string, unknown>)['customer_notified'] === true;
       const successMessage = customerNotified
         ? 'أُعيد الطلب إلى العميل وحُفظ السبب في سجل الحالة وأُرسل إشعار داخل التطبيق. لم تنشئ عملية الإعادة حجزًا مخزنيًا أو فاتورة أو قيدًا ماليًا.'
         : 'أُعيد الطلب وحُفظ السبب في سجل الحالة، لكن لم يوجد ملف عميل مرتبط لإرسال إشعار داخل التطبيق. لم تنشئ عملية الإعادة حجزًا مخزنيًا أو فاتورة أو قيدًا ماليًا.';
@@ -904,7 +904,10 @@ export function OrderDetail({ orderId, onBack, onNotice, onBlockedChange }: { or
   }
 
   function updateDraft(itemId: string, patch: Partial<OrderReviewDraft>) {
-    setDrafts((previous) => ({ ...previous, [itemId]: { ...previous[itemId], ...patch } }));
+    setDrafts((previous) => ({
+      ...previous,
+      [itemId]: { quantity: '', unitPrice: '', reason: '', ...previous[itemId], ...patch },
+    }));
     setDirty(true);
     onBlockedChange(true);
     setReviewMessage('توجد تعديلات لم تُحفظ بعد. اعتمدها أو ألغها قبل مغادرة القسم.');

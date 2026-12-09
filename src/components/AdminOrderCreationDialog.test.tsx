@@ -83,7 +83,7 @@ describe("AdminOrderCreationDialog", () => {
     fireEvent.click(screen.getByRole("button", { name: /إنشاء الطلب/ }));
 
     await waitFor(() => expect(createOrderMock).toHaveBeenCalledTimes(1));
-    const payload = createOrderMock.mock.calls[0][0];
+    const payload = createOrderMock.mock.calls[0]![0];
     expect(payload).toMatchObject({
       customer_id: CUSTOMER_ID,
       items: [{ product_id: PRODUCT_ID, quantity: 2 }],
@@ -109,16 +109,16 @@ describe("AdminOrderCreationDialog", () => {
 
     submit();
     await screen.findByText("network timeout");
-    const firstKey = createOrderMock.mock.calls[0][0].idempotency_key;
+    const firstKey = createOrderMock.mock.calls[0]![0].idempotency_key;
 
     submit();
     await waitFor(() => expect(createOrderMock).toHaveBeenCalledTimes(2));
-    expect(createOrderMock.mock.calls[1][0].idempotency_key).toBe(firstKey);
+    expect(createOrderMock.mock.calls[1]![0].idempotency_key).toBe(firstKey);
 
     fireEvent.change(screen.getByLabelText("ملاحظات الطلب"), { target: { value: "تسليم بعد الظهر" } });
     submit();
     await waitFor(() => expect(createOrderMock).toHaveBeenCalledTimes(3));
-    expect(createOrderMock.mock.calls[2][0].idempotency_key).not.toBe(firstKey);
+    expect(createOrderMock.mock.calls[2]![0].idempotency_key).not.toBe(firstKey);
     await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
   });
 });
