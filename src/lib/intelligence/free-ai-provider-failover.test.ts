@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hasHardZeroCostRates, runProviderCandidates, type AiProviderCandidate } from "../../../supabase/functions/ai-gateway/logic.ts";
+import { hasHardZeroCostRates, runProviderCandidates, type AiProviderCandidate } from "../backend/ai-gateway/logic.ts";
 const primary:AiProviderCandidate={provider:"gemini",model:"free-model-a",baseUrl:"https://generativelanguage.googleapis.com",key:"test-only-not-a-real-key",rates:{inputPerThousand:0,outputPerThousand:0},fallback:false};
 const fallback:AiProviderCandidate={provider:"openai_compatible",model:"free-model-b",baseUrl:"https://openrouter.ai/api/v1",key:"test-only-not-a-real-key",rates:{inputPerThousand:0,outputPerThousand:0},fallback:true};
 const question="سؤال عام لا يحتوي على بيانات متجر خاصة";

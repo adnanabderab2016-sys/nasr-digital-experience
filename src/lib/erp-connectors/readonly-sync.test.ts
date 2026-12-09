@@ -14,7 +14,7 @@ import {
   type ErpReadPageInput,
   type ErpSyncCheckpointStore,
   type ErpSyncScope,
-} from "../../../supabase/functions/_shared/erp-connectors/readonly-sync";
+} from "../backend/_shared/erp-connectors/readonly-sync";
 
 const connection: ErpConnection = {
   provider: "onyx_pro",

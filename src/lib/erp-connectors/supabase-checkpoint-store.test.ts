@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { SupabaseErpSyncCheckpointStore } from "../../../supabase/functions/_shared/erp-connectors/supabase-checkpoint-store";
-import type { ErpCanonicalRecord, ErpSyncScope } from "../../../supabase/functions/_shared/erp-connectors/readonly-sync";
+import { SupabaseErpSyncCheckpointStore } from "../backend/_shared/erp-connectors/supabase-checkpoint-store";
+import type { ErpCanonicalRecord, ErpSyncScope } from "../backend/_shared/erp-connectors/readonly-sync";
 
 const CURSOR_KEY = "31".repeat(32);
 const SERVICE_ROLE_KEY = "server-only-service-role-key";
