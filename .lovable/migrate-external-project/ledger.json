@@ -1,0 +1,24 @@
+{
+  "source": "https://github.com/Report-Engainall/Nasr1",
+  "source_head": "b192ef9772604ea61aa1f48e877ae50c13855702",
+  "capabilities": [
+    {"capability":"application_code","source":"src/routes, src/components, src/lib","outcome":"migrate","status":"in_progress","next_action":"Copy the complete TanStack application while preserving target runtime files."},
+    {"capability":"storefront_routes","source":"81 route files including catalog, product, cart, checkout, orders and account","outcome":"migrate","status":"in_progress","next_action":"Install and verify all imported routes."},
+    {"capability":"admin_routes","source":"admin dashboard, catalog, orders, finance, inventory, intelligence and settings","outcome":"migrate","status":"in_progress","next_action":"Install and verify admin navigation and authorization."},
+    {"capability":"static_assets","source":"public brand, icons, manifest and service worker","outcome":"migrate","status":"pending","next_action":"Copy public assets and verify references."},
+    {"capability":"database_schema","source":"402 SQL migrations","outcome":"migrate","status":"pending","next_action":"Apply source migrations through the managed migration tool."},
+    {"capability":"database_records","source":"No record export in repository","outcome":"migrate","status":"pending_user","next_action":"Request sanitized per-table CSV or JSON exports after preview."},
+    {"capability":"authentication","source":"Email/password auth, registration, reset and activation routes","outcome":"migrate","status":"in_progress","next_action":"Enable email auth and use the generated Cloud client and bearer middleware."},
+    {"capability":"auth_users","source":"No auth user export in repository","outcome":"migrate","status":"pending_user","next_action":"Request original user IDs and email addresses; passwords and sessions cannot be transferred."},
+    {"capability":"authorization","source":"Server-derived roles, organizations, warehouses, RLS and protected server functions","outcome":"migrate","status":"pending","next_action":"Apply source policies and verify anonymous, customer and admin boundaries."},
+    {"capability":"uploaded_files","source":"Product media metadata and storage integration; no object export","outcome":"migrate","status":"pending_user","next_action":"Configure compatible buckets and request original file bytes."},
+    {"capability":"finance_pdf","source":"Invoice and statement PDF server routes","outcome":"migrate","status":"in_progress","next_action":"Verify authenticated PDF generation and runtime compatibility."},
+    {"capability":"public_endpoints","source":"Server routes and function call sites","outcome":"migrate","status":"pending","next_action":"Inventory external callers and preserve compatible endpoints."},
+    {"capability":"background_jobs","source":"Outbox, export worker and HTTP schedule integrations","outcome":"migrate","status":"pending","next_action":"Migrate supported schedules and retain secrets securely."},
+    {"capability":"external_providers","source":"Onyx/Al-Mutakamel connectors and optional integration settings","outcome":"preserve","status":"pending_user","next_action":"Implementation remains; live verification needs existing provider configuration and credentials."},
+    {"capability":"payments","source":"Finance/payment records; no hosted checkout package detected","outcome":"migrate","status":"pending","next_action":"Verify code paths without fabricating transactions."},
+    {"capability":"email","source":"Auth and invitation email flows","outcome":"migrate","status":"pending","next_action":"Verify Cloud auth email behavior; app email requires sender configuration if used."},
+    {"capability":"cutover","source":"GitHub repository and prior hosted backend","outcome":"migrate","status":"pending","status_note":"No production cutover performed","next_action":"Verify preview before publishing or redirecting external callers."},
+    {"capability":"verification","source":"Unit tests, route tests and Playwright acceptance","outcome":"verify","status":"pending","next_action":"Run focused tests, typecheck, build inspection and browser journeys."}
+  ]
+}
