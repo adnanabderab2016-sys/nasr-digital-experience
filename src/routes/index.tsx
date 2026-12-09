@@ -282,6 +282,30 @@ function Index() {
                                                         </span>
                                                       </button>
                                                       <div className="d-none" />
+                                                      {branchOpen && (
+                                                        <div className="site-import-branch-popover" role="dialog" aria-label="Switch branches and tags">
+                                                          <div className="site-import-popover-heading">
+                                                            <strong>Switch branches/tags</strong>
+                                                            <button type="button" aria-label="Close branch selector" onClick={() => { setBranchOpen(false); branchTriggerRef.current?.focus(); }}>×</button>
+                                                          </div>
+                                                          <label className="sr-only" htmlFor="site-import-branch-filter">Find a branch</label>
+                                                          <input id="site-import-branch-filter" className="site-import-branch-filter" placeholder="Find a branch..." value={branchQuery} onChange={event => setBranchQuery(event.target.value)} autoFocus />
+                                                          <div className="site-import-branch-tabs" role="group" aria-label="Branch or tag selector">
+                                                            <button type="button" aria-pressed="true">Branches</button>
+                                                            <a href="/Report-Engainall/Nasr1/tags">Tags</a>
+                                                          </div>
+                                                          <div className="site-import-branch-list">
+                                                            {visibleBranches.map(branch => (
+                                                              <a key={branch} href={branch === "main" ? "/Report-Engainall/Nasr1" : `/Report-Engainall/Nasr1/tree/${branch}`}>
+                                                                <span className="site-import-branch-check" aria-hidden="true">{branch === "main" ? "✓" : ""}</span>
+                                                                <span>{branch}</span>
+                                                                {branch === "main" && <span className="site-import-default-badge">default</span>}
+                                                              </a>
+                                                            ))}
+                                                          </div>
+                                                          <a className="site-import-view-all" href="/Report-Engainall/Nasr1/branches">View all branches</a>
+                                                        </div>
+                                                      )}
                                                     </div>
                                                     <div className="Box_4__lMmroC">
                                                       <a className="prc-Button-ButtonBase-9n-Xk Button__AyoG5z" data-loading="false" data-size="medium" data-variant="invisible" href="/report-engainall/nasr1/branches-df2ce5f2f5fd84bd" {...({ type: "button" } as any)}>
