@@ -1,0 +1,346 @@
+[
+  {
+    "route": "https://github.com/Report-Engainall/Nasr1",
+    "viewport": "desktop",
+    "scroll": "top",
+    "trigger": "Page load and main content",
+    "expected": "Repository file list and README are visible",
+    "observed": "Loaded GitHub - Report-Engainall/Nasr1 \u00b7 GitHub; height 3231",
+    "status": "passed",
+    "screenshot": ".site-import/observations/source-desktop-top.png",
+    "scroll_metrics": {
+      "y": 0,
+      "height": 3231,
+      "viewport": 1000,
+      "scrolling": [
+        {
+          "tag": "HTML",
+          "cls": "",
+          "id": "",
+          "top": 0,
+          "height": 3231,
+          "client": 1000
+        }
+      ]
+    },
+    "console_errors": []
+  },
+  {
+    "route": "https://github.com/Report-Engainall/Nasr1",
+    "viewport": "desktop",
+    "scroll": "top",
+    "trigger": "Products navigation",
+    "expected": "Products panel opens with Repository hosting",
+    "observed": "Panel visible; aria-expanded=true",
+    "status": "passed",
+    "screenshot": ".site-import/observations/source-desktop-products.png"
+  },
+  {
+    "route": "https://github.com/Report-Engainall/Nasr1",
+    "viewport": "desktop",
+    "scroll": "top",
+    "trigger": "Developers navigation",
+    "expected": "Developers panel opens with Documentation",
+    "observed": "Panel visible; aria-expanded=true",
+    "status": "passed",
+    "screenshot": ".site-import/observations/source-desktop-developers.png"
+  },
+  {
+    "route": "https://github.com/Report-Engainall/Nasr1",
+    "viewport": "desktop",
+    "scroll": "top",
+    "trigger": "Code popup and SSH next step",
+    "expected": "Code opens Clone popup; SSH changes the clone instructions",
+    "observed": "Clone visible; SSH clicked=False",
+    "status": "failed",
+    "screenshot": ".site-import/observations/source-desktop-code.png"
+  },
+  {
+    "route": "https://github.com/Report-Engainall/Nasr1",
+    "viewport": "desktop",
+    "scroll": "top",
+    "trigger": "Branch selector",
+    "expected": "Branch popup opens with branch search",
+    "observed": "TimeoutError: Locator.click: Timeout 7000ms exceeded.",
+    "status": "failed",
+    "screenshot": ".site-import/observations/source-desktop-branch-failed.png"
+  },
+  {
+    "route": "https://github.com/Report-Engainall/Nasr1",
+    "viewport": "desktop",
+    "scroll": "{'before': 0, 'after': 2231, 'height': 3231}",
+    "trigger": "Wheel scroll to bottom",
+    "expected": "README end and footer are reachable",
+    "observed": "scrollY=2231 of 3231",
+    "status": "passed",
+    "screenshot": ".site-import/observations/source-desktop-bottom.png"
+  },
+  {
+    "route": "https://github.com/Report-Engainall/Nasr1",
+    "viewport": "desktop",
+    "scroll": "{'before': 2231, 'after': 0, 'height': 3231}",
+    "trigger": "Wheel scroll back to top",
+    "expected": "Page returns to repository header",
+    "observed": "scrollY=0",
+    "status": "passed",
+    "screenshot": ".site-import/observations/source-desktop-returned.png"
+  },
+  {
+    "route": "https://github.com/Report-Engainall/Nasr1",
+    "viewport": "desktop",
+    "scroll": "top",
+    "trigger": "Hero and main media",
+    "expected": "Record presence of hero CTA and video/audio",
+    "observed": "No hero CTA or video/audio on this repository page",
+    "status": "not-applicable",
+    "screenshot": null
+  },
+  {
+    "route": "https://github.com/Report-Engainall/Nasr1",
+    "viewport": "phone",
+    "scroll": "top",
+    "trigger": "Page load and main content",
+    "expected": "Repository file list and README are visible",
+    "observed": "Loaded GitHub - Report-Engainall/Nasr1 \u00b7 GitHub; height 4368",
+    "status": "passed",
+    "screenshot": ".site-import/observations/source-phone-top.png",
+    "scroll_metrics": {
+      "y": 0,
+      "height": 4368,
+      "viewport": 844,
+      "scrolling": [
+        {
+          "tag": "HTML",
+          "cls": "",
+          "id": "",
+          "top": 0,
+          "height": 4368,
+          "client": 844
+        }
+      ]
+    },
+    "console_errors": []
+  },
+  {
+    "route": "https://github.com/Report-Engainall/Nasr1",
+    "viewport": "phone",
+    "scroll": "top",
+    "trigger": "Phone navigation",
+    "expected": "Toggle opens navigation with Products",
+    "observed": "Products visible; aria-expanded=true",
+    "status": "passed",
+    "screenshot": ".site-import/observations/source-phone-menu.png"
+  },
+  {
+    "route": "https://github.com/Report-Engainall/Nasr1",
+    "viewport": "phone",
+    "scroll": "top",
+    "trigger": "Phone Products submenu",
+    "expected": "Products opens nested repository and Copilot links",
+    "observed": "Nested Products content visible",
+    "status": "passed",
+    "screenshot": ".site-import/observations/source-phone-products.png"
+  },
+  {
+    "route": "https://github.com/Report-Engainall/Nasr1",
+    "viewport": "phone",
+    "scroll": "top",
+    "trigger": "Phone navigation and nested menu",
+    "expected": "Toggle opens navigation and Products opens nested content",
+    "observed": "TimeoutError: Locator.click: Timeout 8000ms exceeded. Sandbox note: 8000ms was this sandbox's default timeout for Playwright actions and waits (page loads: 30000ms). A missing or misnamed element fails the same way; timeout=<ms> on one call and page.set_default_timeout(<ms>) both override the default.",
+    "status": "failed",
+    "screenshot": ".site-import/observations/source-phone-menu-failed.png"
+  },
+  {
+    "route": "https://github.com/Report-Engainall/Nasr1",
+    "viewport": "phone",
+    "scroll": "{'before': 0, 'after': 3524, 'height': 4368}",
+    "trigger": "Wheel scroll to bottom",
+    "expected": "README end and footer are reachable",
+    "observed": "scrollY=3524 of 4368",
+    "status": "passed",
+    "screenshot": ".site-import/observations/source-phone-bottom.png"
+  },
+  {
+    "route": "https://github.com/Report-Engainall/Nasr1",
+    "viewport": "phone",
+    "scroll": "{'before': 3524, 'after': 0, 'height': 4368}",
+    "trigger": "Wheel scroll back to top",
+    "expected": "Page returns to repository header",
+    "observed": "scrollY=0",
+    "status": "passed",
+    "screenshot": ".site-import/observations/source-phone-returned.png"
+  },
+  {
+    "route": "https://github.com/Report-Engainall/Nasr1",
+    "viewport": "phone",
+    "scroll": "top",
+    "trigger": "Hero and main media",
+    "expected": "Record presence of hero CTA and video/audio",
+    "observed": "No hero CTA or video/audio on this repository page",
+    "status": "not-applicable",
+    "screenshot": null
+  },
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "scroll": "top",
+    "trigger": "Page load and main content",
+    "expected": "Repository file list and README are visible",
+    "observed": "Loaded GitHub - Report-Engainall/Nasr1 \u00b7 GitHub; height 3171",
+    "status": "passed",
+    "screenshot": ".site-import/observations/preview-desktop-top.png",
+    "scroll_metrics": {
+      "y": 0,
+      "height": 3171,
+      "viewport": 1000,
+      "scrolling": [
+        {
+          "tag": "HTML",
+          "cls": "",
+          "id": "",
+          "top": 0,
+          "height": 3171,
+          "client": 1000
+        }
+      ]
+    },
+    "console_errors": []
+  },
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "scroll": "top",
+    "trigger": "Products navigation",
+    "expected": "Products panel opens with Repository hosting",
+    "observed": "TimeoutError: Locator.wait_for: Timeout 5000ms exceeded.",
+    "status": "failed",
+    "screenshot": ".site-import/observations/preview-desktop-products-failed.png"
+  },
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "scroll": "top",
+    "trigger": "Developers navigation",
+    "expected": "Developers panel opens with Documentation",
+    "observed": "TimeoutError: Locator.wait_for: Timeout 5000ms exceeded.",
+    "status": "failed",
+    "screenshot": ".site-import/observations/preview-desktop-developers-failed.png"
+  },
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "scroll": "top",
+    "trigger": "Code popup and SSH next step",
+    "expected": "Code opens Clone popup; SSH changes the clone instructions",
+    "observed": "TimeoutError: Locator.wait_for: Timeout 5000ms exceeded.",
+    "status": "failed",
+    "screenshot": ".site-import/observations/preview-desktop-code-failed.png"
+  },
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "scroll": "top",
+    "trigger": "Branch selector",
+    "expected": "Branch popup opens with branch search",
+    "observed": "TimeoutError: Locator.click: Timeout 7000ms exceeded.",
+    "status": "failed",
+    "screenshot": ".site-import/observations/preview-desktop-branch-failed.png"
+  },
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "scroll": "{'before': 0, 'after': 2171, 'height': 3171}",
+    "trigger": "Wheel scroll to bottom",
+    "expected": "README end and footer are reachable",
+    "observed": "scrollY=2171 of 3171",
+    "status": "passed",
+    "screenshot": ".site-import/observations/preview-desktop-bottom.png"
+  },
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "scroll": "{'before': 2171, 'after': 0, 'height': 3171}",
+    "trigger": "Wheel scroll back to top",
+    "expected": "Page returns to repository header",
+    "observed": "scrollY=0",
+    "status": "passed",
+    "screenshot": ".site-import/observations/preview-desktop-returned.png"
+  },
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "scroll": "top",
+    "trigger": "Hero and main media",
+    "expected": "Record presence of hero CTA and video/audio",
+    "observed": "No hero CTA or video/audio on this repository page",
+    "status": "not-applicable",
+    "screenshot": null
+  },
+  {
+    "route": "/",
+    "viewport": "phone",
+    "scroll": "top",
+    "trigger": "Page load and main content",
+    "expected": "Repository file list and README are visible",
+    "observed": "Loaded GitHub - Report-Engainall/Nasr1 \u00b7 GitHub; height 4322",
+    "status": "passed",
+    "screenshot": ".site-import/observations/preview-phone-top.png",
+    "scroll_metrics": {
+      "y": 0,
+      "height": 4322,
+      "viewport": 844,
+      "scrolling": [
+        {
+          "tag": "HTML",
+          "cls": "",
+          "id": "",
+          "top": 0,
+          "height": 4322,
+          "client": 844
+        }
+      ]
+    },
+    "console_errors": []
+  },
+  {
+    "route": "/",
+    "viewport": "phone",
+    "scroll": "top",
+    "trigger": "Phone navigation and nested menu",
+    "expected": "Toggle opens navigation and Products opens nested content",
+    "observed": "TimeoutError: Locator.wait_for: Timeout 5000ms exceeded.",
+    "status": "failed",
+    "screenshot": ".site-import/observations/preview-phone-menu-failed.png"
+  },
+  {
+    "route": "/",
+    "viewport": "phone",
+    "scroll": "{'before': 0, 'after': 3478, 'height': 4322}",
+    "trigger": "Wheel scroll to bottom",
+    "expected": "README end and footer are reachable",
+    "observed": "scrollY=3478 of 4322",
+    "status": "passed",
+    "screenshot": ".site-import/observations/preview-phone-bottom.png"
+  },
+  {
+    "route": "/",
+    "viewport": "phone",
+    "scroll": "{'before': 3478, 'after': 0, 'height': 4322}",
+    "trigger": "Wheel scroll back to top",
+    "expected": "Page returns to repository header",
+    "observed": "scrollY=0",
+    "status": "passed",
+    "screenshot": ".site-import/observations/preview-phone-returned.png"
+  },
+  {
+    "route": "/",
+    "viewport": "phone",
+    "scroll": "top",
+    "trigger": "Hero and main media",
+    "expected": "Record presence of hero CTA and video/audio",
+    "observed": "No hero CTA or video/audio on this repository page",
+    "status": "not-applicable",
+    "screenshot": null
+  }
+]
