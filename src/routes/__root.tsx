@@ -94,11 +94,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: BUSINESS_BRAND_NAME },
       { property: "og:title", content: BUSINESS_BRAND_NAME },
       { property: "og:description", content: BUSINESS_META_DESCRIPTION },
-      { property: "og:image", content: "/brand/injaz-logo.svg" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: BUSINESS_BRAND_NAME },
       { name: "twitter:description", content: BUSINESS_META_DESCRIPTION },
-      { name: "twitter:image", content: "/brand/injaz-logo.svg" },
     ],
     links: [
       {
