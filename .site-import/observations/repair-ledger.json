@@ -1,0 +1,122 @@
+[
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "control": "Repository colors and README code blocks",
+    "status": "passed",
+    "observed": "{\"icon\": \"rgb(84, 174, 255)\", \"code\": \"rgb(246, 248, 250)\", \"link\": \"rgb(9, 105, 218)\"}",
+    "screenshot": ".site-import/observations/repaired-desktop-top.png"
+  },
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "control": "Products dropdown and Escape",
+    "status": "passed",
+    "observed": "Repository hosting visible; internal link=/platform; focus returned=True",
+    "screenshot": ".site-import/observations/repaired-desktop-products.png"
+  },
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "control": "Developers dropdown and Escape",
+    "status": "passed",
+    "observed": "Documentation visible; internal link=https://docs.github.com/en; focus returned=True",
+    "screenshot": ".site-import/observations/repaired-desktop-developers.png"
+  },
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "control": "Code popup, CLI next step and Escape",
+    "status": "passed",
+    "observed": "CLI value=gh repo clone Report-Engainall/Nasr1; ZIP origin=http://localhost:8080; focus returned=True",
+    "screenshot": ".site-import/observations/repaired-desktop-code-cli.png"
+  },
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "control": "Branch popup, search and Escape",
+    "status": "passed",
+    "observed": "Filtered to one branch; focus returned=True",
+    "screenshot": ".site-import/observations/repaired-desktop-branch.png"
+  },
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "control": "Wheel scroll to README end and footer",
+    "status": "passed",
+    "observed": "scrollY=2208",
+    "screenshot": ".site-import/observations/repaired-desktop-bottom.png"
+  },
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "control": "Wheel scroll back to header",
+    "status": "passed",
+    "observed": "scrollY=0",
+    "screenshot": ".site-import/observations/repaired-desktop-returned.png"
+  },
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "control": "Runtime errors",
+    "status": "passed",
+    "observed": "[]",
+    "screenshot": null
+  },
+  {
+    "route": "/",
+    "viewport": "phone",
+    "control": "Repository colors and README code blocks",
+    "status": "passed",
+    "observed": "{\"icon\": \"rgb(84, 174, 255)\", \"code\": \"rgb(246, 248, 250)\", \"link\": \"rgb(9, 105, 218)\"}",
+    "screenshot": ".site-import/observations/repaired-phone-top.png"
+  },
+  {
+    "route": "/",
+    "viewport": "phone",
+    "control": "Phone navigation, nested Products, collapse and close",
+    "status": "passed",
+    "observed": "All menu states worked",
+    "screenshot": ".site-import/observations/repaired-phone-products.png"
+  },
+  {
+    "route": "/",
+    "viewport": "phone",
+    "control": "Code popup, CLI next step and Escape",
+    "status": "passed",
+    "observed": "CLI value=gh repo clone Report-Engainall/Nasr1; ZIP origin=http://localhost:8080; focus returned=True",
+    "screenshot": ".site-import/observations/repaired-phone-code-cli.png"
+  },
+  {
+    "route": "/",
+    "viewport": "phone",
+    "control": "Branch popup, search and Escape",
+    "status": "passed",
+    "observed": "Filtered to one branch; focus returned=True",
+    "screenshot": ".site-import/observations/repaired-phone-branch.png"
+  },
+  {
+    "route": "/",
+    "viewport": "phone",
+    "control": "Wheel scroll to README end and footer",
+    "status": "passed",
+    "observed": "scrollY=3500",
+    "screenshot": ".site-import/observations/repaired-phone-bottom.png"
+  },
+  {
+    "route": "/",
+    "viewport": "phone",
+    "control": "Wheel scroll back to header",
+    "status": "passed",
+    "observed": "scrollY=0",
+    "screenshot": ".site-import/observations/repaired-phone-returned.png"
+  },
+  {
+    "route": "/",
+    "viewport": "phone",
+    "control": "Runtime errors",
+    "status": "passed",
+    "observed": "[]",
+    "screenshot": null
+  }
+]
