@@ -1091,7 +1091,7 @@ function Products({ onNotice, initialSearch }: { onNotice: (m: string) => void; 
     error: categoriesError,
     refetch: refetchCategories,
   } = useFetch(fetchCategories, [], {
-    cacheKey: categoriesCacheKey,
+    ...(categoriesCacheKey !== undefined ? { cacheKey: categoriesCacheKey } : {}),
     staleTimeMs: 15_000,
     maxAgeMs: 120_000,
   });
@@ -1676,7 +1676,7 @@ export function ProductModal({
     refreshError: categoriesRefreshError,
     refetch: refetchCategories,
   } = useFetch(fetchCategories, [], {
-    cacheKey: categoriesCacheKey,
+    ...(categoriesCacheKey !== undefined ? { cacheKey: categoriesCacheKey } : {}),
     staleTimeMs: 15_000,
     maxAgeMs: 120_000,
   });
@@ -3081,7 +3081,7 @@ export function PricingRuleModal({ rule, existingRules = [], onClose, onSaved }:
     refreshError: categoriesRefreshError,
     refetch: refetchCategories,
   } = useFetch(fetchCategories, [], {
-    cacheKey: categoriesCacheKey,
+    ...(categoriesCacheKey !== undefined ? { cacheKey: categoriesCacheKey } : {}),
     staleTimeMs: 15_000,
     maxAgeMs: 120_000,
   });

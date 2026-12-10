@@ -906,7 +906,7 @@ export function OrderDetail({ orderId, onBack, onNotice, onBlockedChange }: { or
   function updateDraft(itemId: string, patch: Partial<OrderReviewDraft>) {
     setDrafts((previous) => ({
       ...previous,
-      [itemId]: { quantity: '', unitPrice: '', reason: '', ...previous[itemId], ...patch },
+      [itemId]: { ...previous[itemId], ...patch } as OrderReviewDraft,
     }));
     setDirty(true);
     onBlockedChange(true);
