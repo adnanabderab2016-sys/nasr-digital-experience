@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules (Nasr1 / Aghbari Commerce import)
+- tsconfig keeps noUncheckedIndexedAccess, noPropertyAccessFromIndexSignature and exactOptionalPropertyTypes off: the imported source (~1000 files) was written and tested without them; enabling them yields ~10k non-behavioural errors.
+- Former Supabase Edge Function logic lives in src/lib/backend/ as plain modules; new backend entrypoints must be TanStack server functions or server routes, not Edge Functions.
+- Database schema comes from the original repo's 402 SQL migrations (kept outside the project); apply them through the managed migration tool in filename order, never edit applied ones.
