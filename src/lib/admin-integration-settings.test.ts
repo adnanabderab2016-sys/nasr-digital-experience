@@ -22,7 +22,7 @@ describe('admin integration settings authorization guard', () => {
   });
 
   it('keeps the secret keys disjoint from every browser-readable integration setting', () => {
-    const readable = new Set(INTEGRATION_SETTING_VALUE_KEYS);
+    const readable = new Set<string>(INTEGRATION_SETTING_VALUE_KEYS);
     for (const secretKey of ADMIN_INTEGRATION_SECRET_SETTING_KEYS) {
       expect(readable.has(secretKey)).toBe(false);
     }

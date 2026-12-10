@@ -143,7 +143,7 @@ function makeQuery(table: string) {
       return query;
     },
     range(from: number, to: number) {
-      record.range = { from, to };
+      (record as typeof record & { range?: { from: number; to: number } }).range = { from, to };
       return query;
     },
     maybeSingle() {
@@ -357,7 +357,7 @@ describe("customer quote workspace tenant boundary", () => {
     expect(mocks.fetchResolvedProductPrices).toHaveBeenCalledWith(["product-1"]);
     const expectedProductColumns = "id,name,item_code,barcode,unit,status,min_order_quantity,order_quantity_multiple";
     const products = mocks.queries.find((entry) => entry.table === "products" && entry.columns === expectedProductColumns);
-    expect(products).toBeDefined();
+    if (!products) throw new Error("products query missing");
     expect(products.columns).not.toMatch(/base_price|retail_price|wholesale_price|purchase_cost/i);
     expect(products.filters).toContainEqual({ column: "organization_id", value: ORGANIZATION_ID });
     expect(products.filters).toContainEqual({ column: "status", value: "active" });

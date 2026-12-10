@@ -167,7 +167,7 @@ describe("admin integration settings", () => {
     fireEvent.change(phone, { target: { value: "+967711111111" } });
     const row = phone.closest(".setting-row");
     if (!row) throw new Error("Expected the phone field to be inside its setting row.");
-    fireEvent.click(within(row).getByRole("button", { name: "حفظ" }));
+    fireEvent.click(within(row as HTMLElement).getByRole("button", { name: "حفظ" }));
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "تعذر حفظ الإعداد. تحقق من الصلاحية والاتصال ثم حاول مجدداً.",
