@@ -1,5 +1,20 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796947517801,
+      "tag": "0000_nasr1_20261006063522_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796947539305,
+      "tag": "0001_nasr1_20261006063538_helper_grants",
+      "breakpoints": true
+    }
+  ]
 }
