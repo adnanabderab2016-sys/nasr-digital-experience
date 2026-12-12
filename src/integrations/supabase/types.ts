@@ -188,44 +188,88 @@ export type Database = {
         Row: {
           assigned_to: string | null
           completed_at: string | null
+          completed_by: string | null
           created_at: string
+          created_by: string | null
           description: string | null
+          due_at: string | null
           id: string
           organization_id: string | null
           priority: string
+          resolution_note: string | null
+          source_entity_id: string | null
+          source_entity_type: string | null
+          source_event_key: string | null
           status: string
+          task_payload: NonNullable<Json>
+          task_role: string
           task_type: string | null
           title: string
+          updated_at: string
         }
         ComputedFields: never
         Insert: {
           assigned_to?: string | null
           completed_at?: string | null
+          completed_by?: string | null
           created_at?: string
+          created_by?: string | null
           description?: string | null
+          due_at?: string | null
           id?: string
           organization_id?: string | null
           priority?: string
+          resolution_note?: string | null
+          source_entity_id?: string | null
+          source_entity_type?: string | null
+          source_event_key?: string | null
           status?: string
+          task_payload?: NonNullable<Json>
+          task_role?: string
           task_type?: string | null
           title: string
+          updated_at?: string
         }
         Update: {
           assigned_to?: string | null
           completed_at?: string | null
+          completed_by?: string | null
           created_at?: string
+          created_by?: string | null
           description?: string | null
+          due_at?: string | null
           id?: string
           organization_id?: string | null
           priority?: string
+          resolution_note?: string | null
+          source_entity_id?: string | null
+          source_entity_type?: string | null
+          source_event_key?: string | null
           status?: string
+          task_payload?: NonNullable<Json>
+          task_role?: string
           task_type?: string | null
           title?: string
+          updated_at?: string
         }
         Relationships: [
           {
             foreignKeyName: "ai_tasks_assigned_to_fkey"
             columns: ["assigned_to"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_tasks_completed_by_fkey"
+            columns: ["completed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_tasks_created_by_fkey"
+            columns: ["created_by"]
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
@@ -244,12 +288,18 @@ export type Database = {
           ai_enabled: boolean
           daily_cost_limit: number
           daily_token_limit: number
+          fallback_base_url: string
           fallback_enabled: boolean
+          fallback_model: string
+          fallback_provider: string
           id: string
           monthly_cost_limit: number
           monthly_token_limit: number
           organization_id: string
           per_request_cost_limit: number
+          primary_base_url: string
+          primary_model: string
+          primary_provider: string
           updated_at: string
           updated_by: string | null
         }
@@ -258,12 +308,18 @@ export type Database = {
           ai_enabled?: boolean
           daily_cost_limit?: number
           daily_token_limit?: number
+          fallback_base_url?: string
           fallback_enabled?: boolean
+          fallback_model?: string
+          fallback_provider?: string
           id?: string
           monthly_cost_limit?: number
           monthly_token_limit?: number
           organization_id: string
           per_request_cost_limit?: number
+          primary_base_url?: string
+          primary_model?: string
+          primary_provider?: string
           updated_at?: string
           updated_by?: string | null
         }
@@ -271,12 +327,18 @@ export type Database = {
           ai_enabled?: boolean
           daily_cost_limit?: number
           daily_token_limit?: number
+          fallback_base_url?: string
           fallback_enabled?: boolean
+          fallback_model?: string
+          fallback_provider?: string
           id?: string
           monthly_cost_limit?: number
           monthly_token_limit?: number
           organization_id?: string
           per_request_cost_limit?: number
+          primary_base_url?: string
+          primary_model?: string
+          primary_provider?: string
           updated_at?: string
           updated_by?: string | null
         }
@@ -341,6 +403,70 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "ai_usage_ledger_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_usage_reservations: {
+        Row: {
+          actor_profile_id: string
+          completed_at: string | null
+          created_at: string
+          expires_at: string
+          id: string
+          model_name: string
+          organization_id: string
+          provider: string
+          request_id: string
+          reserved_cost: number
+          reserved_input_tokens: number
+          reserved_output_tokens: number
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_profile_id: string
+          completed_at?: string | null
+          created_at?: string
+          expires_at?: string
+          id?: string
+          model_name: string
+          organization_id: string
+          provider: string
+          request_id: string
+          reserved_cost: number
+          reserved_input_tokens: number
+          reserved_output_tokens: number
+          status?: string
+        }
+        Update: {
+          actor_profile_id?: string
+          completed_at?: string | null
+          created_at?: string
+          expires_at?: string
+          id?: string
+          model_name?: string
+          organization_id?: string
+          provider?: string
+          request_id?: string
+          reserved_cost?: number
+          reserved_input_tokens?: number
+          reserved_output_tokens?: number
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_usage_reservations_actor_profile_id_fkey"
+            columns: ["actor_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_usage_reservations_organization_id_fkey"
             columns: ["organization_id"]
             isOneToOne: false
             referencedRelation: "organizations"
@@ -618,6 +744,92 @@ export type Database = {
           },
         ]
       }
+      cash_expenses: {
+        Row: {
+          amount: number
+          category: string
+          created_at: string
+          created_by_profile_id: string | null
+          currency: string
+          description: string
+          expense_date: string
+          expense_number: number
+          id: string
+          idempotency_key: string
+          organization_id: string
+          payment_method: string
+          reference: string | null
+          status: string
+          updated_at: string
+          void_reason: string | null
+          voided_at: string | null
+          voided_by_profile_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          category: string
+          created_at?: string
+          created_by_profile_id?: string | null
+          currency?: string
+          description: string
+          expense_date?: string
+          expense_number?: never
+          id?: string
+          idempotency_key: string
+          organization_id: string
+          payment_method: string
+          reference?: string | null
+          status?: string
+          updated_at?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by_profile_id?: string | null
+        }
+        Update: {
+          amount?: number
+          category?: string
+          created_at?: string
+          created_by_profile_id?: string | null
+          currency?: string
+          description?: string
+          expense_date?: string
+          expense_number?: never
+          id?: string
+          idempotency_key?: string
+          organization_id?: string
+          payment_method?: string
+          reference?: string | null
+          status?: string
+          updated_at?: string
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by_profile_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cash_expenses_created_by_profile_id_fkey"
+            columns: ["created_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cash_expenses_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cash_expenses_voided_by_profile_id_fkey"
+            columns: ["voided_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       categories: {
         Row: {
           code: string | null
@@ -880,6 +1092,153 @@ export type Database = {
           {
             foreignKeyName: "customer_company_contacts_updated_by_fkey"
             columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_company_invitations: {
+        Row: {
+          accepted_at: string | null
+          accepted_by: string | null
+          created_at: string
+          customer_id: string
+          expires_at: string
+          id: string
+          invited_by: string | null
+          invited_email: string
+          member_role: string
+          organization_id: string
+          status: string
+          token_hash: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string | null
+          accepted_by?: string | null
+          created_at?: string
+          customer_id: string
+          expires_at: string
+          id?: string
+          invited_by?: string | null
+          invited_email: string
+          member_role: string
+          organization_id: string
+          status?: string
+          token_hash: string
+          updated_at?: string
+        }
+        Update: {
+          accepted_at?: string | null
+          accepted_by?: string | null
+          created_at?: string
+          customer_id?: string
+          expires_at?: string
+          id?: string
+          invited_by?: string | null
+          invited_email?: string
+          member_role?: string
+          organization_id?: string
+          status?: string
+          token_hash?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_company_invitations_accepted_by_fkey"
+            columns: ["accepted_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_company_invitations_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_company_invitations_invited_by_fkey"
+            columns: ["invited_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_company_invitations_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_company_memberships: {
+        Row: {
+          accepted_at: string
+          created_at: string
+          customer_id: string
+          id: string
+          invited_by: string | null
+          member_role: string
+          organization_id: string
+          profile_id: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string
+          created_at?: string
+          customer_id: string
+          id?: string
+          invited_by?: string | null
+          member_role: string
+          organization_id: string
+          profile_id: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          accepted_at?: string
+          created_at?: string
+          customer_id?: string
+          id?: string
+          invited_by?: string | null
+          member_role?: string
+          organization_id?: string
+          profile_id?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_company_memberships_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_company_memberships_invited_by_fkey"
+            columns: ["invited_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_company_memberships_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_company_memberships_profile_id_fkey"
+            columns: ["profile_id"]
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
@@ -1837,6 +2196,82 @@ export type Database = {
           },
         ]
       }
+      inventory_transfers: {
+        Row: {
+          created_at: string
+          created_by: string
+          destination_warehouse_id: string
+          id: string
+          idempotency_key: string
+          organization_id: string
+          product_id: string
+          quantity: number
+          reason: string
+          source_warehouse_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          destination_warehouse_id: string
+          id?: string
+          idempotency_key: string
+          organization_id: string
+          product_id: string
+          quantity: number
+          reason: string
+          source_warehouse_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          destination_warehouse_id?: string
+          id?: string
+          idempotency_key?: string
+          organization_id?: string
+          product_id?: string
+          quantity?: number
+          reason?: string
+          source_warehouse_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_transfers_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_transfers_destination_warehouse_id_fkey"
+            columns: ["destination_warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_transfers_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_transfers_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_transfers_source_warehouse_id_fkey"
+            columns: ["source_warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       notifications: {
         Row: {
           body: string | null
@@ -2334,6 +2769,46 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      outbox_event_deliveries: {
+        Row: {
+          completed_at: string
+          consumer_key: string
+          event_id: string
+          organization_id: string
+          result: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string
+          consumer_key: string
+          event_id: string
+          organization_id: string
+          result?: NonNullable<Json>
+        }
+        Update: {
+          completed_at?: string
+          consumer_key?: string
+          event_id?: string
+          organization_id?: string
+          result?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "outbox_event_deliveries_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "outbox_events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "outbox_event_deliveries_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       outbox_events: {
         Row: {
@@ -3129,6 +3604,251 @@ export type Database = {
           },
         ]
       }
+      stock_count_lines: {
+        Row: {
+          completed_at: string | null
+          completed_quantity: number | null
+          counted_at: string | null
+          counted_quantity: number | null
+          expected_last_movement_at: string | null
+          expected_quantity: number
+          expected_reserved_quantity: number
+          id: string
+          organization_id: string
+          product_code: string
+          product_id: string
+          product_name: string
+          session_id: string
+          unit: string | null
+          variance: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          completed_quantity?: number | null
+          counted_at?: string | null
+          counted_quantity?: number | null
+          expected_last_movement_at?: string | null
+          expected_quantity: number
+          expected_reserved_quantity: number
+          id?: string
+          organization_id: string
+          product_code: string
+          product_id: string
+          product_name: string
+          session_id: string
+          unit?: string | null
+          variance?: number | null
+        }
+        Update: {
+          completed_at?: string | null
+          completed_quantity?: number | null
+          counted_at?: string | null
+          counted_quantity?: number | null
+          expected_last_movement_at?: string | null
+          expected_quantity?: number
+          expected_reserved_quantity?: number
+          id?: string
+          organization_id?: string
+          product_code?: string
+          product_id?: string
+          product_name?: string
+          session_id?: string
+          unit?: string | null
+          variance?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stock_count_lines_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_count_lines_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_count_lines_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "stock_count_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      stock_count_sessions: {
+        Row: {
+          cancellation_reason: string | null
+          cancelled_at: string | null
+          cancelled_by: string | null
+          completed_at: string | null
+          completed_by: string | null
+          counted_lines: number
+          id: string
+          idempotency_key: string
+          notes: string | null
+          organization_id: string
+          started_at: string
+          started_by: string
+          status: string
+          total_lines: number
+          warehouse_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cancellation_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          completed_at?: string | null
+          completed_by?: string | null
+          counted_lines?: number
+          id?: string
+          idempotency_key: string
+          notes?: string | null
+          organization_id: string
+          started_at?: string
+          started_by: string
+          status?: string
+          total_lines?: number
+          warehouse_id: string
+        }
+        Update: {
+          cancellation_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          completed_at?: string | null
+          completed_by?: string | null
+          counted_lines?: number
+          id?: string
+          idempotency_key?: string
+          notes?: string | null
+          organization_id?: string
+          started_at?: string
+          started_by?: string
+          status?: string
+          total_lines?: number
+          warehouse_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stock_count_sessions_cancelled_by_fkey"
+            columns: ["cancelled_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_count_sessions_completed_by_fkey"
+            columns: ["completed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_count_sessions_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_count_sessions_started_by_fkey"
+            columns: ["started_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "stock_count_sessions_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      storefront_announcements: {
+        Row: {
+          audience: string
+          color: string
+          content: string | null
+          created_at: string
+          created_by: string | null
+          ends_at: string | null
+          href: string | null
+          id: string
+          is_active: boolean
+          organization_id: string
+          priority: number
+          starts_at: string | null
+          title: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          audience?: string
+          color?: string
+          content?: string | null
+          created_at?: string
+          created_by?: string | null
+          ends_at?: string | null
+          href?: string | null
+          id?: string
+          is_active?: boolean
+          organization_id: string
+          priority?: number
+          starts_at?: string | null
+          title: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          audience?: string
+          color?: string
+          content?: string | null
+          created_at?: string
+          created_by?: string | null
+          ends_at?: string | null
+          href?: string | null
+          id?: string
+          is_active?: boolean
+          organization_id?: string
+          priority?: number
+          starts_at?: string | null
+          title?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "storefront_announcements_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "storefront_announcements_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "storefront_announcements_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       storefront_publication_config: {
         Row: {
           is_enabled: boolean
@@ -3301,6 +4021,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      accept_customer_company_invitation: {
+        Args: { p_token: string }
+        Returns: Json
+      }
       approve_pricing_rule: {
         Args: { p_approval_note: string; p_rule_id: string }
         Returns: Json
@@ -3323,6 +4047,14 @@ export type Database = {
       can_manage_user_roles: {
         Args: Record<PropertyKey, never>
         Returns: boolean
+      }
+      can_view_operational_task_role: {
+        Args: { p_task_role: string }
+        Returns: boolean
+      }
+      cancel_stock_count: {
+        Args: { p_reason: string; p_session_id: string }
+        Returns: Json
       }
       claim_background_jobs: {
         Args: { p_limit?: number; p_queue: string; p_worker: string }
@@ -3362,6 +4094,58 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      claim_outbox_events: {
+        Args: {
+          p_event_id?: string
+          p_lease_seconds?: number
+          p_limit?: number
+          p_worker: string
+        }
+        Returns: {
+          aggregate_id: string | null
+          attempts: number
+          created_at: string
+          dead_letter_at: string | null
+          error_class: string | null
+          event_key: string | null
+          event_type: string
+          id: string
+          idempotency_key: string | null
+          last_attempt_at: string | null
+          last_error: Json | null
+          locked_at: string | null
+          locked_by: string | null
+          next_attempt_at: string
+          organization_id: string | null
+          payload: Json | null
+          payload_schema_version: number
+          processed_at: string | null
+          provider_reference: string | null
+          status: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "outbox_events"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      complete_ai_gateway_usage: {
+        Args: {
+          p_actual_cost: number
+          p_execution_time_ms: number
+          p_fallback_used: boolean
+          p_input_tokens: number
+          p_model_name: string
+          p_output_tokens: number
+          p_provider: string
+          p_reservation_id: string
+          p_result_status: string
+        }
+        Returns: Json
+      }
+      complete_stock_count: { Args: { p_session_id: string }; Returns: Json }
+      configure_ai_usage_budget: { Args: { p_settings: Json }; Returns: Json }
       create_central_synonym: {
         Args: {
           p_canonical_field: string
@@ -3369,6 +4153,10 @@ export type Database = {
           p_profile_id?: string
           p_source_header: string
         }
+        Returns: Json
+      }
+      create_customer_company_invitation: {
+        Args: { p_email: string; p_member_role: string }
         Returns: Json
       }
       create_import_job: {
@@ -3387,6 +4175,17 @@ export type Database = {
         Args: { p_job_id: string }
         Returns: Json
       }
+      create_operational_task: {
+        Args: {
+          p_assigned_to?: string
+          p_description?: string
+          p_due_at?: string
+          p_priority?: string
+          p_task_role?: string
+          p_title: string
+        }
+        Returns: string
+      }
       create_staff_order: {
         Args: {
           p_customer_id: string
@@ -3397,6 +4196,8 @@ export type Database = {
         }
         Returns: Json
       }
+      current_customer_can: { Args: { p_capability: string }; Returns: boolean }
+      current_customer_id: { Args: Record<PropertyKey, never>; Returns: string }
       current_organization_id: {
         Args: Record<PropertyKey, never>
         Returns: string
@@ -3424,6 +4225,26 @@ export type Database = {
         Returns: boolean
       }
       ensure_profile: { Args: { _full_name?: string }; Returns: Json }
+      fail_outbox_event: {
+        Args: {
+          p_error_class: string
+          p_error_message: string
+          p_event_id: string
+          p_worker: string
+        }
+        Returns: Json
+      }
+      fetch_staff_cash_expenses: {
+        Args: {
+          p_from?: string
+          p_limit?: number
+          p_offset?: number
+          p_search?: string
+          p_status?: string
+          p_to?: string
+        }
+        Returns: Json
+      }
       fetch_staff_finance_data: {
         Args: Record<PropertyKey, never>
         Returns: Json
@@ -3496,6 +4317,41 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      fetch_staff_products: {
+        Args: { p_product_id?: string }
+        Returns: {
+          barcode: string | null
+          base_price: number
+          category_id: string | null
+          cost_price: number | null
+          created_at: string
+          description: string | null
+          id: string
+          image_url: string | null
+          item_code: string
+          max_stock: number | null
+          min_stock: number | null
+          name: string
+          normalization_version: number
+          organization_id: string
+          retail_price: number
+          search_name_norm: string
+          status: string
+          unit: string
+          updated_at: string
+          wholesale_price: number
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "products"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      fetch_staff_receivables_aging: {
+        Args: { p_limit?: number; p_offset?: number }
+        Returns: Json
+      }
       finalize_import_job:
         | { Args: { p_job_id: string }; Returns: Json }
         | {
@@ -3510,12 +4366,39 @@ export type Database = {
         }
         Returns: Json
       }
+      generate_order_code: { Args: Record<PropertyKey, never>; Returns: string }
+      get_admin_storefront_announcements: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          audience: string
+          color: string
+          content: string
+          created_at: string
+          ends_at: string
+          href: string
+          id: string
+          is_active: boolean
+          priority: number
+          starts_at: string
+          title: string
+          updated_at: string
+        }[]
+      }
+      get_ai_gateway_budget: { Args: Record<PropertyKey, never>; Returns: Json }
+      get_ai_gateway_runtime_config: {
+        Args: { p_user_id: string }
+        Returns: Json
+      }
       get_current_tenant_context: {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
       get_customer_account_statement: {
         Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      get_customer_invoice_pdf: {
+        Args: { p_invoice_id: string }
         Returns: Json
       }
       get_onyx_snapshot_analytics: {
@@ -3530,12 +4413,45 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      get_storefront_announcements: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          audience: string
+          color: string
+          content: string
+          ends_at: string
+          href: string
+          id: string
+          priority: number
+          starts_at: string
+          title: string
+        }[]
+      }
+      get_storefront_product_prices: {
+        Args: { p_product_ids: string[]; p_quantity?: number }
+        Returns: {
+          product_id: string
+          unit_price: number
+        }[]
+      }
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
+      list_customer_company_members: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      list_operational_task_assignees: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       list_organization_user_roles: {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
       normalize_arabic_search: { Args: { p_value: string }; Returns: string }
+      operational_tasks_can_manage: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       place_order: {
         Args: {
           _business_name: string
@@ -3557,6 +4473,10 @@ export type Database = {
         Returns: Json
       }
       preview_order_pricing: { Args: { _items: Json }; Returns: Json }
+      process_outbox_event: {
+        Args: { p_event_id: string; p_worker: string }
+        Returns: Json
+      }
       public_storefront_organization_id: {
         Args: Record<PropertyKey, never>
         Returns: string
@@ -3564,6 +4484,19 @@ export type Database = {
       public_storefront_warehouse_id: {
         Args: Record<PropertyKey, never>
         Returns: string
+      }
+      record_cash_expense: {
+        Args: {
+          p_amount: number
+          p_category: string
+          p_currency?: string
+          p_description: string
+          p_expense_date?: string
+          p_idempotency_key: string
+          p_payment_method?: string
+          p_reference?: string
+        }
+        Returns: Json
       }
       record_customer_payment: {
         Args: {
@@ -3585,6 +4518,14 @@ export type Database = {
         }
         Returns: Json
       }
+      record_onyx_order_export: {
+        Args: { p_item_count: number; p_order_id: string }
+        Returns: string
+      }
+      refresh_operational_tasks: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       refresh_product_tier_prices: {
         Args: { p_organization_id: string; p_product_id?: string }
         Returns: undefined
@@ -3592,6 +4533,16 @@ export type Database = {
       request_sales_quote: {
         Args: { p_lines: Json; p_notes?: string }
         Returns: string
+      }
+      reserve_ai_gateway_usage: {
+        Args: {
+          p_estimated_cost: number
+          p_estimated_input_tokens: number
+          p_estimated_output_tokens: number
+          p_request_id: string
+          p_user_id: string
+        }
+        Returns: Json
       }
       reserve_order_inventory: {
         Args: { p_order_id: string }
@@ -3614,6 +4565,14 @@ export type Database = {
           p_order_id: string
         }
         Returns: Json
+      }
+      revoke_customer_company_invitation: {
+        Args: { p_invitation_id: string }
+        Returns: boolean
+      }
+      revoke_customer_company_member: {
+        Args: { p_profile_id: string }
+        Returns: boolean
       }
       run_inventory_reconciliation: {
         Args: { p_snapshot_id: string }
@@ -3648,12 +4607,53 @@ export type Database = {
         }
         Returns: string
       }
+      save_product_price_grid: { Args: { p_changes: Json }; Returns: Json }
       save_reorder_template: {
         Args: { p_lines: Json; p_name: string; p_source_order_id?: string }
         Returns: string
       }
+      save_storefront_announcement: {
+        Args: {
+          p_announcement_id: string
+          p_audience: string
+          p_color: string
+          p_content: string
+          p_ends_at: string
+          p_href: string
+          p_is_active: boolean
+          p_priority: number
+          p_starts_at: string
+          p_title: string
+        }
+        Returns: string
+      }
+      set_inventory_reorder_point: {
+        Args: {
+          p_product_id: string
+          p_reason: string
+          p_reorder_point: number
+          p_warehouse_id: string
+        }
+        Returns: Json
+      }
       set_organization_user_roles: {
         Args: { p_profile_id: string; p_roles: string[] }
+        Returns: Json
+      }
+      set_stock_count_line: {
+        Args: {
+          p_counted_quantity: number
+          p_product_id: string
+          p_session_id: string
+        }
+        Returns: Json
+      }
+      start_stock_count: {
+        Args: {
+          p_idempotency_key: string
+          p_notes?: string
+          p_warehouse_id: string
+        }
         Returns: Json
       }
       submit_customer_order: {
@@ -3669,7 +4669,47 @@ export type Database = {
         }
         Returns: Json
       }
+      transfer_inventory: {
+        Args: {
+          p_destination_warehouse_id: string
+          p_idempotency_key: string
+          p_product_id: string
+          p_quantity: number
+          p_reason: string
+          p_source_warehouse_id: string
+        }
+        Returns: Json
+      }
+      update_operational_task_status: {
+        Args: {
+          p_resolution_note?: string
+          p_status: string
+          p_task_id: string
+        }
+        Returns: Json
+      }
+      upsert_operational_task: {
+        Args: {
+          p_description: string
+          p_due_at?: string
+          p_entity_id: string
+          p_entity_type: string
+          p_event_key: string
+          p_org: string
+          p_payload?: Json
+          p_priority: string
+          p_reopen?: boolean
+          p_role: string
+          p_title: string
+          p_type: string
+        }
+        Returns: string
+      }
       validate_checkout_cart: { Args: { p_items: Json }; Returns: Json }
+      void_cash_expense: {
+        Args: { p_expense_id: string; p_reason: string }
+        Returns: Json
+      }
     }
     Enums: {
       [_ in never]: never
