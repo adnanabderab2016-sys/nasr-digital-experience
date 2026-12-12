@@ -3351,6 +3351,7 @@ export type Database = {
           created_by: string | null
           data_quality_score: number | null
           error_summary: Json | null
+          external_source_reference: string | null
           failed_rows: number | null
           file_hash: string | null
           file_name: string | null
@@ -3381,6 +3382,7 @@ export type Database = {
           created_by?: string | null
           data_quality_score?: number | null
           error_summary?: Json | null
+          external_source_reference?: string | null
           failed_rows?: number | null
           file_hash?: string | null
           file_name?: string | null
@@ -3410,6 +3412,7 @@ export type Database = {
           created_by?: string | null
           data_quality_score?: number | null
           error_summary?: Json | null
+          external_source_reference?: string | null
           failed_rows?: number | null
           file_hash?: string | null
           file_name?: string | null
@@ -3606,6 +3609,7 @@ export type Database = {
           chunk_size_bytes: number
           created_at: string
           created_by: string | null
+          external_source_reference: string | null
           extraction_status: string
           file_hash: string
           file_name: string
@@ -3631,6 +3635,7 @@ export type Database = {
           chunk_size_bytes?: number
           created_at?: string
           created_by?: string | null
+          external_source_reference?: string | null
           extraction_status?: string
           file_hash: string
           file_name: string
@@ -3655,6 +3660,7 @@ export type Database = {
           chunk_size_bytes?: number
           created_at?: string
           created_by?: string | null
+          external_source_reference?: string | null
           extraction_status?: string
           file_hash?: string
           file_name?: string
@@ -6488,6 +6494,7 @@ export type Database = {
           completed_at: string | null
           completed_quantity: number | null
           counted_at: string | null
+          counted_by: string | null
           counted_quantity: number | null
           expected_last_movement_at: string | null
           expected_quantity: number
@@ -6506,6 +6513,7 @@ export type Database = {
           completed_at?: string | null
           completed_quantity?: number | null
           counted_at?: string | null
+          counted_by?: string | null
           counted_quantity?: number | null
           expected_last_movement_at?: string | null
           expected_quantity: number
@@ -6523,6 +6531,7 @@ export type Database = {
           completed_at?: string | null
           completed_quantity?: number | null
           counted_at?: string | null
+          counted_by?: string | null
           counted_quantity?: number | null
           expected_last_movement_at?: string | null
           expected_quantity?: number
@@ -6537,6 +6546,13 @@ export type Database = {
           variance?: number | null
         }
         Relationships: [
+          {
+            foreignKeyName: "stock_count_lines_counted_by_fkey"
+            columns: ["counted_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "stock_count_lines_organization_id_fkey"
             columns: ["organization_id"]
@@ -7319,20 +7335,36 @@ export type Database = {
         }
         Returns: Json
       }
-      create_import_job_idempotent: {
-        Args: {
-          p_file_hash: string
-          p_file_name: string
-          p_file_size: number
-          p_intent?: string
-          p_job_type: string
-          p_period_key?: string
-          p_profile_id?: string
-          p_request_key: string
-          p_source_system?: string
-        }
-        Returns: Json
-      }
+      create_import_job_idempotent:
+        | {
+            Args: {
+              p_external_source_reference: string
+              p_file_hash: string
+              p_file_name: string
+              p_file_size: number
+              p_intent?: string
+              p_job_type: string
+              p_period_key?: string
+              p_profile_id?: string
+              p_request_key: string
+              p_source_system?: string
+            }
+            Returns: Json
+          }
+        | {
+            Args: {
+              p_file_hash: string
+              p_file_name: string
+              p_file_size: number
+              p_intent?: string
+              p_job_type: string
+              p_period_key?: string
+              p_profile_id?: string
+              p_request_key: string
+              p_source_system?: string
+            }
+            Returns: Json
+          }
       create_import_upload_session: {
         Args: { p_job_id: string }
         Returns: Json
@@ -7421,6 +7453,10 @@ export type Database = {
         Args: { p_error_code: string; p_job_id: string; p_worker: string }
         Returns: Json
       }
+      fail_import_job_safely: {
+        Args: { p_error_summary: Json; p_job_id: string }
+        Returns: Json
+      }
       fail_outbox_event: {
         Args: {
           p_error_class: string
@@ -7485,6 +7521,14 @@ export type Database = {
       }
       fetch_staff_finance_data: {
         Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      fetch_staff_finance_invoice_page: {
+        Args: {
+          p_before_id?: string
+          p_before_issued_at?: string
+          p_limit?: number
+        }
         Returns: Json
       }
       fetch_staff_order_items: {
@@ -7601,6 +7645,10 @@ export type Database = {
             Args: { p_duplicate_action: string; p_job_id: string }
             Returns: Json
           }
+      finalize_import_job_without_manifest_guard: {
+        Args: { p_duplicate_action: string; p_job_id: string }
+        Returns: Json
+      }
       find_import_duplicate: {
         Args: {
           p_file_hash: string
@@ -8196,6 +8244,10 @@ export type Database = {
       }
       revoke_other_auth_sessions: {
         Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      rollback_import_snapshot: {
+        Args: { p_job_id: string; p_reason: string }
         Returns: Json
       }
       rollback_onyx_inventory_reconciliation: {
