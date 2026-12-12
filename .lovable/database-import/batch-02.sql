@@ -3736,7 +3736,7 @@ DO $product_images$
 BEGIN
 
   IF to_regclass('storage.objects') IS NOT NULL THEN
-    EXECUTE 'ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY';
+    -- Storage already has managed row security enabled.
     EXECUTE 'DROP POLICY IF EXISTS product_images_tenant_insert ON storage.objects';
     EXECUTE 'DROP POLICY IF EXISTS product_images_tenant_delete ON storage.objects';
     EXECUTE $policy$
