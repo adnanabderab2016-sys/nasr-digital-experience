@@ -428,6 +428,91 @@ export type Database = {
           },
         ]
       }
+      accounting_return_credit_memo_reversals: {
+        Row: {
+          created_at: string
+          created_by_profile_id: string
+          credit_memo_id: string
+          id: string
+          idempotency_key: string
+          organization_id: string
+          original_journal_entry_id: string
+          payload_fingerprint: string
+          reason: string
+          reversal_journal_entry_id: string
+          reversed_at: string
+          source_amount: number
+          source_currency: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by_profile_id: string
+          credit_memo_id: string
+          id?: string
+          idempotency_key: string
+          organization_id: string
+          original_journal_entry_id: string
+          payload_fingerprint: string
+          reason: string
+          reversal_journal_entry_id: string
+          reversed_at?: string
+          source_amount: number
+          source_currency: string
+        }
+        Update: {
+          created_at?: string
+          created_by_profile_id?: string
+          credit_memo_id?: string
+          id?: string
+          idempotency_key?: string
+          organization_id?: string
+          original_journal_entry_id?: string
+          payload_fingerprint?: string
+          reason?: string
+          reversal_journal_entry_id?: string
+          reversed_at?: string
+          source_amount?: number
+          source_currency?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "accounting_return_credit_memo_revers_created_by_profile_id_fkey"
+            columns: ["created_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "accounting_return_credit_memo_reversals_org_memo_fk"
+            columns: ["organization_id", "credit_memo_id"]
+            isOneToOne: true
+            referencedRelation: "customer_return_credit_memos"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "accounting_return_credit_memo_reversals_org_original_journal_fk"
+            columns: ["organization_id", "original_journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "accounting_journal_entries"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "accounting_return_credit_memo_reversals_org_reversal_journal_fk"
+            columns: ["organization_id", "reversal_journal_entry_id"]
+            isOneToOne: true
+            referencedRelation: "accounting_journal_entries"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "accounting_return_credit_memo_reversals_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       accounting_source_postings: {
         Row: {
           created_at: string
@@ -1014,6 +1099,106 @@ export type Database = {
           },
         ]
       }
+      async_export_jobs: {
+        Row: {
+          artifact_path: string | null
+          attempt_count: number
+          byte_size: number | null
+          completed_at: string | null
+          content_type: string | null
+          created_at: string
+          error_code: string | null
+          error_message: string | null
+          expires_at: string | null
+          export_type: string
+          file_name: string | null
+          filters: NonNullable<Json>
+          id: string
+          idempotency_key: string
+          lease_expires_at: string | null
+          lease_owner: string | null
+          next_attempt_at: string
+          organization_id: string
+          request_hash: string
+          requested_by: string
+          row_count: number | null
+          sha256: string | null
+          started_at: string | null
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          artifact_path?: string | null
+          attempt_count?: number
+          byte_size?: number | null
+          completed_at?: string | null
+          content_type?: string | null
+          created_at?: string
+          error_code?: string | null
+          error_message?: string | null
+          expires_at?: string | null
+          export_type: string
+          file_name?: string | null
+          filters: NonNullable<Json>
+          id?: string
+          idempotency_key: string
+          lease_expires_at?: string | null
+          lease_owner?: string | null
+          next_attempt_at?: string
+          organization_id: string
+          request_hash: string
+          requested_by: string
+          row_count?: number | null
+          sha256?: string | null
+          started_at?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          artifact_path?: string | null
+          attempt_count?: number
+          byte_size?: number | null
+          completed_at?: string | null
+          content_type?: string | null
+          created_at?: string
+          error_code?: string | null
+          error_message?: string | null
+          expires_at?: string | null
+          export_type?: string
+          file_name?: string | null
+          filters?: NonNullable<Json>
+          id?: string
+          idempotency_key?: string
+          lease_expires_at?: string | null
+          lease_owner?: string | null
+          next_attempt_at?: string
+          organization_id?: string
+          request_hash?: string
+          requested_by?: string
+          row_count?: number | null
+          sha256?: string | null
+          started_at?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "async_export_jobs_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "async_export_jobs_requested_by_fkey"
+            columns: ["requested_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       audit_logs: {
         Row: {
           action: string
@@ -1420,6 +1605,13 @@ export type Database = {
             referencedRelation: "categories"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "tenant_integrity_categories_parent_org_fk"
+            columns: ["parent_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id", "organization_id"]
+          },
         ]
       }
       central_synonym_dictionary: {
@@ -1563,6 +1755,27 @@ export type Database = {
             referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "tenant_integrity_activation_invitations_acceptor_org_fk"
+            columns: ["accepted_by_profile_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_activation_invitations_customer_org_fk"
+            columns: ["customer_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_activation_invitations_inviter_org_fk"
+            columns: ["invited_by_profile_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id", "organization_id"]
+          },
         ]
       }
       customer_addresses: {
@@ -1635,6 +1848,123 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "organizations"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_customer_addresses_customer_org_fk"
+            columns: ["customer_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id", "organization_id"]
+          },
+        ]
+      }
+      customer_cart_items: {
+        Row: {
+          cart_id: string
+          created_at: string
+          id: string
+          organization_id: string
+          product_id: string
+          quantity: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          cart_id: string
+          created_at?: string
+          id?: string
+          organization_id: string
+          product_id: string
+          quantity: number
+          updated_at?: string
+        }
+        Update: {
+          cart_id?: string
+          created_at?: string
+          id?: string
+          organization_id?: string
+          product_id?: string
+          quantity?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_cart_items_cart_id_organization_id_fkey"
+            columns: ["cart_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "customer_carts"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "customer_cart_items_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_cart_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_customer_cart_items_product_org_fk"
+            columns: ["product_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id", "organization_id"]
+          },
+        ]
+      }
+      customer_carts: {
+        Row: {
+          created_at: string
+          id: string
+          organization_id: string
+          profile_id: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          organization_id: string
+          profile_id: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          organization_id?: string
+          profile_id?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_carts_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_carts_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_customer_carts_profile_org_fk"
+            columns: ["profile_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id", "organization_id"]
           },
         ]
       }
@@ -1714,6 +2044,13 @@ export type Database = {
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "tenant_integrity_company_contacts_customer_org_fk"
+            columns: ["customer_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id", "organization_id"]
+          },
         ]
       }
       customer_company_invitations: {
@@ -1792,6 +2129,27 @@ export type Database = {
             referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "tenant_integrity_company_invitations_acceptor_org_fk"
+            columns: ["accepted_by", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_company_invitations_customer_org_fk"
+            columns: ["customer_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_company_invitations_inviter_org_fk"
+            columns: ["invited_by", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id", "organization_id"]
+          },
         ]
       }
       customer_company_memberships: {
@@ -1860,6 +2218,27 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_company_memberships_customer_org_fk"
+            columns: ["customer_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_company_memberships_inviter_org_fk"
+            columns: ["invited_by", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_company_memberships_profile_org_fk"
+            columns: ["profile_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id", "organization_id"]
           },
         ]
       }
@@ -1954,6 +2333,20 @@ export type Database = {
             referencedRelation: "products"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "tenant_integrity_invoice_items_invoice_org_fk"
+            columns: ["invoice_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "customer_invoices"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_invoice_items_product_org_fk"
+            columns: ["product_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id", "organization_id"]
+          },
         ]
       }
       customer_invoices: {
@@ -2024,6 +2417,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "organizations"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_invoices_customer_org_fk"
+            columns: ["customer_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_invoices_order_org_fk"
+            columns: ["order_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id", "organization_id"]
           },
         ]
       }
@@ -2096,6 +2503,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "organizations"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_customer_payments_customer_org_fk"
+            columns: ["customer_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_customer_payments_invoice_org_fk"
+            columns: ["invoice_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "customer_invoices"
+            referencedColumns: ["id", "organization_id"]
           },
         ]
       }
@@ -2206,6 +2627,10 @@ export type Database = {
           posted_at: string | null
           posted_by_profile_id: string | null
           return_request_id: string
+          reversal_journal_entry_id: string | null
+          reversal_reason: string | null
+          reversed_at: string | null
+          reversed_by_profile_id: string | null
           status: string
           subtotal_amount: number
           tax_amount: number
@@ -2229,6 +2654,10 @@ export type Database = {
           posted_at?: string | null
           posted_by_profile_id?: string | null
           return_request_id: string
+          reversal_journal_entry_id?: string | null
+          reversal_reason?: string | null
+          reversed_at?: string | null
+          reversed_by_profile_id?: string | null
           status?: string
           subtotal_amount: number
           tax_amount?: number
@@ -2251,6 +2680,10 @@ export type Database = {
           posted_at?: string | null
           posted_by_profile_id?: string | null
           return_request_id?: string
+          reversal_journal_entry_id?: string | null
+          reversal_reason?: string | null
+          reversed_at?: string | null
+          reversed_by_profile_id?: string | null
           status?: string
           subtotal_amount?: number
           tax_amount?: number
@@ -2303,6 +2736,13 @@ export type Database = {
             referencedColumns: ["organization_id", "id"]
           },
           {
+            foreignKeyName: "customer_return_credit_memos_org_reversal_journal_fk"
+            columns: ["organization_id", "reversal_journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "accounting_journal_entries"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
             foreignKeyName: "customer_return_credit_memos_organization_id_fkey"
             columns: ["organization_id"]
             isOneToOne: false
@@ -2321,6 +2761,13 @@ export type Database = {
             columns: ["return_request_id"]
             isOneToOne: false
             referencedRelation: "customer_return_requests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_return_credit_memos_reversed_by_profile_id_fkey"
+            columns: ["reversed_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
           {
@@ -2732,6 +3179,56 @@ export type Database = {
             columns: ["profile_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      import_job_request_keys: {
+        Row: {
+          actor_profile_id: string
+          created_at: string
+          import_job_id: string | null
+          organization_id: string
+          request_key: string
+          request_payload: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          actor_profile_id: string
+          created_at?: string
+          import_job_id?: string | null
+          organization_id: string
+          request_key: string
+          request_payload: NonNullable<Json>
+        }
+        Update: {
+          actor_profile_id?: string
+          created_at?: string
+          import_job_id?: string | null
+          organization_id?: string
+          request_key?: string
+          request_payload?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "import_job_request_keys_actor_profile_id_fkey"
+            columns: ["actor_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "import_job_request_keys_import_job_id_fkey"
+            columns: ["import_job_id"]
+            isOneToOne: true
+            referencedRelation: "import_jobs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "import_job_request_keys_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
         ]
@@ -3404,6 +3901,13 @@ export type Database = {
             referencedRelation: "onyx_snapshots"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "tenant_integrity_reconciliation_runs_snapshot_org_fk"
+            columns: ["snapshot_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "onyx_snapshots"
+            referencedColumns: ["id", "organization_id"]
+          },
         ]
       }
       inventory_transfer_batches: {
@@ -3472,6 +3976,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "warehouses"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_transfer_batches_destination_org_fk"
+            columns: ["destination_warehouse_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_transfer_batches_source_org_fk"
+            columns: ["source_warehouse_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id", "organization_id"]
           },
         ]
       }
@@ -3559,6 +4077,34 @@ export type Database = {
             referencedRelation: "warehouses"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "tenant_integrity_inventory_transfers_actor_org_fk"
+            columns: ["created_by", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_inventory_transfers_product_org_fk"
+            columns: ["product_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_inventory_transfers_source_warehouse_org_fk"
+            columns: ["source_warehouse_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_transfer_dest_warehouse_org_fk"
+            columns: ["destination_warehouse_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id", "organization_id"]
+          },
         ]
       }
       notifications: {
@@ -3606,6 +4152,421 @@ export type Database = {
             columns: ["profile_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      onyx_inventory_reconciliation_commands: {
+        Row: {
+          adjusted_lines: number
+          applied_at: string | null
+          applied_by: string | null
+          apply_idempotency_key: string | null
+          created_at: string
+          created_by: string
+          id: string
+          idempotency_key: string
+          organization_id: string
+          reason: string
+          rollback_idempotency_key: string | null
+          rollback_reason: string | null
+          rolled_back_at: string | null
+          rolled_back_by: string | null
+          snapshot_id: string
+          snapshot_metrics: NonNullable<Json>
+          snapshot_report_type: string
+          snapshot_row_count: number
+          snapshot_source_hash: string
+          source_row_count: number
+          status: string
+          warehouse_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          adjusted_lines?: number
+          applied_at?: string | null
+          applied_by?: string | null
+          apply_idempotency_key?: string | null
+          created_at?: string
+          created_by: string
+          id?: string
+          idempotency_key: string
+          organization_id: string
+          reason: string
+          rollback_idempotency_key?: string | null
+          rollback_reason?: string | null
+          rolled_back_at?: string | null
+          rolled_back_by?: string | null
+          snapshot_id: string
+          snapshot_metrics?: NonNullable<Json>
+          snapshot_report_type: string
+          snapshot_row_count: number
+          snapshot_source_hash: string
+          source_row_count?: number
+          status?: string
+          warehouse_id: string
+        }
+        Update: {
+          adjusted_lines?: number
+          applied_at?: string | null
+          applied_by?: string | null
+          apply_idempotency_key?: string | null
+          created_at?: string
+          created_by?: string
+          id?: string
+          idempotency_key?: string
+          organization_id?: string
+          reason?: string
+          rollback_idempotency_key?: string | null
+          rollback_reason?: string | null
+          rolled_back_at?: string | null
+          rolled_back_by?: string | null
+          snapshot_id?: string
+          snapshot_metrics?: NonNullable<Json>
+          snapshot_report_type?: string
+          snapshot_row_count?: number
+          snapshot_source_hash?: string
+          source_row_count?: number
+          status?: string
+          warehouse_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "onyx_inventory_reconciliation_commands_applied_by_fkey"
+            columns: ["applied_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "onyx_inventory_reconciliation_commands_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "onyx_inventory_reconciliation_commands_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "onyx_inventory_reconciliation_commands_rolled_back_by_fkey"
+            columns: ["rolled_back_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "onyx_inventory_reconciliation_commands_snapshot_id_fkey"
+            columns: ["snapshot_id"]
+            isOneToOne: false
+            referencedRelation: "onyx_snapshots"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "onyx_inventory_reconciliation_commands_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_onyx_commands_actor_org_fk"
+            columns: ["created_by", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_onyx_commands_snapshot_org_fk"
+            columns: ["snapshot_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "onyx_snapshots"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_onyx_commands_warehouse_org_fk"
+            columns: ["warehouse_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id", "organization_id"]
+          },
+        ]
+      }
+      onyx_inventory_reconciliation_items: {
+        Row: {
+          applied_delta: number | null
+          applied_last_movement_at: string | null
+          applied_movement_created_at: string | null
+          applied_movement_id: string | null
+          applied_quantity_on_hand: number | null
+          applied_quantity_reserved: number | null
+          applied_updated_at: string | null
+          baseline_balance_exists: boolean
+          baseline_last_movement_at: string | null
+          baseline_latest_movement_at: string | null
+          baseline_movement_count: number
+          baseline_quantity_on_hand: number
+          baseline_quantity_reserved: number
+          baseline_updated_at: string | null
+          command_id: string
+          created_at: string
+          id: string
+          item_code: string
+          organization_id: string
+          product_id: string
+          rollback_movement_id: string | null
+          rolled_back_at: string | null
+          snapshot_row_id: string
+          source_quantity: number
+          source_row_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          applied_delta?: number | null
+          applied_last_movement_at?: string | null
+          applied_movement_created_at?: string | null
+          applied_movement_id?: string | null
+          applied_quantity_on_hand?: number | null
+          applied_quantity_reserved?: number | null
+          applied_updated_at?: string | null
+          baseline_balance_exists: boolean
+          baseline_last_movement_at?: string | null
+          baseline_latest_movement_at?: string | null
+          baseline_movement_count: number
+          baseline_quantity_on_hand: number
+          baseline_quantity_reserved: number
+          baseline_updated_at?: string | null
+          command_id: string
+          created_at?: string
+          id?: string
+          item_code: string
+          organization_id: string
+          product_id: string
+          rollback_movement_id?: string | null
+          rolled_back_at?: string | null
+          snapshot_row_id: string
+          source_quantity: number
+          source_row_hash: string
+        }
+        Update: {
+          applied_delta?: number | null
+          applied_last_movement_at?: string | null
+          applied_movement_created_at?: string | null
+          applied_movement_id?: string | null
+          applied_quantity_on_hand?: number | null
+          applied_quantity_reserved?: number | null
+          applied_updated_at?: string | null
+          baseline_balance_exists?: boolean
+          baseline_last_movement_at?: string | null
+          baseline_latest_movement_at?: string | null
+          baseline_movement_count?: number
+          baseline_quantity_on_hand?: number
+          baseline_quantity_reserved?: number
+          baseline_updated_at?: string | null
+          command_id?: string
+          created_at?: string
+          id?: string
+          item_code?: string
+          organization_id?: string
+          product_id?: string
+          rollback_movement_id?: string | null
+          rolled_back_at?: string | null
+          snapshot_row_id?: string
+          source_quantity?: number
+          source_row_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "onyx_inventory_reconciliation_items_command_id_fkey"
+            columns: ["command_id"]
+            isOneToOne: false
+            referencedRelation: "onyx_inventory_reconciliation_commands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "onyx_inventory_reconciliation_items_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "onyx_inventory_reconciliation_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "onyx_inventory_reconciliation_items_snapshot_row_id_fkey"
+            columns: ["snapshot_row_id"]
+            isOneToOne: false
+            referencedRelation: "onyx_snapshot_rows"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_onyx_items_command_org_fk"
+            columns: ["command_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "onyx_inventory_reconciliation_commands"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_onyx_items_product_org_fk"
+            columns: ["product_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_onyx_items_snapshot_row_org_fk"
+            columns: ["snapshot_row_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "onyx_snapshot_rows"
+            referencedColumns: ["id", "organization_id"]
+          },
+        ]
+      }
+      onyx_live_sync_attempts: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          error_code: string | null
+          error_summary: string | null
+          external_request_id: string | null
+          http_status: number | null
+          id: string
+          operation: string
+          order_id: string | null
+          organization_id: string
+          request_sha256: string
+          response_sha256: string | null
+          snapshot_id: string | null
+          started_at: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          error_code?: string | null
+          error_summary?: string | null
+          external_request_id?: string | null
+          http_status?: number | null
+          id?: string
+          operation: string
+          order_id?: string | null
+          organization_id: string
+          request_sha256: string
+          response_sha256?: string | null
+          snapshot_id?: string | null
+          started_at?: string
+          status: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          error_code?: string | null
+          error_summary?: string | null
+          external_request_id?: string | null
+          http_status?: number | null
+          id?: string
+          operation?: string
+          order_id?: string | null
+          organization_id?: string
+          request_sha256?: string
+          response_sha256?: string | null
+          snapshot_id?: string | null
+          started_at?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "onyx_live_sync_attempts_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "onyx_live_sync_attempts_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "onyx_live_sync_attempts_snapshot_id_fkey"
+            columns: ["snapshot_id"]
+            isOneToOne: false
+            referencedRelation: "onyx_snapshots"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      onyx_order_export_requests: {
+        Row: {
+          actor_profile_id: string
+          audit_id: string | null
+          created_at: string
+          item_count: number
+          order_id: string
+          organization_id: string
+          request_key: string
+          source_snapshot_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          actor_profile_id: string
+          audit_id?: string | null
+          created_at?: string
+          item_count: number
+          order_id: string
+          organization_id: string
+          request_key: string
+          source_snapshot_id?: string | null
+        }
+        Update: {
+          actor_profile_id?: string
+          audit_id?: string | null
+          created_at?: string
+          item_count?: number
+          order_id?: string
+          organization_id?: string
+          request_key?: string
+          source_snapshot_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "onyx_order_export_requests_actor_profile_id_fkey"
+            columns: ["actor_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "onyx_order_export_requests_audit_id_fkey"
+            columns: ["audit_id"]
+            isOneToOne: true
+            referencedRelation: "audit_logs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "onyx_order_export_requests_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "onyx_order_export_requests_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
         ]
@@ -3662,6 +4623,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "onyx_snapshots"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_onyx_rows_snapshot_org_fk"
+            columns: ["snapshot_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "onyx_snapshots"
+            referencedColumns: ["id", "organization_id"]
           },
         ]
       }
@@ -3755,6 +4723,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "import_jobs"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_onyx_snapshot_import_org_fk"
+            columns: ["source_import_job_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "import_jobs"
+            referencedColumns: ["id", "organization_id"]
           },
         ]
       }
@@ -4025,6 +5000,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "organizations"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_orders_customer_org_fk"
+            columns: ["customer_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id", "organization_id"]
           },
         ]
       }
@@ -4552,6 +5534,13 @@ export type Database = {
             referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "tenant_integrity_products_category_org_fk"
+            columns: ["category_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "categories"
+            referencedColumns: ["id", "organization_id"]
+          },
         ]
       }
       profiles: {
@@ -4722,6 +5711,20 @@ export type Database = {
             referencedRelation: "purchase_orders"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "tenant_integrity_po_items_parent_org_fk"
+            columns: ["purchase_order_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_orders"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_po_items_product_org_fk"
+            columns: ["product_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id", "organization_id"]
+          },
         ]
       }
       purchase_orders: {
@@ -4829,6 +5832,109 @@ export type Database = {
             referencedRelation: "warehouses"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "tenant_integrity_purchase_orders_supplier_org_fk"
+            columns: ["supplier_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "suppliers"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_purchase_orders_warehouse_org_fk"
+            columns: ["warehouse_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id", "organization_id"]
+          },
+        ]
+      }
+      purchase_receipt_accounting_postings: {
+        Row: {
+          created_at: string
+          created_by_profile_id: string | null
+          id: string
+          idempotency_key: string
+          inventory_account_id: string
+          journal_entry_id: string
+          organization_id: string
+          payable_account_id: string
+          payload_fingerprint: string
+          receipt_id: string
+          source_amount: number
+          source_currency: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by_profile_id?: string | null
+          id?: string
+          idempotency_key: string
+          inventory_account_id: string
+          journal_entry_id: string
+          organization_id: string
+          payable_account_id: string
+          payload_fingerprint: string
+          receipt_id: string
+          source_amount: number
+          source_currency: string
+        }
+        Update: {
+          created_at?: string
+          created_by_profile_id?: string | null
+          id?: string
+          idempotency_key?: string
+          inventory_account_id?: string
+          journal_entry_id?: string
+          organization_id?: string
+          payable_account_id?: string
+          payload_fingerprint?: string
+          receipt_id?: string
+          source_amount?: number
+          source_currency?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_receipt_accounting_p_organization_id_inventory_ac_fkey"
+            columns: ["organization_id", "inventory_account_id"]
+            isOneToOne: false
+            referencedRelation: "accounting_accounts"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "purchase_receipt_accounting_p_organization_id_journal_entr_fkey"
+            columns: ["organization_id", "journal_entry_id"]
+            isOneToOne: true
+            referencedRelation: "accounting_journal_entries"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "purchase_receipt_accounting_p_organization_id_payable_acco_fkey"
+            columns: ["organization_id", "payable_account_id"]
+            isOneToOne: false
+            referencedRelation: "accounting_accounts"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "purchase_receipt_accounting_postings_created_by_profile_id_fkey"
+            columns: ["created_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_receipt_accounting_postings_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_receipt_accounting_postings_receipt_id_fkey"
+            columns: ["receipt_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_receipts"
+            referencedColumns: ["id"]
+          },
         ]
       }
       purchase_receipt_items: {
@@ -4894,6 +6000,27 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "purchase_receipts"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_receipt_items_po_item_org_fk"
+            columns: ["purchase_order_item_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_order_items"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_receipt_items_product_org_fk"
+            columns: ["product_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_receipt_items_receipt_org_fk"
+            columns: ["receipt_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_receipts"
+            referencedColumns: ["id", "organization_id"]
           },
         ]
       }
@@ -4967,6 +6094,20 @@ export type Database = {
             referencedRelation: "warehouses"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "tenant_integrity_purchase_receipts_order_org_fk"
+            columns: ["purchase_order_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_orders"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_purchase_receipts_warehouse_org_fk"
+            columns: ["warehouse_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id", "organization_id"]
+          },
         ]
       }
       reorder_template_items: {
@@ -5023,6 +6164,20 @@ export type Database = {
             referencedRelation: "reorder_templates"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "tenant_integrity_reorder_template_items_product_org_fk"
+            columns: ["product_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_reorder_template_items_template_org_fk"
+            columns: ["template_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "reorder_templates"
+            referencedColumns: ["id", "organization_id"]
+          },
         ]
       }
       reorder_templates: {
@@ -5075,6 +6230,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "orders"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_reorder_templates_customer_org_fk"
+            columns: ["customer_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_reorder_templates_source_order_org_fk"
+            columns: ["source_order_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id", "organization_id"]
           },
         ]
       }
@@ -5140,6 +6309,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "sales_quotes"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_sales_quote_items_product_org_fk"
+            columns: ["product_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_sales_quote_items_quote_org_fk"
+            columns: ["quote_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "sales_quotes"
+            referencedColumns: ["id", "organization_id"]
           },
         ]
       }
@@ -5218,6 +6401,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_sales_quotes_customer_org_fk"
+            columns: ["customer_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id", "organization_id"]
           },
         ]
       }
@@ -5506,6 +6696,67 @@ export type Database = {
           },
         ]
       }
+      storefront_saved_products: {
+        Row: {
+          created_at: string
+          id: string
+          organization_id: string
+          product_id: string
+          profile_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          organization_id: string
+          product_id: string
+          profile_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          organization_id?: string
+          product_id?: string
+          profile_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "storefront_saved_products_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "storefront_saved_products_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "storefront_saved_products_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_saved_products_product_org_fk"
+            columns: ["product_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "tenant_integrity_saved_products_profile_org_fk"
+            columns: ["profile_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id", "organization_id"]
+          },
+        ]
+      }
       suppliers: {
         Row: {
           address: string | null
@@ -5618,6 +6869,13 @@ export type Database = {
         }
         Relationships: [
           {
+            foreignKeyName: "tenant_integrity_warehouses_branch_org_fk"
+            columns: ["branch_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "branches"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
             foreignKeyName: "warehouses_branch_id_fkey"
             columns: ["branch_id"]
             isOneToOne: false
@@ -5646,8 +6904,20 @@ export type Database = {
         Args: { p_token: string }
         Returns: Json
       }
+      apply_onyx_inventory_reconciliation: {
+        Args: { p_command_id: string; p_idempotency_key: string }
+        Returns: Json
+      }
       approve_pricing_rule: {
         Args: { p_approval_note: string; p_rule_id: string }
+        Returns: Json
+      }
+      archive_admin_catalog_category: {
+        Args: { p_category_id: string }
+        Returns: Json
+      }
+      archive_admin_catalog_product: {
+        Args: { p_product_id: string }
         Returns: Json
       }
       calculate_active_pricing_rule_price: {
@@ -5673,6 +6943,7 @@ export type Database = {
         Args: { p_task_role: string }
         Returns: boolean
       }
+      cancel_my_async_export_job: { Args: { p_job_id: string }; Returns: Json }
       cancel_purchase_order: {
         Args: { p_purchase_order_id: string; p_reason: string }
         Returns: Json
@@ -5680,6 +6951,47 @@ export type Database = {
       cancel_stock_count: {
         Args: { p_reason: string; p_session_id: string }
         Returns: Json
+      }
+      claim_async_export_jobs: {
+        Args: {
+          p_job_id?: string
+          p_lease_seconds?: number
+          p_limit?: number
+          p_worker: string
+        }
+        Returns: {
+          artifact_path: string | null
+          attempt_count: number
+          byte_size: number | null
+          completed_at: string | null
+          content_type: string | null
+          created_at: string
+          error_code: string | null
+          error_message: string | null
+          expires_at: string | null
+          export_type: string
+          file_name: string | null
+          filters: NonNullable<Json>
+          id: string
+          idempotency_key: string
+          lease_expires_at: string | null
+          lease_owner: string | null
+          next_attempt_at: string
+          organization_id: string
+          request_hash: string
+          requested_by: string
+          row_count: number | null
+          sha256: string | null
+          started_at: string | null
+          status: string
+          updated_at: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "async_export_jobs"
+          isOneToOne: false
+          isSetofReturn: true
+        }
       }
       claim_background_jobs: {
         Args: { p_limit?: number; p_queue: string; p_worker: string }
@@ -5715,6 +7027,42 @@ export type Database = {
         SetofOptions: {
           from: "*"
           to: "background_jobs"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      claim_my_async_export_job: {
+        Args: { p_job_id: string; p_worker: string }
+        Returns: {
+          artifact_path: string | null
+          attempt_count: number
+          byte_size: number | null
+          completed_at: string | null
+          content_type: string | null
+          created_at: string
+          error_code: string | null
+          error_message: string | null
+          expires_at: string | null
+          export_type: string
+          file_name: string | null
+          filters: NonNullable<Json>
+          id: string
+          idempotency_key: string
+          lease_expires_at: string | null
+          lease_owner: string | null
+          next_attempt_at: string
+          organization_id: string
+          request_hash: string
+          requested_by: string
+          row_count: number | null
+          sha256: string | null
+          started_at: string | null
+          status: string
+          updated_at: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "async_export_jobs"
           isOneToOne: false
           isSetofReturn: true
         }
@@ -5755,6 +7103,10 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      clear_expired_async_export_artifact: {
+        Args: { p_job_id: string; p_object_path: string }
+        Returns: boolean
+      }
       complete_ai_gateway_usage: {
         Args: {
           p_actual_cost: number
@@ -5787,6 +7139,19 @@ export type Database = {
         }
         Returns: Json
       }
+      complete_async_export_job: {
+        Args: {
+          p_byte_size: number
+          p_content_type: string
+          p_file_name: string
+          p_job_id: string
+          p_object_path: string
+          p_row_count: number
+          p_sha256: string
+          p_worker: string
+        }
+        Returns: Json
+      }
       complete_stock_count: { Args: { p_session_id: string }; Returns: Json }
       configure_ai_usage_budget: { Args: { p_settings: Json }; Returns: Json }
       create_accounting_account: {
@@ -5797,6 +7162,10 @@ export type Database = {
           p_name: string
           p_parent_account_id?: string
         }
+        Returns: Json
+      }
+      create_admin_catalog_category: {
+        Args: { p_code?: string; p_name: string; p_parent_id?: string }
         Returns: Json
       }
       create_cash_expense_journal_draft: {
@@ -5878,6 +7247,20 @@ export type Database = {
         }
         Returns: Json
       }
+      create_import_job_idempotent: {
+        Args: {
+          p_file_hash: string
+          p_file_name: string
+          p_file_size: number
+          p_intent?: string
+          p_job_type: string
+          p_period_key?: string
+          p_profile_id?: string
+          p_request_key: string
+          p_source_system?: string
+        }
+        Returns: Json
+      }
       create_import_upload_session: {
         Args: { p_job_id: string }
         Returns: Json
@@ -5920,6 +7303,10 @@ export type Database = {
         Returns: string
       }
       current_profile_id: { Args: Record<PropertyKey, never>; Returns: string }
+      customer_company_invitation_sha256: {
+        Args: { p_token: string }
+        Returns: string
+      }
       customer_product_unit_price: {
         Args: {
           p_organization_id: string
@@ -5942,6 +7329,10 @@ export type Database = {
         Returns: boolean
       }
       ensure_profile: { Args: { _full_name?: string }; Returns: Json }
+      fail_async_export_job: {
+        Args: { p_error_code: string; p_job_id: string; p_worker: string }
+        Returns: Json
+      }
       fail_outbox_event: {
         Args: {
           p_error_class: string
@@ -5978,6 +7369,10 @@ export type Database = {
         Returns: Json
       }
       fetch_purchase_orders: { Args: Record<PropertyKey, never>; Returns: Json }
+      fetch_purchase_receipt_accounting_queue: {
+        Args: { p_limit?: number; p_purchase_order_id?: string }
+        Returns: Json
+      }
       fetch_staff_cash_expenses: {
         Args: {
           p_from?: string
@@ -6202,6 +7597,7 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      get_customer_cart: { Args: Record<PropertyKey, never>; Returns: Json }
       get_customer_invoice_pdf: {
         Args: { p_invoice_id: string }
         Returns: Json
@@ -6210,8 +7606,19 @@ export type Database = {
         Args: { p_credit_memo_id: string }
         Returns: Json
       }
-      get_finance_document_print_options: {
-        Args: { p_limit?: number }
+      get_finance_document_print_options:
+        | { Args: { p_limit?: number }; Returns: Json }
+        | { Args: { p_limit: number; p_offset: number }; Returns: Json }
+      get_my_async_export_download: {
+        Args: { p_job_id: string }
+        Returns: Json
+      }
+      get_onyx_live_sync_attempt_evidence: {
+        Args: { p_snapshot_id: string }
+        Returns: Json
+      }
+      get_onyx_reconciliation_warehouses: {
+        Args: Record<PropertyKey, never>
         Returns: Json
       }
       get_onyx_snapshot_analytics: {
@@ -6235,9 +7642,30 @@ export type Database = {
         Args: { p_customer_id: string }
         Returns: Json
       }
+      get_staff_customer_account_statement_full: {
+        Args: { p_customer_id: string }
+        Returns: Json
+      }
       get_staff_customer_invoice_print_data: {
         Args: { p_invoice_id: string }
         Returns: Json
+      }
+      get_staff_dashboard_metrics: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          active_customers: number
+          active_products: number
+          available_stock: number
+          completed_sales: number
+          orders_cancelled: number
+          orders_completed: number
+          orders_confirmed: number
+          orders_pending: number
+          orders_preparing: number
+          orders_ready: number
+          orders_total: number
+          receivables_issued: number
+        }[]
       }
       get_store_executive_analytics: {
         Args: Record<PropertyKey, never>
@@ -6256,6 +7684,16 @@ export type Database = {
           starts_at: string
           title: string
         }[]
+      }
+      get_storefront_catalog_page: {
+        Args: {
+          p_available_only?: boolean
+          p_category_id?: string
+          p_page?: number
+          p_page_size?: number
+          p_search?: string
+        }
+        Returns: Json
       }
       get_storefront_product_prices: {
         Args: { p_product_ids: string[]; p_quantity?: number }
@@ -6316,8 +7754,13 @@ export type Database = {
           unit: string
         }[]
       }
+      list_my_async_export_jobs: { Args: { p_limit?: number }; Returns: Json }
       list_my_customer_return_requests: {
         Args: { p_order_id: string }
+        Returns: Json
+      }
+      list_onyx_inventory_reconciliation_commands: {
+        Args: { p_snapshot_id: string }
         Returns: Json
       }
       list_operational_task_assignees: {
@@ -6328,7 +7771,19 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      list_storefront_saved_products: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
       normalize_arabic_search: { Args: { p_value: string }; Returns: string }
+      normalize_storefront_catalog_search: {
+        Args: { p_value: string }
+        Returns: string
+      }
+      normalize_storefront_catalog_text: {
+        Args: { p_value: string }
+        Returns: string
+      }
       operational_tasks_can_manage: {
         Args: Record<PropertyKey, never>
         Returns: boolean
@@ -6359,6 +7814,15 @@ export type Database = {
         }
         Returns: Json
       }
+      prepare_purchase_receipt_accounting_draft: {
+        Args: {
+          p_idempotency_key: string
+          p_inventory_account_id: string
+          p_payable_account_id: string
+          p_receipt_id: string
+        }
+        Returns: Json
+      }
       preview_customer_order_pricing: {
         Args: { p_items: Json; p_surface: string }
         Returns: Json
@@ -6368,6 +7832,15 @@ export type Database = {
           p_customer_id: string
           p_product_id: string
           p_quantity: number
+        }
+        Returns: Json
+      }
+      preview_onyx_inventory_reconciliation: {
+        Args: {
+          p_idempotency_key: string
+          p_reason: string
+          p_snapshot_id: string
+          p_warehouse_id: string
         }
         Returns: Json
       }
@@ -6448,17 +7921,63 @@ export type Database = {
         }
         Returns: Json
       }
+      record_onyx_live_sync_attempt: {
+        Args: {
+          p_attempt_id: string
+          p_error_code: string
+          p_error_summary: string
+          p_external_request_id: string
+          p_http_status: number
+          p_operation: string
+          p_order_id: string
+          p_organization_id: string
+          p_request_sha256: string
+          p_response_sha256: string
+          p_snapshot_id: string
+          p_status: string
+        }
+        Returns: string
+      }
       record_onyx_order_export: {
-        Args: { p_item_count: number; p_order_id: string }
+        Args: {
+          p_item_count: number
+          p_order_id: string
+          p_request_key?: string
+          p_source_snapshot_id?: string
+        }
         Returns: string
       }
       refresh_operational_tasks: {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      refresh_operational_tasks_pre_credit_memo_v1: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      refresh_operational_tasks_pre_purchase_v1: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      refresh_operational_tasks_pre_stock_count_v1: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       refresh_product_tier_prices: {
         Args: { p_organization_id: string; p_product_id?: string }
         Returns: undefined
+      }
+      rename_admin_catalog_category: {
+        Args: { p_category_id: string; p_name: string }
+        Returns: Json
+      }
+      request_async_export_job: {
+        Args: {
+          p_export_type: string
+          p_filters: Json
+          p_idempotency_key: string
+        }
+        Returns: Json
       }
       request_customer_return: {
         Args: {
@@ -6521,6 +8040,14 @@ export type Database = {
         }
         Returns: undefined
       }
+      reverse_customer_return_credit_memo: {
+        Args: {
+          p_credit_memo_id: string
+          p_idempotency_key: string
+          p_reason: string
+        }
+        Returns: Json
+      }
       review_customer_return_request: {
         Args: {
           p_decision: string
@@ -6550,8 +8077,20 @@ export type Database = {
         Args: { p_profile_id: string }
         Returns: boolean
       }
+      rollback_onyx_inventory_reconciliation: {
+        Args: {
+          p_command_id: string
+          p_idempotency_key: string
+          p_reason: string
+        }
+        Returns: Json
+      }
       run_inventory_reconciliation: {
         Args: { p_snapshot_id: string }
+        Returns: Json
+      }
+      save_admin_catalog_product: {
+        Args: { p_payload: Json; p_product_id: string }
         Returns: Json
       }
       save_customer_address: {
@@ -6643,6 +8182,10 @@ export type Database = {
         }
         Returns: Json
       }
+      set_storefront_saved_product: {
+        Args: { p_product_id: string; p_saved: boolean }
+        Returns: Json
+      }
       start_stock_count: {
         Args: {
           p_idempotency_key: string
@@ -6650,6 +8193,10 @@ export type Database = {
           p_warehouse_id: string
         }
         Returns: Json
+      }
+      storefront_catalog_token_matches: {
+        Args: { p_candidate: string; p_query: string }
+        Returns: boolean
       }
       submit_customer_order: {
         Args: {
@@ -6668,6 +8215,14 @@ export type Database = {
         Args: { p_purchase_order_id: string }
         Returns: Json
       }
+      sweep_expired_async_export_jobs: {
+        Args: { p_limit?: number }
+        Returns: {
+          job_id: string
+          object_path: string
+        }[]
+      }
+      sync_customer_cart: { Args: { p_items: Json }; Returns: Json }
       transfer_inventory: {
         Args: {
           p_destination_warehouse_id: string
