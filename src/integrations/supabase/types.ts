@@ -2308,6 +2308,143 @@ export type Database = {
           },
         ]
       }
+      customer_interaction_follow_up_events: {
+        Row: {
+          action: string
+          actor_id: string
+          created_at: string
+          id: string
+          idempotency_key: string
+          interaction_id: string
+          new_due_at: string | null
+          old_due_at: string | null
+          organization_id: string
+          reason: string | null
+          task_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id: string
+          created_at?: string
+          id?: string
+          idempotency_key: string
+          interaction_id: string
+          new_due_at?: string | null
+          old_due_at?: string | null
+          organization_id: string
+          reason?: string | null
+          task_id: string
+        }
+        Update: {
+          action?: string
+          actor_id?: string
+          created_at?: string
+          id?: string
+          idempotency_key?: string
+          interaction_id?: string
+          new_due_at?: string | null
+          old_due_at?: string | null
+          organization_id?: string
+          reason?: string | null
+          task_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_interaction_follow_up_events_actor_id_fkey"
+            columns: ["actor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_interaction_follow_up_events_interaction_id_fkey"
+            columns: ["interaction_id"]
+            isOneToOne: false
+            referencedRelation: "customer_interactions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_interaction_follow_up_events_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_interaction_follow_up_events_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "ai_tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_interactions: {
+        Row: {
+          created_at: string
+          customer_id: string
+          details: string
+          id: string
+          idempotency_key: string
+          interaction_at: string
+          interaction_type: string
+          next_follow_up_at: string | null
+          organization_id: string
+          recorded_by: string
+          subject: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          customer_id: string
+          details: string
+          id?: string
+          idempotency_key: string
+          interaction_at?: string
+          interaction_type: string
+          next_follow_up_at?: string | null
+          organization_id: string
+          recorded_by: string
+          subject: string
+        }
+        Update: {
+          created_at?: string
+          customer_id?: string
+          details?: string
+          id?: string
+          idempotency_key?: string
+          interaction_at?: string
+          interaction_type?: string
+          next_follow_up_at?: string | null
+          organization_id?: string
+          recorded_by?: string
+          subject?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_interactions_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_interactions_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_interactions_recorded_by_fkey"
+            columns: ["recorded_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       customer_invoice_items: {
         Row: {
           created_at: string
@@ -2500,6 +2637,83 @@ export type Database = {
           },
         ]
       }
+      customer_payment_receipts: {
+        Row: {
+          allocation_count: number
+          created_at: string
+          created_by: string | null
+          currency: string
+          customer_id: string
+          id: string
+          idempotency_key: string
+          notes: string | null
+          organization_id: string
+          paid_at: string
+          payment_method: string
+          receipt_number: number
+          reference: string | null
+          request_fingerprint: string
+          total_amount: number
+        }
+        ComputedFields: never
+        Insert: {
+          allocation_count: number
+          created_at?: string
+          created_by?: string | null
+          currency: string
+          customer_id: string
+          id?: string
+          idempotency_key: string
+          notes?: string | null
+          organization_id: string
+          paid_at?: string
+          payment_method: string
+          receipt_number?: never
+          reference?: string | null
+          request_fingerprint: string
+          total_amount: number
+        }
+        Update: {
+          allocation_count?: number
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          customer_id?: string
+          id?: string
+          idempotency_key?: string
+          notes?: string | null
+          organization_id?: string
+          paid_at?: string
+          payment_method?: string
+          receipt_number?: never
+          reference?: string | null
+          request_fingerprint?: string
+          total_amount?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_payment_receipts_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_payment_receipts_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_payment_receipts_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       customer_payments: {
         Row: {
           amount: number
@@ -2513,6 +2727,7 @@ export type Database = {
           organization_id: string
           paid_at: string
           payment_method: string
+          receipt_id: string | null
           reference: string | null
           request_fingerprint: string | null
         }
@@ -2529,6 +2744,7 @@ export type Database = {
           organization_id: string
           paid_at?: string
           payment_method: string
+          receipt_id?: string | null
           reference?: string | null
           request_fingerprint?: string | null
         }
@@ -2544,6 +2760,7 @@ export type Database = {
           organization_id?: string
           paid_at?: string
           payment_method?: string
+          receipt_id?: string | null
           reference?: string | null
           request_fingerprint?: string | null
         }
@@ -2575,6 +2792,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "organizations"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_payments_receipt_tenant_fk"
+            columns: ["receipt_id", "organization_id", "customer_id"]
+            isOneToOne: false
+            referencedRelation: "customer_payment_receipts"
+            referencedColumns: ["id", "organization_id", "customer_id"]
           },
           {
             foreignKeyName: "tenant_integrity_customer_payments_customer_org_fk"
@@ -3188,6 +3412,266 @@ export type Database = {
           {
             foreignKeyName: "customer_return_requests_reviewed_by_fkey"
             columns: ["reviewed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_service_case_events: {
+        Row: {
+          actor_id: string
+          case_id: string
+          created_at: string
+          event_type: string
+          id: string
+          new_value: NonNullable<Json>
+          note: string | null
+          old_value: NonNullable<Json>
+          organization_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id: string
+          case_id: string
+          created_at?: string
+          event_type: string
+          id?: string
+          new_value?: NonNullable<Json>
+          note?: string | null
+          old_value?: NonNullable<Json>
+          organization_id: string
+        }
+        Update: {
+          actor_id?: string
+          case_id?: string
+          created_at?: string
+          event_type?: string
+          id?: string
+          new_value?: NonNullable<Json>
+          note?: string | null
+          old_value?: NonNullable<Json>
+          organization_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_service_case_events_actor_id_fkey"
+            columns: ["actor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_service_case_events_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "customer_service_cases"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_service_case_events_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_service_case_messages: {
+        Row: {
+          author_profile_id: string
+          author_side: string
+          case_id: string
+          created_at: string
+          customer_id: string
+          id: string
+          message: string
+          organization_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_profile_id: string
+          author_side: string
+          case_id: string
+          created_at?: string
+          customer_id: string
+          id?: string
+          message: string
+          organization_id: string
+        }
+        Update: {
+          author_profile_id?: string
+          author_side?: string
+          case_id?: string
+          created_at?: string
+          customer_id?: string
+          id?: string
+          message?: string
+          organization_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_service_case_messages_author_profile_id_fkey"
+            columns: ["author_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_service_case_messages_case_id_fkey"
+            columns: ["case_id"]
+            isOneToOne: false
+            referencedRelation: "customer_service_cases"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_service_case_messages_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_service_case_messages_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_service_cases: {
+        Row: {
+          case_code: string
+          case_type: string
+          closed_at: string | null
+          created_at: string
+          created_by: string
+          customer_id: string
+          description: string
+          escalated_at: string | null
+          escalation_level: number
+          first_response_at: string | null
+          id: string
+          idempotency_key: string
+          organization_id: string
+          priority: string
+          resolution_due_at: string | null
+          resolution_note: string | null
+          resolved_at: string | null
+          response_due_at: string | null
+          status: string
+          subject: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          case_code: string
+          case_type: string
+          closed_at?: string | null
+          created_at?: string
+          created_by: string
+          customer_id: string
+          description: string
+          escalated_at?: string | null
+          escalation_level?: number
+          first_response_at?: string | null
+          id?: string
+          idempotency_key: string
+          organization_id: string
+          priority?: string
+          resolution_due_at?: string | null
+          resolution_note?: string | null
+          resolved_at?: string | null
+          response_due_at?: string | null
+          status?: string
+          subject: string
+          updated_at?: string
+        }
+        Update: {
+          case_code?: string
+          case_type?: string
+          closed_at?: string | null
+          created_at?: string
+          created_by?: string
+          customer_id?: string
+          description?: string
+          escalated_at?: string | null
+          escalation_level?: number
+          first_response_at?: string | null
+          id?: string
+          idempotency_key?: string
+          organization_id?: string
+          priority?: string
+          resolution_due_at?: string | null
+          resolution_note?: string | null
+          resolved_at?: string | null
+          response_due_at?: string | null
+          status?: string
+          subject?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_service_cases_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_service_cases_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_service_cases_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_service_sla_policies: {
+        Row: {
+          first_response_minutes: number
+          organization_id: string
+          priority: string
+          resolution_minutes: number
+          updated_at: string
+          updated_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          first_response_minutes: number
+          organization_id: string
+          priority: string
+          resolution_minutes: number
+          updated_at?: string
+          updated_by: string
+        }
+        Update: {
+          first_response_minutes?: number
+          organization_id?: string
+          priority?: string
+          resolution_minutes?: number
+          updated_at?: string
+          updated_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_service_sla_policies_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_service_sla_policies_updated_by_fkey"
+            columns: ["updated_by"]
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
@@ -4362,6 +4846,9 @@ export type Database = {
         Row: {
           body: string | null
           created_at: string
+          dedupe_key: string | null
+          entity_id: string | null
+          entity_type: string | null
           id: string
           is_read: boolean
           organization_id: string | null
@@ -4373,6 +4860,9 @@ export type Database = {
         Insert: {
           body?: string | null
           created_at?: string
+          dedupe_key?: string | null
+          entity_id?: string | null
+          entity_type?: string | null
           id?: string
           is_read?: boolean
           organization_id?: string | null
@@ -4383,6 +4873,9 @@ export type Database = {
         Update: {
           body?: string | null
           created_at?: string
+          dedupe_key?: string | null
+          entity_id?: string | null
+          entity_type?: string | null
           id?: string
           is_read?: boolean
           organization_id?: string | null
@@ -7187,6 +7680,14 @@ export type Database = {
         Args: { p_token: string }
         Returns: Json
       }
+      add_customer_service_case_staff_message: {
+        Args: { p_case_id: string; p_message: string }
+        Returns: Json
+      }
+      add_my_customer_service_case_message: {
+        Args: { p_case_id: string; p_message: string }
+        Returns: Json
+      }
       apply_onyx_inventory_reconciliation: {
         Args: { p_command_id: string; p_idempotency_key: string }
         Returns: Json
@@ -7210,6 +7711,14 @@ export type Database = {
           p_quantity: number
         }
         Returns: undefined
+      }
+      assign_operational_task: {
+        Args: { p_assigned_to?: string; p_task_id: string }
+        Returns: Json
+      }
+      assign_operational_tasks: {
+        Args: { p_assigned_to?: string; p_task_ids: string[] }
+        Returns: Json
       }
       calculate_active_pricing_rule_price: {
         Args: {
@@ -7251,6 +7760,10 @@ export type Database = {
         Returns: boolean
       }
       cancel_my_async_export_job: { Args: { p_job_id: string }; Returns: Json }
+      cancel_operational_task: {
+        Args: { p_reason: string; p_task_id: string }
+        Returns: Json
+      }
       cancel_purchase_order: {
         Args: { p_purchase_order_id: string; p_reason: string }
         Returns: Json
@@ -7536,6 +8049,17 @@ export type Database = {
         }
         Returns: Json
       }
+      create_customer_service_case: {
+        Args: {
+          p_case_type: string
+          p_customer_id: string
+          p_description: string
+          p_idempotency_key: string
+          p_priority?: string
+          p_subject: string
+        }
+        Returns: Json
+      }
       create_customer_source_reversal_draft: {
         Args: {
           p_idempotency_key: string
@@ -7748,6 +8272,14 @@ export type Database = {
           p_limit?: number
           p_offset?: number
           p_to?: string
+        }
+        Returns: Json
+      }
+      fetch_purchase_order_receipt_history: {
+        Args: {
+          p_limit?: number
+          p_offset?: number
+          p_purchase_order_id: string
         }
         Returns: Json
       }
@@ -7999,8 +8531,20 @@ export type Database = {
         Returns: Json
       }
       get_customer_cart: { Args: Record<PropertyKey, never>; Returns: Json }
+      get_customer_interaction_history: {
+        Args: { p_customer_id: string; p_limit?: number }
+        Returns: Json
+      }
       get_customer_invoice_pdf: {
         Args: { p_invoice_id: string }
+        Returns: Json
+      }
+      get_customer_payment_receipt_print_options: {
+        Args: { p_limit?: number; p_offset?: number }
+        Returns: Json
+      }
+      get_customer_retention_aggregate: {
+        Args: { p_as_of?: string; p_period_days?: number }
         Returns: Json
       }
       get_customer_return_credit_memo_pdf: {
@@ -8011,12 +8555,49 @@ export type Database = {
         Args: { p_receipt_id: string }
         Returns: Json
       }
+      get_customer_service_case_messages: {
+        Args: { p_case_id: string }
+        Returns: Json
+      }
+      get_customer_service_case_operations: {
+        Args: { p_customer_id: string; p_limit?: number }
+        Returns: Json
+      }
+      get_customer_service_cases: {
+        Args: { p_customer_id: string; p_limit?: number }
+        Returns: Json
+      }
+      get_customer_service_sla_policies: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      get_customer_service_work_queue: {
+        Args: {
+          p_after_created_at?: string
+          p_after_id?: string
+          p_assignment_filter?: string
+          p_limit?: number
+          p_overdue_only?: boolean
+          p_priority?: string
+          p_search?: string
+          p_status?: string
+        }
+        Returns: Json
+      }
       get_finance_document_print_options:
         | { Args: { p_limit?: number }; Returns: Json }
         | { Args: { p_limit: number; p_offset: number }; Returns: Json }
       get_intelligence_aggregate: { Args: { p_request: Json }; Returns: Json }
+      get_inventory_intelligence_aggregate: {
+        Args: { p_as_of: string; p_period_from: string; p_period_to: string }
+        Returns: Json
+      }
       get_my_async_export_download: {
         Args: { p_job_id: string }
+        Returns: Json
+      }
+      get_my_customer_service_cases: {
+        Args: { p_limit?: number }
         Returns: Json
       }
       get_onyx_live_sync_attempt_evidence: {
@@ -8043,6 +8624,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      get_purchase_receipt_print_data: {
+        Args: { p_receipt_id: string }
+        Returns: Json
+      }
       get_staff_customer_360: { Args: { p_customer_id: string }; Returns: Json }
       get_staff_customer_account_statement: {
         Args: { p_customer_id: string }
@@ -8054,6 +8639,10 @@ export type Database = {
       }
       get_staff_customer_invoice_print_data: {
         Args: { p_invoice_id: string }
+        Returns: Json
+      }
+      get_staff_customer_payment_receipt_print_data: {
+        Args: { p_receipt_id: string }
         Returns: Json
       }
       get_staff_dashboard_metrics: {
@@ -8194,6 +8783,27 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: string[]
       }
+      manage_customer_interaction_follow_up: {
+        Args: {
+          p_action: string
+          p_idempotency_key?: string
+          p_interaction_id: string
+          p_new_due_at?: string
+          p_reason?: string
+        }
+        Returns: Json
+      }
+      manage_customer_service_case_operations: {
+        Args: {
+          p_assigned_to: string
+          p_case_id: string
+          p_escalate?: boolean
+          p_note?: string
+          p_resolution_due_at: string
+          p_response_due_at: string
+        }
+        Returns: Json
+      }
       normalize_arabic_search: { Args: { p_value: string }; Returns: string }
       normalize_storefront_catalog_search: {
         Args: { p_value: string }
@@ -8320,6 +8930,18 @@ export type Database = {
         }
         Returns: Json
       }
+      record_customer_interaction: {
+        Args: {
+          p_customer_id: string
+          p_details: string
+          p_idempotency_key: string
+          p_interaction_at?: string
+          p_interaction_type: string
+          p_next_follow_up_at?: string
+          p_subject: string
+        }
+        Returns: string
+      }
       record_customer_payment: {
         Args: {
           p_amount: number
@@ -8330,6 +8952,16 @@ export type Database = {
           p_reference?: string
         }
         Returns: string
+      }
+      record_customer_payment_allocation: {
+        Args: {
+          p_allocations: Json
+          p_idempotency_key: string
+          p_notes?: string
+          p_payment_method: string
+          p_reference?: string
+        }
+        Returns: Json
       }
       record_import_upload_chunk: {
         Args: {
@@ -8619,6 +9251,14 @@ export type Database = {
         }
         Returns: Json
       }
+      set_customer_service_sla_policy: {
+        Args: {
+          p_first_response_minutes: number
+          p_priority: string
+          p_resolution_minutes: number
+        }
+        Returns: Json
+      }
       set_inventory_reorder_point: {
         Args: {
           p_product_id: string
@@ -8706,12 +9346,33 @@ export type Database = {
         }
         Returns: Json
       }
+      update_customer_service_case: {
+        Args: {
+          p_case_id: string
+          p_note?: string
+          p_priority?: string
+          p_status?: string
+        }
+        Returns: Json
+      }
+      update_manual_operational_task: {
+        Args: { p_description?: string; p_task_id: string; p_title: string }
+        Returns: Json
+      }
+      update_operational_task_details: {
+        Args: { p_due_at?: string; p_priority: string; p_task_id: string }
+        Returns: Json
+      }
       update_operational_task_status: {
         Args: {
           p_resolution_note?: string
           p_status: string
           p_task_id: string
         }
+        Returns: Json
+      }
+      update_operational_tasks_details: {
+        Args: { p_due_at?: string; p_priority: string; p_task_ids: string[] }
         Returns: Json
       }
       upsert_operational_task: {
