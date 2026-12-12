@@ -329,6 +329,72 @@ export type Database = {
           },
         ]
       }
+      accounting_journal_reversals: {
+        Row: {
+          created_at: string
+          created_by_profile_id: string | null
+          id: string
+          idempotency_key: string
+          organization_id: string
+          original_journal_entry_id: string
+          payload_fingerprint: string
+          reason: string
+          reversal_journal_entry_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by_profile_id?: string | null
+          id?: string
+          idempotency_key: string
+          organization_id: string
+          original_journal_entry_id: string
+          payload_fingerprint: string
+          reason: string
+          reversal_journal_entry_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by_profile_id?: string | null
+          id?: string
+          idempotency_key?: string
+          organization_id?: string
+          original_journal_entry_id?: string
+          payload_fingerprint?: string
+          reason?: string
+          reversal_journal_entry_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "accounting_journal_reversals_created_by_profile_id_fkey"
+            columns: ["created_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "accounting_journal_reversals_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "accounting_journal_reversals_organization_id_original_jour_fkey"
+            columns: ["organization_id", "original_journal_entry_id"]
+            isOneToOne: true
+            referencedRelation: "accounting_journal_entries"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "accounting_journal_reversals_organization_id_reversal_jour_fkey"
+            columns: ["organization_id", "reversal_journal_entry_id"]
+            isOneToOne: true
+            referencedRelation: "accounting_journal_entries"
+            referencedColumns: ["organization_id", "id"]
+          },
+        ]
+      }
       accounting_return_credit_memo_postings: {
         Row: {
           created_at: string
@@ -2441,12 +2507,14 @@ export type Database = {
           created_by: string | null
           customer_id: string
           id: string
+          idempotency_key: string | null
           invoice_id: string
           notes: string | null
           organization_id: string
           paid_at: string
           payment_method: string
           reference: string | null
+          request_fingerprint: string | null
         }
         ComputedFields: never
         Insert: {
@@ -2455,12 +2523,14 @@ export type Database = {
           created_by?: string | null
           customer_id: string
           id?: string
+          idempotency_key?: string | null
           invoice_id: string
           notes?: string | null
           organization_id: string
           paid_at?: string
           payment_method: string
           reference?: string | null
+          request_fingerprint?: string | null
         }
         Update: {
           amount?: number
@@ -2468,12 +2538,14 @@ export type Database = {
           created_by?: string | null
           customer_id?: string
           id?: string
+          idempotency_key?: string | null
           invoice_id?: string
           notes?: string | null
           organization_id?: string
           paid_at?: string
           payment_method?: string
           reference?: string | null
+          request_fingerprint?: string | null
         }
         Relationships: [
           {
@@ -7296,6 +7368,10 @@ export type Database = {
         }
         Returns: Json
       }
+      current_auth_session_id: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       current_customer_can: { Args: { p_capability: string }; Returns: boolean }
       current_customer_id: { Args: Record<PropertyKey, never>; Returns: string }
       current_organization_id: {
@@ -7303,8 +7379,20 @@ export type Database = {
         Returns: string
       }
       current_profile_id: { Args: Record<PropertyKey, never>; Returns: string }
+      customer_activation_invitation_random_token: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      customer_activation_invitation_sha256: {
+        Args: { p_token: string }
+        Returns: string
+      }
       customer_company_invitation_sha256: {
         Args: { p_token: string }
+        Returns: string
+      }
+      customer_payment_request_sha256: {
+        Args: { p_payload: string }
         Returns: string
       }
       customer_product_unit_price: {
@@ -7350,6 +7438,10 @@ export type Database = {
         Args: { p_limit?: number; p_offset?: number; p_status?: string }
         Returns: Json
       }
+      fetch_customer_manager_directory: {
+        Args: { p_page?: number; p_page_size?: number; p_search?: string }
+        Returns: Json
+      }
       fetch_customer_payment_accounting_inbox: {
         Args: { p_limit?: number; p_offset?: number; p_status?: string }
         Returns: Json
@@ -7357,6 +7449,13 @@ export type Database = {
       fetch_customer_return_credit_memo_queue: {
         Args: { p_limit?: number }
         Returns: Json
+      }
+      fetch_general_journal_reversal_links: {
+        Args: { p_entry_ids: string[] }
+        Returns: {
+          original_journal_entry_id: string
+          reversal_journal_entry_id: string
+        }[]
       }
       fetch_general_ledger: {
         Args: {
@@ -7717,6 +7816,10 @@ export type Database = {
         }[]
       }
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_valid_import_quality_date: {
+        Args: { p_value: string }
+        Returns: boolean
+      }
       list_customer_activation_invitations: {
         Args: { p_customer_id: string }
         Returns: Json
@@ -7767,6 +7870,7 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      list_organization_sessions: { Args: { p_limit?: number }; Returns: Json }
       list_organization_user_roles: {
         Args: Record<PropertyKey, never>
         Returns: Json
@@ -7904,6 +8008,7 @@ export type Database = {
       record_customer_payment: {
         Args: {
           p_amount: number
+          p_idempotency_key: string
           p_invoice_id: string
           p_notes?: string
           p_payment_method: string
@@ -8048,6 +8153,14 @@ export type Database = {
         }
         Returns: Json
       }
+      reverse_general_journal_entry: {
+        Args: {
+          p_entry_id: string
+          p_idempotency_key: string
+          p_reason: string
+        }
+        Returns: Json
+      }
       review_customer_return_request: {
         Args: {
           p_decision: string
@@ -8076,6 +8189,14 @@ export type Database = {
       revoke_customer_company_member: {
         Args: { p_profile_id: string }
         Returns: boolean
+      }
+      revoke_organization_session: {
+        Args: { p_session_id: string }
+        Returns: Json
+      }
+      revoke_other_auth_sessions: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
       }
       rollback_onyx_inventory_reconciliation: {
         Args: {
@@ -8156,6 +8277,24 @@ export type Database = {
           p_title: string
         }
         Returns: string
+      }
+      set_admin_customer_status: {
+        Args: {
+          p_customer_id: string
+          p_expected_status: string
+          p_reason: string
+          p_status: string
+        }
+        Returns: Json
+      }
+      set_admin_customer_tier: {
+        Args: {
+          p_customer_id: string
+          p_expected_tier: string
+          p_reason: string
+          p_tier: string
+        }
+        Returns: Json
       }
       set_inventory_reorder_point: {
         Args: {
