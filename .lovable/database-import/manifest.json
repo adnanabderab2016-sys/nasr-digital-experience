@@ -32,7 +32,7 @@
         "20261015150000_customer_company_contacts.sql"
       ],
       "bytes": 292943,
-      "status": "pending"
+      "status": "applied"
     },
     {
       "batch": "batch-02.sql",
