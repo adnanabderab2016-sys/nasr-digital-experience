@@ -6630,3 +6630,8 @@ $function$;
 revoke all on function public.apply_admin_import_snapshot(uuid, text, text) from public, anon;
 grant execute on function public.apply_admin_import_snapshot(uuid, text, text) to authenticated;
 NOTIFY pgrst, 'reload schema';
+-- Gallery reads for visitors use the public-safe catalog RPC, not private identity helpers in RLS.
+DROP POLICY IF EXISTS product_media_public_read ON public.product_media;
+DROP POLICY IF EXISTS product_media_authenticated_read ON public.product_media;
+CREATE POLICY product_media_staff_scope_read ON public.product_media FOR SELECT TO authenticated
+USING (public.is_staff() AND EXISTS (SELECT 1 FROM public.products p WHERE p.id=product_media.product_id AND p.organization_id=public.current_organization_id()));
