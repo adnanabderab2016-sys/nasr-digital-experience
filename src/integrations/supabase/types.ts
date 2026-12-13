@@ -820,6 +820,170 @@ export type Database = {
           },
         ]
       }
+      ai_prompt_audit_events: {
+        Row: {
+          action: string
+          actor_profile_id: string
+          command_id: string
+          id: string
+          next_status: string
+          occurred_at: string
+          organization_id: string
+          previous_status: string | null
+          prompt_key: string
+          prompt_version_id: string
+          reason: string | null
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_profile_id: string
+          command_id: string
+          id?: string
+          next_status: string
+          occurred_at?: string
+          organization_id: string
+          previous_status?: string | null
+          prompt_key: string
+          prompt_version_id: string
+          reason?: string | null
+          version: number
+        }
+        Update: {
+          action?: string
+          actor_profile_id?: string
+          command_id?: string
+          id?: string
+          next_status?: string
+          occurred_at?: string
+          organization_id?: string
+          previous_status?: string | null
+          prompt_key?: string
+          prompt_version_id?: string
+          reason?: string | null
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_prompt_audit_events_actor_profile_id_fkey"
+            columns: ["actor_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_prompt_audit_events_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_prompt_audit_events_prompt_version_id_fkey"
+            columns: ["prompt_version_id"]
+            isOneToOne: false
+            referencedRelation: "ai_prompt_versions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_prompt_versions: {
+        Row: {
+          activated_at: string | null
+          approved_at: string | null
+          approved_by_profile_id: string | null
+          content: string
+          content_sha256: string
+          created_at: string
+          created_by_profile_id: string
+          deactivated_at: string | null
+          decision_reason: string | null
+          disabled_at: string | null
+          id: string
+          organization_id: string
+          prompt_key: string
+          rejected_at: string | null
+          rejected_by_profile_id: string | null
+          retired_at: string | null
+          status: string
+          submitted_at: string | null
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          activated_at?: string | null
+          approved_at?: string | null
+          approved_by_profile_id?: string | null
+          content: string
+          content_sha256: string
+          created_at?: string
+          created_by_profile_id: string
+          deactivated_at?: string | null
+          decision_reason?: string | null
+          disabled_at?: string | null
+          id?: string
+          organization_id: string
+          prompt_key: string
+          rejected_at?: string | null
+          rejected_by_profile_id?: string | null
+          retired_at?: string | null
+          status?: string
+          submitted_at?: string | null
+          version: number
+        }
+        Update: {
+          activated_at?: string | null
+          approved_at?: string | null
+          approved_by_profile_id?: string | null
+          content?: string
+          content_sha256?: string
+          created_at?: string
+          created_by_profile_id?: string
+          deactivated_at?: string | null
+          decision_reason?: string | null
+          disabled_at?: string | null
+          id?: string
+          organization_id?: string
+          prompt_key?: string
+          rejected_at?: string | null
+          rejected_by_profile_id?: string | null
+          retired_at?: string | null
+          status?: string
+          submitted_at?: string | null
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_prompt_versions_approved_by_profile_id_fkey"
+            columns: ["approved_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_prompt_versions_created_by_profile_id_fkey"
+            columns: ["created_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_prompt_versions_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_prompt_versions_rejected_by_profile_id_fkey"
+            columns: ["rejected_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ai_recommendation_cards: {
         Row: {
           calculation: NonNullable<Json>
@@ -1373,6 +1537,170 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "organizations"
             referencedColumns: ["id"]
+          },
+        ]
+      }
+      authorization_capabilities: {
+        Row: {
+          action: string
+          approval_mode: string
+          capability_key: string
+          created_at: string
+          domain: string
+          is_active: boolean
+          legacy_operation_id: string | null
+          resource: string
+          scope_kind: string
+          sensitivity: string
+          separation_of_duties: boolean
+          state_requirements: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          approval_mode?: string
+          capability_key: string
+          created_at?: string
+          domain: string
+          is_active?: boolean
+          legacy_operation_id?: string | null
+          resource: string
+          scope_kind: string
+          sensitivity: string
+          separation_of_duties?: boolean
+          state_requirements?: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          action?: string
+          approval_mode?: string
+          capability_key?: string
+          created_at?: string
+          domain?: string
+          is_active?: boolean
+          legacy_operation_id?: string | null
+          resource?: string
+          scope_kind?: string
+          sensitivity?: string
+          separation_of_duties?: boolean
+          state_requirements?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      authorization_profile_denials: {
+        Row: {
+          capability_key: string
+          created_at: string
+          created_by: string
+          expires_at: string | null
+          id: string
+          is_active: boolean
+          organization_id: string
+          profile_id: string
+          reason: string
+          updated_at: string
+          updated_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          capability_key: string
+          created_at?: string
+          created_by: string
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean
+          organization_id: string
+          profile_id: string
+          reason: string
+          updated_at?: string
+          updated_by: string
+        }
+        Update: {
+          capability_key?: string
+          created_at?: string
+          created_by?: string
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean
+          organization_id?: string
+          profile_id?: string
+          reason?: string
+          updated_at?: string
+          updated_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "authorization_profile_denials_capability_key_fkey"
+            columns: ["capability_key"]
+            isOneToOne: false
+            referencedRelation: "authorization_capabilities"
+            referencedColumns: ["capability_key"]
+          },
+          {
+            foreignKeyName: "authorization_profile_denials_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "authorization_profile_denials_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "authorization_profile_denials_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "authorization_profile_denials_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      authorization_role_capabilities: {
+        Row: {
+          capability_key: string
+          created_at: string
+          expires_at: string | null
+          grant_source: string
+          role: string
+          valid_from: string
+        }
+        ComputedFields: never
+        Insert: {
+          capability_key: string
+          created_at?: string
+          expires_at?: string | null
+          grant_source: string
+          role: string
+          valid_from?: string
+        }
+        Update: {
+          capability_key?: string
+          created_at?: string
+          expires_at?: string | null
+          grant_source?: string
+          role?: string
+          valid_from?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "authorization_role_capabilities_capability_key_fkey"
+            columns: ["capability_key"]
+            isOneToOne: false
+            referencedRelation: "authorization_capabilities"
+            referencedColumns: ["capability_key"]
           },
         ]
       }
@@ -5701,6 +6029,90 @@ export type Database = {
             columns: ["profile_id"]
             isOneToOne: false
             referencedRelation: "import_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inventory_adjustments: {
+        Row: {
+          created_at: string
+          created_by: string
+          id: string
+          idempotency_key: string
+          new_quantity_on_hand: number
+          notes: string | null
+          organization_id: string
+          previous_quantity_on_hand: number
+          product_id: string
+          quantity_available_after: number
+          quantity_delta: number
+          reason: string
+          reference: string | null
+          reserved_quantity: number
+          warehouse_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          id?: string
+          idempotency_key: string
+          new_quantity_on_hand: number
+          notes?: string | null
+          organization_id: string
+          previous_quantity_on_hand: number
+          product_id: string
+          quantity_available_after: number
+          quantity_delta: number
+          reason: string
+          reference?: string | null
+          reserved_quantity: number
+          warehouse_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          idempotency_key?: string
+          new_quantity_on_hand?: number
+          notes?: string | null
+          organization_id?: string
+          previous_quantity_on_hand?: number
+          product_id?: string
+          quantity_available_after?: number
+          quantity_delta?: number
+          reason?: string
+          reference?: string | null
+          reserved_quantity?: number
+          warehouse_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_adjustments_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_adjustments_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_adjustments_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_adjustments_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
             referencedColumns: ["id"]
           },
         ]
@@ -11080,6 +11492,205 @@ export type Database = {
           },
         ]
       }
+      storefront_product_questions: {
+        Row: {
+          answer_text: string | null
+          answered_at: string | null
+          created_at: string
+          customer_id: string
+          id: string
+          moderated_at: string | null
+          moderation_note: string | null
+          moderation_status: string
+          moderator_profile_id: string | null
+          organization_id: string
+          product_id: string
+          profile_id: string
+          question_text: string
+          updated_at: string
+          verified_purchase: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          answer_text?: string | null
+          answered_at?: string | null
+          created_at?: string
+          customer_id: string
+          id?: string
+          moderated_at?: string | null
+          moderation_note?: string | null
+          moderation_status?: string
+          moderator_profile_id?: string | null
+          organization_id: string
+          product_id: string
+          profile_id: string
+          question_text: string
+          updated_at?: string
+          verified_purchase?: boolean
+        }
+        Update: {
+          answer_text?: string | null
+          answered_at?: string | null
+          created_at?: string
+          customer_id?: string
+          id?: string
+          moderated_at?: string | null
+          moderation_note?: string | null
+          moderation_status?: string
+          moderator_profile_id?: string | null
+          organization_id?: string
+          product_id?: string
+          profile_id?: string
+          question_text?: string
+          updated_at?: string
+          verified_purchase?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "storefront_product_questions_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "storefront_product_questions_moderator_profile_id_fkey"
+            columns: ["moderator_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "storefront_product_questions_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "storefront_product_questions_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "storefront_product_questions_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      storefront_product_reviews: {
+        Row: {
+          body: string
+          created_at: string
+          customer_id: string
+          id: string
+          moderated_at: string | null
+          moderation_note: string | null
+          moderation_status: string
+          moderator_profile_id: string | null
+          order_id: string
+          order_item_id: string
+          organization_id: string
+          product_id: string
+          profile_id: string
+          rating: number
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          customer_id: string
+          id?: string
+          moderated_at?: string | null
+          moderation_note?: string | null
+          moderation_status?: string
+          moderator_profile_id?: string | null
+          order_id: string
+          order_item_id: string
+          organization_id: string
+          product_id: string
+          profile_id: string
+          rating: number
+          title?: string
+          updated_at?: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          customer_id?: string
+          id?: string
+          moderated_at?: string | null
+          moderation_note?: string | null
+          moderation_status?: string
+          moderator_profile_id?: string | null
+          order_id?: string
+          order_item_id?: string
+          organization_id?: string
+          product_id?: string
+          profile_id?: string
+          rating?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "storefront_product_reviews_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "storefront_product_reviews_moderator_profile_id_fkey"
+            columns: ["moderator_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "storefront_product_reviews_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "storefront_product_reviews_order_item_id_fkey"
+            columns: ["order_item_id"]
+            isOneToOne: false
+            referencedRelation: "order_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "storefront_product_reviews_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "storefront_product_reviews_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "storefront_product_reviews_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       storefront_publication_config: {
         Row: {
           is_enabled: boolean
@@ -11424,6 +12035,10 @@ export type Database = {
         Args: { p_handover_id: string; p_idempotency_key: string }
         Returns: Json
       }
+      activate_ai_prompt_version: {
+        Args: { p_command_id: string; p_reason: string; p_version_id: string }
+        Returns: Json
+      }
       add_customer_service_case_staff_message: {
         Args: { p_case_id: string; p_message: string }
         Returns: Json
@@ -11431,6 +12046,26 @@ export type Database = {
       add_my_customer_service_case_message: {
         Args: { p_case_id: string; p_message: string }
         Returns: Json
+      }
+      adjust_inventory_balance: {
+        Args: {
+          p_expected_quantity: number
+          p_idempotency_key: string
+          p_new_quantity: number
+          p_notes: string
+          p_product_id: string
+          p_reason: string
+          p_reference: string
+          p_warehouse_id: string
+        }
+        Returns: Json
+      }
+      ai_prompt_admin_context: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          actor_profile_id: string
+          organization_id: string
+        }[]
       }
       apply_admin_import_snapshot: {
         Args: {
@@ -11442,6 +12077,10 @@ export type Database = {
       }
       apply_onyx_inventory_reconciliation: {
         Args: { p_command_id: string; p_idempotency_key: string }
+        Returns: Json
+      }
+      approve_ai_prompt_version: {
+        Args: { p_command_id: string; p_reason: string; p_version_id: string }
         Returns: Json
       }
       approve_pricing_rule: {
@@ -11505,6 +12144,10 @@ export type Database = {
       can_manage_pricing: { Args: Record<PropertyKey, never>; Returns: boolean }
       can_manage_user_roles: {
         Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      can_read_product_media: {
+        Args: { p_product_id: string }
         Returns: boolean
       }
       can_receive_customer_return_request: {
@@ -11789,6 +12432,10 @@ export type Database = {
         Args: { p_code?: string; p_name: string; p_parent_id?: string }
         Returns: Json
       }
+      create_ai_prompt_draft: {
+        Args: { p_command_id: string; p_content: string; p_prompt_key: string }
+        Returns: Json
+      }
       create_cash_expense_journal_draft: {
         Args: {
           p_expense_account_id: string
@@ -12050,6 +12697,10 @@ export type Database = {
         }
         Returns: Json
       }
+      current_actor_has_capability: {
+        Args: { p_capability_key: string }
+        Returns: boolean
+      }
       current_auth_session_id: {
         Args: Record<PropertyKey, never>
         Returns: string
@@ -12111,6 +12762,18 @@ export type Database = {
       delete_customer_company_contact: {
         Args: { p_contact_id: string }
         Returns: boolean
+      }
+      disable_ai_prompt_version: {
+        Args: { p_command_id: string; p_reason: string; p_version_id: string }
+        Returns: Json
+      }
+      ensure_customer_import_profile: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      ensure_my_customer_account: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
       }
       ensure_profile: { Args: { _full_name?: string }; Returns: Json }
       fail_async_export_job: {
@@ -12509,6 +13172,10 @@ export type Database = {
         Returns: Json
       }
       generate_order_code: { Args: Record<PropertyKey, never>; Returns: string }
+      get_active_ai_prompt: {
+        Args: { p_prompt_key: string; p_session_id: string; p_user_id: string }
+        Returns: Json
+      }
       get_admin_product_price_grid: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -12608,6 +13275,14 @@ export type Database = {
         Args: { p_limit?: number; p_offset?: number }
         Returns: Json
       }
+      get_customer_product_questions_context: {
+        Args: { p_product_id: string }
+        Returns: Json
+      }
+      get_customer_product_review_context: {
+        Args: { p_product_id: string }
+        Returns: Json
+      }
       get_customer_retention_aggregate: {
         Args: { p_as_of?: string; p_period_days?: number }
         Returns: Json
@@ -12657,6 +13332,10 @@ export type Database = {
         | { Args: { p_limit?: number }; Returns: Json }
         | { Args: { p_limit: number; p_offset: number }; Returns: Json }
       get_intelligence_aggregate: { Args: { p_request: Json }; Returns: Json }
+      get_inventory_adjustment_balances: {
+        Args: { p_warehouse_id: string }
+        Returns: Json
+      }
       get_inventory_intelligence_aggregate: {
         Args: { p_as_of: string; p_period_from: string; p_period_to: string }
         Returns: Json
@@ -12804,6 +13483,14 @@ export type Database = {
           unit_price: number
         }[]
       }
+      get_storefront_product_questions: {
+        Args: { p_limit?: number; p_offset?: number; p_product_id: string }
+        Returns: Json
+      }
+      get_storefront_product_reviews: {
+        Args: { p_limit?: number; p_offset?: number; p_product_id: string }
+        Returns: Json
+      }
       get_storefront_promotions: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -12822,6 +13509,23 @@ export type Database = {
       is_valid_import_quality_date: {
         Args: { p_value: string }
         Returns: boolean
+      }
+      list_ai_gateway_audit: {
+        Args: { p_limit?: number; p_offset?: number; p_result_status?: string }
+        Returns: Json
+      }
+      list_ai_prompt_audit_events: {
+        Args: { p_limit?: number; p_version_id: string }
+        Returns: Json
+      }
+      list_ai_prompt_versions: {
+        Args: {
+          p_limit?: number
+          p_offset?: number
+          p_prompt_key?: string
+          p_status?: string
+        }
+        Returns: Json
       }
       list_customer_activation_invitations: {
         Args: { p_customer_id: string }
@@ -12904,6 +13608,14 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      list_pending_storefront_product_questions: {
+        Args: { p_limit?: number }
+        Returns: Json
+      }
+      list_pending_storefront_product_reviews: {
+        Args: { p_limit?: number }
+        Returns: Json
+      }
       list_storefront_saved_products: {
         Args: Record<PropertyKey, never>
         Returns: string[]
@@ -12936,6 +13648,19 @@ export type Database = {
           p_statement_id: string
           p_statement_line_id: string
         }
+        Returns: Json
+      }
+      moderate_storefront_product_question: {
+        Args: {
+          p_answer?: string
+          p_decision: string
+          p_note?: string
+          p_question_id: string
+        }
+        Returns: Json
+      }
+      moderate_storefront_product_review: {
+        Args: { p_decision: string; p_note?: string; p_review_id: string }
         Returns: Json
       }
       mutate_staff_product_gallery_image: {
@@ -13367,6 +14092,10 @@ export type Database = {
         }
         Returns: Json
       }
+      reject_ai_prompt_version: {
+        Args: { p_command_id: string; p_reason: string; p_version_id: string }
+        Returns: Json
+      }
       rename_admin_catalog_category: {
         Args: { p_category_id: string; p_name: string }
         Returns: Json
@@ -13452,6 +14181,10 @@ export type Database = {
           p_outcome_id: string
           p_reason: string
         }
+        Returns: Json
+      }
+      retire_ai_prompt_version: {
+        Args: { p_command_id: string; p_reason: string; p_version_id: string }
         Returns: Json
       }
       return_order_for_customer_amendment: {
@@ -13726,6 +14459,10 @@ export type Database = {
         Args: { p_candidate: string; p_query: string }
         Returns: boolean
       }
+      submit_ai_prompt_version: {
+        Args: { p_command_id: string; p_version_id: string }
+        Returns: Json
+      }
       submit_customer_order: {
         Args: {
           _business_name: string
@@ -13760,6 +14497,20 @@ export type Database = {
       }
       submit_purchase_order: {
         Args: { p_purchase_order_id: string }
+        Returns: Json
+      }
+      submit_storefront_product_question: {
+        Args: { p_product_id: string; p_question_text: string }
+        Returns: Json
+      }
+      submit_storefront_product_review: {
+        Args: {
+          p_body: string
+          p_order_item_id: string
+          p_product_id: string
+          p_rating: number
+          p_title: string
+        }
         Returns: Json
       }
       supplier_invoice_verified_due_receipts: {
@@ -13923,6 +14674,10 @@ export type Database = {
           p_title: string
           p_type: string
         }
+        Returns: string
+      }
+      validate_ai_prompt_content: {
+        Args: { p_content: string }
         Returns: string
       }
       validate_checkout_cart: { Args: { p_items: Json }; Returns: Json }

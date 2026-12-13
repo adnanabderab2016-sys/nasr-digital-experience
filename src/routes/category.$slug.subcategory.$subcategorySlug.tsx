@@ -1,8 +1,9 @@
+import { completeRouteMeta } from "@/lib/route-metadata";
 import { createFileRoute, useLocation } from "@tanstack/react-router";
 import { StorefrontCategoryLandingPage } from "@/components/StorefrontCategoryLandingPage";
 
 export const Route = createFileRoute("/category/$slug/subcategory/$subcategorySlug")({
-  head: ({ params }) => ({ meta: [{ title: "التصنيف الفرعي | متجر الأغبري", description: "أصناف منشورة ضمن التصنيف الفرعي " + params.subcategorySlug }] }),
+  head: ({ params }) => ({ meta: completeRouteMeta([{ title: "التصنيف الفرعي | متجر الأغبري", description: "أصناف منشورة ضمن التصنيف الفرعي " + params.subcategorySlug }]) }),
   component: SubcategoryPage,
 });
 

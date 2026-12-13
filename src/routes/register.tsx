@@ -1,13 +1,14 @@
+import { completeRouteMeta } from "@/lib/route-metadata";
 import { ClientOnly, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Login } from "@/components/Login";
 
 export const Route = createFileRoute("/register")({
   head: () => ({
-    meta: [
+    meta: completeRouteMeta([
       { title: "إنشاء حساب تجاري | الأغبري" },
       { name: "description", content: "أنشئ حسابك التجاري في متجر الأغبري." },
       { name: "robots", content: "noindex" },
-    ],
+    ]),
   }),
   component: RegisterPage,
 });

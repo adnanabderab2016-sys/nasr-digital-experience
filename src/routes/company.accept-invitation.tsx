@@ -1,3 +1,4 @@
+import { completeRouteMeta } from "@/lib/route-metadata";
 import { ClientOnly, createFileRoute } from "@tanstack/react-router";
 import { CompanyInvitationAcceptancePage } from "@/components/CustomerCompanyMembers";
 
@@ -19,11 +20,11 @@ function CompanyInvitationRoute() {
 
 export const Route = createFileRoute("/company/accept-invitation")({
   head: () => ({
-    meta: [
+    meta: completeRouteMeta([
       { title: "قبول دعوة الشركة | الأغبري" },
       { name: "robots", content: "noindex, nofollow" },
       { name: "referrer", content: "no-referrer" },
-    ],
+    ]),
   }),
   component: CompanyInvitationRoute,
 });

@@ -1,10 +1,11 @@
+import { completeRouteMeta } from "@/lib/route-metadata";
 import { useState } from "react";
 import { createFileRoute, ClientOnly } from "@tanstack/react-router";
 import { ReorderWorkspacePage } from "@/components/CustomerWorkflows";
 import { CustomerShoppingListsWorkspace } from "@/components/CustomerShoppingListsWorkspace";
 
 export const Route = createFileRoute("/reorder")({
-  head: () => ({ meta: [{ title: "قوائم المشتريات وإعادة الطلب | الأغبري" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: completeRouteMeta([{ title: "قوائم المشتريات وإعادة الطلب | الأغبري" }, { name: "robots", content: "noindex" }]) }),
   component: () => <ClientOnly fallback={<main className="storefront" dir="rtl" role="status">جار تحميل قوائم المشتريات...</main>}><ReorderWorkspaceHub /></ClientOnly>,
 });
 

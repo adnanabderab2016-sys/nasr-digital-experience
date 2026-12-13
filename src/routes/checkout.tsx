@@ -1,8 +1,9 @@
+import { completeRouteMeta } from "@/lib/route-metadata";
 import { ClientOnly, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Storefront } from "@/components/Storefront";
 
 export const Route = createFileRoute("/checkout")({
-  head: () => ({ meta: [{ title: "إتمام الطلب | الأغبري" }] }),
+  head: () => ({ meta: completeRouteMeta([{ title: "إتمام الطلب | الأغبري" }]) }),
   component: CheckoutPage,
 });
 

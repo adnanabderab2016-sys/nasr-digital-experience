@@ -1,3 +1,4 @@
+import { completeRouteMeta } from "@/lib/route-metadata";
 import { ClientOnly, Link, createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowLeft, Bell, Building2, ClipboardList, FileText, ListChecks, GitCompareArrows, Headphones, Heart, History, KeyRound, LogOut, MapPin, MessageCircle, Package, ReceiptText, RotateCcw, ShieldCheck, Smartphone, UserRound, Wallet } from "lucide-react";
@@ -10,11 +11,11 @@ import { clearRecentlyViewedProducts, readRecentlyViewedProducts, removeRecently
 
 export const Route = createFileRoute("/profile")({
   head: () => ({
-    meta: [
+    meta: completeRouteMeta([
       { title: "ملفي الشخصي | متجر الأغبري" },
       { name: "description", content: "بيانات حسابك وروابط إدارة الطلبات والخدمات في متجر الأغبري." },
       { name: "robots", content: "noindex" },
-    ],
+    ]),
   }),
   component: () => (
     <ClientOnly fallback={<main className="storefront" dir="rtl" role="status">جار تحميل ملف الحساب...</main>}>

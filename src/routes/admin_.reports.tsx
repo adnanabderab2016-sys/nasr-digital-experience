@@ -1,8 +1,9 @@
+import { completeRouteMeta } from "@/lib/route-metadata";
 import { createFileRoute, ClientOnly } from "@tanstack/react-router";
 import { LazyAdminApp as AdminApp } from "@/components/LazyAdminApp";
 
 export const Route = createFileRoute("/admin_/reports")({
-  head: () => ({ meta: [{ title: "التقارير | الأغبري" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: completeRouteMeta([{ title: "التقارير | الأغبري" }, { name: "robots", content: "noindex" }]) }),
   component: () => (
     <ClientOnly
       fallback={
