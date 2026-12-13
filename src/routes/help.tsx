@@ -1,3 +1,4 @@
+import { completeRouteMeta } from "@/lib/route-metadata";
 import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { filterHelpArticles } from "@/lib/help-center-search";
@@ -8,10 +9,10 @@ import {
 
 export const Route = createFileRoute("/help")({
   head: () => ({
-    meta: [
+    meta: completeRouteMeta([
       { title: "مركز المساعدة | متجر الأغبري" },
       { name: "description", content: "إجابات عملية وروابط مباشرة لإدارة الطلبات والعناوين والفواتير والتواصل مع خدمة عملاء الأغبري." },
-    ],
+    ]),
   }),
   component: HelpCenterPage,
 });

@@ -5156,188 +5156,9 @@ COMMENT ON FUNCTION public.update_operational_task_status(uuid,text,text) IS
   'Tenant-scoped task status command. Enforces assigned-role, manager and source-cancellation guards; status audit is emitted exactly once by ai_tasks_audit_status_transition.';
 
 -- SOURCE: 20261107235326_nasr1_demo_seed_sanitation.sql
-DO $$
-DECLARE
-  v_org uuid := 'a0000000-0000-0000-0000-000000000001';
-  v_profile uuid := 'f0000000-0000-0000-0000-000000000001';
-BEGIN
-  IF EXISTS (SELECT 1 FROM auth.users) THEN
-    RAISE EXCEPTION 'Refusing fixture cleanup: auth.users is not empty';
-  END IF;
 
-  IF NOT EXISTS (SELECT 1 FROM public.organizations WHERE id = v_org) THEN
-    RAISE EXCEPTION 'Expected Nasr1 bootstrap organization was not found';
-  END IF;
-
-  IF EXISTS (
-    SELECT 1 FROM public.products
-    WHERE id NOT IN (
-      'a1000000-0000-0000-0000-000000000001',
-      'a1000000-0000-0000-0000-000000000002',
-      'a1000000-0000-0000-0000-000000000003',
-      'a1000000-0000-0000-0000-000000000004',
-      'a1000000-0000-0000-0000-000000000005',
-      'a1000000-0000-0000-0000-000000000006',
-      'a1000000-0000-0000-0000-000000000007',
-      'a1000000-0000-0000-0000-000000000008',
-      'a1000000-0000-0000-0000-000000000009',
-      'a1000000-0000-0000-0000-000000000010'
-    )
-  ) THEN
-    RAISE EXCEPTION 'Refusing fixture cleanup: non-fixture products exist';
-  END IF;
-
-  IF EXISTS (
-    SELECT 1 FROM public.customers
-    WHERE id NOT IN (
-      'c0000000-0000-0000-0000-000000000001',
-      'c0000000-0000-0000-0000-000000000002',
-      'c0000000-0000-0000-0000-000000000003',
-      'c0000000-0000-0000-0000-000000000004',
-      'c0000000-0000-0000-0000-000000000005'
-    )
-  ) THEN
-    RAISE EXCEPTION 'Refusing fixture cleanup: non-fixture customers exist';
-  END IF;
-
-  IF EXISTS (
-    SELECT 1 FROM public.suppliers
-    WHERE id NOT IN (
-      'a2000000-0000-0000-0000-000000000001',
-      'a2000000-0000-0000-0000-000000000002',
-      'a2000000-0000-0000-0000-000000000003'
-    )
-  ) THEN
-    RAISE EXCEPTION 'Refusing fixture cleanup: non-fixture suppliers exist';
-  END IF;
-
-  IF EXISTS (
-    SELECT 1 FROM public.orders
-    WHERE id NOT IN (
-      'a3000000-0000-0000-0000-000000000001',
-      'a3000000-0000-0000-0000-000000000002',
-      'a3000000-0000-0000-0000-000000000003',
-      'a3000000-0000-0000-0000-000000000004',
-      'a3000000-0000-0000-0000-000000000005'
-    )
-  ) THEN
-    RAISE EXCEPTION 'Refusing fixture cleanup: non-fixture orders exist';
-  END IF;
-
-  IF EXISTS (
-    SELECT 1 FROM public.profiles
-    WHERE id <> v_profile OR auth_user_id IS NOT NULL
-  ) THEN
-    RAISE EXCEPTION 'Refusing fixture cleanup: a non-fixture or linked profile exists';
-  END IF;
-
-  DELETE FROM public.notifications
-  WHERE organization_id = v_org AND profile_id = v_profile;
-
-  DELETE FROM public.ai_tasks
-  WHERE organization_id = v_org
-    AND title IN (
-      'مراجعة طلبات العملاء الجديدة',
-      'متابعة مخزون الأصناف المنخفضة',
-      'مراجعة تقرير السيولة الأسبوعي'
-    );
-
-  DELETE FROM public.ai_alerts
-  WHERE organization_id = v_org
-    AND title IN (
-      'مخزون منخفض: معكرونة إيطالية',
-      'مخزون منخفض: زيت دوار الشمس',
-      'توصية تسعير: سكر برازيلي',
-      'متابعة دفع: سوق الوادي - صنعاء'
-    );
-
-  DELETE FROM public.orders
-  WHERE id IN (
-    'a3000000-0000-0000-0000-000000000001',
-    'a3000000-0000-0000-0000-000000000002',
-    'a3000000-0000-0000-0000-000000000003',
-    'a3000000-0000-0000-0000-000000000004',
-    'a3000000-0000-0000-0000-000000000005'
-  );
-
-  DELETE FROM public.customers
-  WHERE id IN (
-    'c0000000-0000-0000-0000-000000000001',
-    'c0000000-0000-0000-0000-000000000002',
-    'c0000000-0000-0000-0000-000000000003',
-    'c0000000-0000-0000-0000-000000000004',
-    'c0000000-0000-0000-0000-000000000005'
-  );
-
-  DELETE FROM public.products
-  WHERE id IN (
-    'a1000000-0000-0000-0000-000000000001',
-    'a1000000-0000-0000-0000-000000000002',
-    'a1000000-0000-0000-0000-000000000003',
-    'a1000000-0000-0000-0000-000000000004',
-    'a1000000-0000-0000-0000-000000000005',
-    'a1000000-0000-0000-0000-000000000006',
-    'a1000000-0000-0000-0000-000000000007',
-    'a1000000-0000-0000-0000-000000000008',
-    'a1000000-0000-0000-0000-000000000009',
-    'a1000000-0000-0000-0000-000000000010'
-  );
-
-  DELETE FROM public.suppliers
-  WHERE id IN (
-    'a2000000-0000-0000-0000-000000000001',
-    'a2000000-0000-0000-0000-000000000002',
-    'a2000000-0000-0000-0000-000000000003'
-  );
-
-  DELETE FROM public.categories
-  WHERE id IN (
-    'ca000000-0000-0000-0000-000000000001',
-    'ca000000-0000-0000-0000-000000000002',
-    'ca000000-0000-0000-0000-000000000003',
-    'ca000000-0000-0000-0000-000000000004',
-    'ca000000-0000-0000-0000-000000000010',
-    'ca000000-0000-0000-0000-000000000011'
-  );
-
-  DELETE FROM public.pricing_rules
-  WHERE organization_id = v_org
-    AND name IN (
-      'تسعير تلقائي حسب التغطية',
-      'خصم الكميات الكبيرة',
-      'تسعير العملاء المميزين',
-      'تسعير حسب المواسم'
-    );
-
-  DELETE FROM public.promotions
-  WHERE organization_id = v_org
-    AND title IN (
-      'عرض رمضان الكريم',
-      'خصم نهاية الأسبوع',
-      'عرض الأصناف الجديدة'
-    );
-
-  DELETE FROM public.user_roles WHERE profile_id = v_profile;
-  DELETE FROM public.profiles WHERE id = v_profile;
-
-  DELETE FROM public.warehouses
-  WHERE id = 'd0000000-0000-0000-0000-000000000002';
-
-  DELETE FROM public.branches
-  WHERE id = 'b0000000-0000-0000-0000-000000000002';
-
-  UPDATE public.organizations
-  SET legal_name = NULL, phone = NULL, email = NULL, address = NULL
-  WHERE id = v_org;
-
-  UPDATE public.branches
-  SET name = 'الفرع الرئيسي', code = 'BR-MAIN', address = NULL, phone = NULL
-  WHERE id = 'b0000000-0000-0000-0000-000000000001';
-
-  UPDATE public.warehouses
-  SET name = 'المخزن الرئيسي', code = 'WH-MAIN-01'
-  WHERE id = 'd0000000-0000-0000-0000-000000000001';
-END $$;
+-- Imported test-fixture cleanup held: real accounts now exist.
+;
 
 -- SOURCE: 20261108000000_personalization_rls_defense_in_depth.sql
 ALTER TABLE public.profile_personalization_preferences ENABLE ROW LEVEL SECURITY;
@@ -6630,3 +6451,17 @@ $function$;
 revoke all on function public.apply_admin_import_snapshot(uuid, text, text) from public, anon;
 grant execute on function public.apply_admin_import_snapshot(uuid, text, text) to authenticated;
 NOTIFY pgrst, 'reload schema';
+-- Gallery reads for visitors use the public-safe catalog RPC, not private identity helpers in RLS.
+DROP POLICY IF EXISTS product_media_public_read ON public.product_media;
+DROP POLICY IF EXISTS product_media_authenticated_read ON public.product_media;
+CREATE POLICY product_media_staff_scope_read ON public.product_media FOR SELECT TO authenticated
+USING (public.is_staff() AND EXISTS (SELECT 1 FROM public.products p WHERE p.id=product_media.product_id AND p.organization_id=public.current_organization_id()));
+-- The source locks identity helpers; public clients use the allowlisted SECURITY DEFINER projections.
+DROP POLICY IF EXISTS public_storefront_scope_categories ON public.categories;
+DROP POLICY IF EXISTS public_storefront_scope_inventory_balances ON public.inventory_balances;
+DROP POLICY IF EXISTS public_storefront_scope_organizations ON public.organizations;
+DROP POLICY IF EXISTS public_storefront_scope_product_media ON public.product_media;
+DROP POLICY IF EXISTS public_storefront_scope_product_prices ON public.product_prices;
+DROP POLICY IF EXISTS public_storefront_scope_products ON public.products;
+DROP POLICY IF EXISTS public_storefront_scope_promotions ON public.promotions;
+DROP POLICY IF EXISTS public_storefront_scope_warehouses ON public.warehouses;

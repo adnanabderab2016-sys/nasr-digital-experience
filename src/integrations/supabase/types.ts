@@ -677,6 +677,62 @@ export type Database = {
           },
         ]
       }
+      admin_import_application_runs: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          idempotency_key: string
+          import_kind: string
+          organization_id: string
+          result: NonNullable<Json>
+          snapshot_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          idempotency_key: string
+          import_kind: string
+          organization_id: string
+          result: NonNullable<Json>
+          snapshot_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          idempotency_key?: string
+          import_kind?: string
+          organization_id?: string
+          result?: NonNullable<Json>
+          snapshot_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "admin_import_application_runs_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "admin_import_application_runs_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "admin_import_application_runs_snapshot_id_fkey"
+            columns: ["snapshot_id"]
+            isOneToOne: false
+            referencedRelation: "onyx_snapshots"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       admin_settings: {
         Row: {
           category: string
@@ -760,6 +816,170 @@ export type Database = {
             columns: ["organization_id"]
             isOneToOne: false
             referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_prompt_audit_events: {
+        Row: {
+          action: string
+          actor_profile_id: string
+          command_id: string
+          id: string
+          next_status: string
+          occurred_at: string
+          organization_id: string
+          previous_status: string | null
+          prompt_key: string
+          prompt_version_id: string
+          reason: string | null
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_profile_id: string
+          command_id: string
+          id?: string
+          next_status: string
+          occurred_at?: string
+          organization_id: string
+          previous_status?: string | null
+          prompt_key: string
+          prompt_version_id: string
+          reason?: string | null
+          version: number
+        }
+        Update: {
+          action?: string
+          actor_profile_id?: string
+          command_id?: string
+          id?: string
+          next_status?: string
+          occurred_at?: string
+          organization_id?: string
+          previous_status?: string | null
+          prompt_key?: string
+          prompt_version_id?: string
+          reason?: string | null
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_prompt_audit_events_actor_profile_id_fkey"
+            columns: ["actor_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_prompt_audit_events_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_prompt_audit_events_prompt_version_id_fkey"
+            columns: ["prompt_version_id"]
+            isOneToOne: false
+            referencedRelation: "ai_prompt_versions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_prompt_versions: {
+        Row: {
+          activated_at: string | null
+          approved_at: string | null
+          approved_by_profile_id: string | null
+          content: string
+          content_sha256: string
+          created_at: string
+          created_by_profile_id: string
+          deactivated_at: string | null
+          decision_reason: string | null
+          disabled_at: string | null
+          id: string
+          organization_id: string
+          prompt_key: string
+          rejected_at: string | null
+          rejected_by_profile_id: string | null
+          retired_at: string | null
+          status: string
+          submitted_at: string | null
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          activated_at?: string | null
+          approved_at?: string | null
+          approved_by_profile_id?: string | null
+          content: string
+          content_sha256: string
+          created_at?: string
+          created_by_profile_id: string
+          deactivated_at?: string | null
+          decision_reason?: string | null
+          disabled_at?: string | null
+          id?: string
+          organization_id: string
+          prompt_key: string
+          rejected_at?: string | null
+          rejected_by_profile_id?: string | null
+          retired_at?: string | null
+          status?: string
+          submitted_at?: string | null
+          version: number
+        }
+        Update: {
+          activated_at?: string | null
+          approved_at?: string | null
+          approved_by_profile_id?: string | null
+          content?: string
+          content_sha256?: string
+          created_at?: string
+          created_by_profile_id?: string
+          deactivated_at?: string | null
+          decision_reason?: string | null
+          disabled_at?: string | null
+          id?: string
+          organization_id?: string
+          prompt_key?: string
+          rejected_at?: string | null
+          rejected_by_profile_id?: string | null
+          retired_at?: string | null
+          status?: string
+          submitted_at?: string | null
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_prompt_versions_approved_by_profile_id_fkey"
+            columns: ["approved_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_prompt_versions_created_by_profile_id_fkey"
+            columns: ["created_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_prompt_versions_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_prompt_versions_rejected_by_profile_id_fkey"
+            columns: ["rejected_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -1320,6 +1540,268 @@ export type Database = {
           },
         ]
       }
+      authorization_capabilities: {
+        Row: {
+          action: string
+          approval_mode: string
+          capability_key: string
+          created_at: string
+          domain: string
+          is_active: boolean
+          legacy_operation_id: string | null
+          resource: string
+          scope_kind: string
+          sensitivity: string
+          separation_of_duties: boolean
+          state_requirements: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          approval_mode?: string
+          capability_key: string
+          created_at?: string
+          domain: string
+          is_active?: boolean
+          legacy_operation_id?: string | null
+          resource: string
+          scope_kind: string
+          sensitivity: string
+          separation_of_duties?: boolean
+          state_requirements?: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          action?: string
+          approval_mode?: string
+          capability_key?: string
+          created_at?: string
+          domain?: string
+          is_active?: boolean
+          legacy_operation_id?: string | null
+          resource?: string
+          scope_kind?: string
+          sensitivity?: string
+          separation_of_duties?: boolean
+          state_requirements?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      authorization_profile_denials: {
+        Row: {
+          capability_key: string
+          created_at: string
+          created_by: string
+          expires_at: string | null
+          id: string
+          is_active: boolean
+          organization_id: string
+          profile_id: string
+          reason: string
+          updated_at: string
+          updated_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          capability_key: string
+          created_at?: string
+          created_by: string
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean
+          organization_id: string
+          profile_id: string
+          reason: string
+          updated_at?: string
+          updated_by: string
+        }
+        Update: {
+          capability_key?: string
+          created_at?: string
+          created_by?: string
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean
+          organization_id?: string
+          profile_id?: string
+          reason?: string
+          updated_at?: string
+          updated_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "authorization_profile_denials_capability_key_fkey"
+            columns: ["capability_key"]
+            isOneToOne: false
+            referencedRelation: "authorization_capabilities"
+            referencedColumns: ["capability_key"]
+          },
+          {
+            foreignKeyName: "authorization_profile_denials_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "authorization_profile_denials_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "authorization_profile_denials_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "authorization_profile_denials_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      authorization_profile_scopes: {
+        Row: {
+          created_at: string
+          created_by: string
+          customer_id: string | null
+          expires_at: string | null
+          id: string
+          is_active: boolean
+          organization_id: string
+          profile_id: string
+          reason: string
+          revision: number
+          scope_kind: string
+          updated_at: string
+          updated_by: string
+          valid_from: string
+          warehouse_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          customer_id?: string | null
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean
+          organization_id: string
+          profile_id: string
+          reason: string
+          revision?: number
+          scope_kind: string
+          updated_at?: string
+          updated_by: string
+          valid_from?: string
+          warehouse_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          customer_id?: string | null
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean
+          organization_id?: string
+          profile_id?: string
+          reason?: string
+          revision?: number
+          scope_kind?: string
+          updated_at?: string
+          updated_by?: string
+          valid_from?: string
+          warehouse_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "authorization_profile_scopes_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "authorization_profile_scopes_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "authorization_profile_scopes_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "authorization_profile_scopes_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "authorization_profile_scopes_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "authorization_profile_scopes_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      authorization_role_capabilities: {
+        Row: {
+          capability_key: string
+          created_at: string
+          expires_at: string | null
+          grant_source: string
+          role: string
+          valid_from: string
+        }
+        ComputedFields: never
+        Insert: {
+          capability_key: string
+          created_at?: string
+          expires_at?: string | null
+          grant_source: string
+          role: string
+          valid_from?: string
+        }
+        Update: {
+          capability_key?: string
+          created_at?: string
+          expires_at?: string | null
+          grant_source?: string
+          role?: string
+          valid_from?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "authorization_role_capabilities_capability_key_fkey"
+            columns: ["capability_key"]
+            isOneToOne: false
+            referencedRelation: "authorization_capabilities"
+            referencedColumns: ["capability_key"]
+          },
+        ]
+      }
       background_job_attempts: {
         Row: {
           attempt_number: number
@@ -1535,6 +2017,330 @@ export type Database = {
           },
         ]
       }
+      cash_expense_commitment_events: {
+        Row: {
+          actor_profile_id: string | null
+          commitment_id: string
+          created_at: string
+          event_payload: NonNullable<Json>
+          event_type: string
+          id: string
+          idempotency_key: string
+          organization_id: string
+          payload_fingerprint: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_profile_id?: string | null
+          commitment_id: string
+          created_at?: string
+          event_payload?: NonNullable<Json>
+          event_type: string
+          id?: string
+          idempotency_key: string
+          organization_id: string
+          payload_fingerprint: string
+        }
+        Update: {
+          actor_profile_id?: string | null
+          commitment_id?: string
+          created_at?: string
+          event_payload?: NonNullable<Json>
+          event_type?: string
+          id?: string
+          idempotency_key?: string
+          organization_id?: string
+          payload_fingerprint?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cash_expense_commitment_event_organization_id_commitment_i_fkey"
+            columns: ["organization_id", "commitment_id"]
+            isOneToOne: false
+            referencedRelation: "cash_expense_commitments"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "cash_expense_commitment_events_actor_profile_id_fkey"
+            columns: ["actor_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cash_expense_commitment_evidence: {
+        Row: {
+          byte_size: number
+          commitment_id: string
+          content_sha256: string
+          created_at: string
+          file_name: string
+          id: string
+          mime_type: string
+          organization_id: string
+          storage_path: string
+          uploaded_by_profile_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          byte_size: number
+          commitment_id: string
+          content_sha256: string
+          created_at?: string
+          file_name: string
+          id?: string
+          mime_type: string
+          organization_id: string
+          storage_path: string
+          uploaded_by_profile_id: string
+        }
+        Update: {
+          byte_size?: number
+          commitment_id?: string
+          content_sha256?: string
+          created_at?: string
+          file_name?: string
+          id?: string
+          mime_type?: string
+          organization_id?: string
+          storage_path?: string
+          uploaded_by_profile_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cash_expense_commitment_evide_organization_id_commitment_i_fkey"
+            columns: ["organization_id", "commitment_id"]
+            isOneToOne: false
+            referencedRelation: "cash_expense_commitments"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "cash_expense_commitment_evidence_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cash_expense_commitment_evidence_uploaded_by_profile_id_fkey"
+            columns: ["uploaded_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cash_expense_commitment_evidence_reviews: {
+        Row: {
+          commitment_id: string
+          content_sha256: string
+          evidence_id: string
+          id: string
+          organization_id: string
+          reviewed_at: string
+          reviewed_by_profile_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          commitment_id: string
+          content_sha256: string
+          evidence_id: string
+          id?: string
+          organization_id: string
+          reviewed_at?: string
+          reviewed_by_profile_id: string
+        }
+        Update: {
+          commitment_id?: string
+          content_sha256?: string
+          evidence_id?: string
+          id?: string
+          organization_id?: string
+          reviewed_at?: string
+          reviewed_by_profile_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cash_expense_commitment_evid_organization_id_commitment_i_fkey1"
+            columns: ["organization_id", "commitment_id"]
+            isOneToOne: false
+            referencedRelation: "cash_expense_commitments"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "cash_expense_commitment_evid_organization_id_commitment_i_fkey2"
+            columns: ["organization_id", "commitment_id", "evidence_id"]
+            isOneToOne: false
+            referencedRelation: "cash_expense_commitment_evidence"
+            referencedColumns: ["organization_id", "commitment_id", "id"]
+          },
+          {
+            foreignKeyName: "cash_expense_commitment_evidence_re_reviewed_by_profile_id_fkey"
+            columns: ["reviewed_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cash_expense_commitments: {
+        Row: {
+          amount: number
+          approval_reason: string | null
+          approved_at: string | null
+          approved_by_profile_id: string | null
+          cancellation_reason: string | null
+          cancelled_at: string | null
+          cancelled_by_profile_id: string | null
+          category: string
+          commitment_number: number
+          created_at: string
+          created_by_profile_id: string
+          currency: string
+          description: string
+          due_date: string
+          id: string
+          idempotency_key: string
+          organization_id: string
+          payload_fingerprint: string
+          payment_cash_expense_id: string | null
+          payment_method: string
+          payment_recorded_at: string | null
+          payment_recorded_by_profile_id: string | null
+          reference: string | null
+          rejected_at: string | null
+          rejected_by_profile_id: string | null
+          rejection_reason: string | null
+          settled_at: string | null
+          settled_by_profile_id: string | null
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          approval_reason?: string | null
+          approved_at?: string | null
+          approved_by_profile_id?: string | null
+          cancellation_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by_profile_id?: string | null
+          category: string
+          commitment_number?: never
+          created_at?: string
+          created_by_profile_id: string
+          currency: string
+          description: string
+          due_date: string
+          id?: string
+          idempotency_key: string
+          organization_id: string
+          payload_fingerprint: string
+          payment_cash_expense_id?: string | null
+          payment_method: string
+          payment_recorded_at?: string | null
+          payment_recorded_by_profile_id?: string | null
+          reference?: string | null
+          rejected_at?: string | null
+          rejected_by_profile_id?: string | null
+          rejection_reason?: string | null
+          settled_at?: string | null
+          settled_by_profile_id?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          approval_reason?: string | null
+          approved_at?: string | null
+          approved_by_profile_id?: string | null
+          cancellation_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by_profile_id?: string | null
+          category?: string
+          commitment_number?: never
+          created_at?: string
+          created_by_profile_id?: string
+          currency?: string
+          description?: string
+          due_date?: string
+          id?: string
+          idempotency_key?: string
+          organization_id?: string
+          payload_fingerprint?: string
+          payment_cash_expense_id?: string | null
+          payment_method?: string
+          payment_recorded_at?: string | null
+          payment_recorded_by_profile_id?: string | null
+          reference?: string | null
+          rejected_at?: string | null
+          rejected_by_profile_id?: string | null
+          rejection_reason?: string | null
+          settled_at?: string | null
+          settled_by_profile_id?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cash_expense_commitments_approved_by_profile_id_fkey"
+            columns: ["approved_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cash_expense_commitments_cancelled_by_profile_id_fkey"
+            columns: ["cancelled_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cash_expense_commitments_created_by_profile_id_fkey"
+            columns: ["created_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cash_expense_commitments_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cash_expense_commitments_organization_id_payment_cash_expe_fkey"
+            columns: ["organization_id", "payment_cash_expense_id"]
+            isOneToOne: false
+            referencedRelation: "cash_expenses"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "cash_expense_commitments_payment_recorded_by_profile_id_fkey"
+            columns: ["payment_recorded_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cash_expense_commitments_rejected_by_profile_id_fkey"
+            columns: ["rejected_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cash_expense_commitments_settled_by_profile_id_fkey"
+            columns: ["settled_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       cash_expenses: {
         Row: {
           amount: number
@@ -1626,6 +2432,7 @@ export type Database = {
           code: string | null
           created_at: string
           description: string | null
+          icon: string | null
           id: string
           is_active: boolean
           name: string
@@ -1638,6 +2445,7 @@ export type Database = {
           code?: string | null
           created_at?: string
           description?: string | null
+          icon?: string | null
           id?: string
           is_active?: boolean
           name: string
@@ -1649,6 +2457,7 @@ export type Database = {
           code?: string | null
           created_at?: string
           description?: string | null
+          icon?: string | null
           id?: string
           is_active?: boolean
           name?: string
@@ -2062,6 +2871,241 @@ export type Database = {
           },
         ]
       }
+      customer_asset_events: {
+        Row: {
+          actor_profile_id: string
+          asset_id: string
+          created_at: string
+          details: string | null
+          event_at: string
+          event_type: string
+          id: string
+          metadata: NonNullable<Json>
+          new_customer_id: string | null
+          new_status: string | null
+          old_status: string | null
+          organization_id: string
+          previous_customer_id: string | null
+          reason: string
+          reference: string | null
+          summary: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_profile_id: string
+          asset_id: string
+          created_at?: string
+          details?: string | null
+          event_at?: string
+          event_type: string
+          id?: string
+          metadata?: NonNullable<Json>
+          new_customer_id?: string | null
+          new_status?: string | null
+          old_status?: string | null
+          organization_id: string
+          previous_customer_id?: string | null
+          reason: string
+          reference?: string | null
+          summary: string
+        }
+        Update: {
+          actor_profile_id?: string
+          asset_id?: string
+          created_at?: string
+          details?: string | null
+          event_at?: string
+          event_type?: string
+          id?: string
+          metadata?: NonNullable<Json>
+          new_customer_id?: string | null
+          new_status?: string | null
+          old_status?: string | null
+          organization_id?: string
+          previous_customer_id?: string | null
+          reason?: string
+          reference?: string | null
+          summary?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_asset_events_actor_profile_id_fkey"
+            columns: ["actor_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_asset_events_asset_id_fkey"
+            columns: ["asset_id"]
+            isOneToOne: false
+            referencedRelation: "customer_assets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_asset_events_new_customer_id_fkey"
+            columns: ["new_customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_asset_events_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_asset_events_previous_customer_id_fkey"
+            columns: ["previous_customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_assets: {
+        Row: {
+          asset_name: string
+          coverage_end_date: string | null
+          coverage_reference: string | null
+          coverage_start_date: string | null
+          created_at: string
+          created_by: string
+          customer_id: string
+          id: string
+          manufacturer: string | null
+          metadata: NonNullable<Json>
+          model: string | null
+          notes: string | null
+          organization_id: string
+          product_id: string | null
+          purchase_date: string | null
+          purchase_evidence_note: string | null
+          serial_number: string | null
+          source_invoice_id: string | null
+          source_order_id: string | null
+          status: string
+          updated_at: string
+          updated_by: string
+          warranty_end_date: string | null
+          warranty_evidence_note: string | null
+          warranty_provider: string | null
+          warranty_reference: string | null
+          warranty_start_date: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          asset_name: string
+          coverage_end_date?: string | null
+          coverage_reference?: string | null
+          coverage_start_date?: string | null
+          created_at?: string
+          created_by: string
+          customer_id: string
+          id?: string
+          manufacturer?: string | null
+          metadata?: NonNullable<Json>
+          model?: string | null
+          notes?: string | null
+          organization_id: string
+          product_id?: string | null
+          purchase_date?: string | null
+          purchase_evidence_note?: string | null
+          serial_number?: string | null
+          source_invoice_id?: string | null
+          source_order_id?: string | null
+          status?: string
+          updated_at?: string
+          updated_by: string
+          warranty_end_date?: string | null
+          warranty_evidence_note?: string | null
+          warranty_provider?: string | null
+          warranty_reference?: string | null
+          warranty_start_date?: string | null
+        }
+        Update: {
+          asset_name?: string
+          coverage_end_date?: string | null
+          coverage_reference?: string | null
+          coverage_start_date?: string | null
+          created_at?: string
+          created_by?: string
+          customer_id?: string
+          id?: string
+          manufacturer?: string | null
+          metadata?: NonNullable<Json>
+          model?: string | null
+          notes?: string | null
+          organization_id?: string
+          product_id?: string | null
+          purchase_date?: string | null
+          purchase_evidence_note?: string | null
+          serial_number?: string | null
+          source_invoice_id?: string | null
+          source_order_id?: string | null
+          status?: string
+          updated_at?: string
+          updated_by?: string
+          warranty_end_date?: string | null
+          warranty_evidence_note?: string | null
+          warranty_provider?: string | null
+          warranty_reference?: string | null
+          warranty_start_date?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_assets_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_assets_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_assets_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_assets_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_assets_source_invoice_id_fkey"
+            columns: ["source_invoice_id"]
+            isOneToOne: false
+            referencedRelation: "customer_invoices"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_assets_source_order_id_fkey"
+            columns: ["source_order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_assets_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       customer_cart_items: {
         Row: {
           cart_id: string
@@ -2446,6 +3490,158 @@ export type Database = {
           },
         ]
       }
+      customer_device_change_request_events: {
+        Row: {
+          actor_profile_id: string
+          created_at: string
+          event_payload: NonNullable<Json>
+          event_type: string
+          id: string
+          organization_id: string
+          request_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_profile_id: string
+          created_at?: string
+          event_payload?: NonNullable<Json>
+          event_type: string
+          id?: string
+          organization_id: string
+          request_id: string
+        }
+        Update: {
+          actor_profile_id?: string
+          created_at?: string
+          event_payload?: NonNullable<Json>
+          event_type?: string
+          id?: string
+          organization_id?: string
+          request_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_device_change_request_events_actor_profile_id_fkey"
+            columns: ["actor_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_device_change_request_events_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_device_change_request_events_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "customer_device_change_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_device_change_requests: {
+        Row: {
+          auth_user_id: string
+          created_at: string
+          customer_id: string
+          decision_fingerprint: string | null
+          decision_idempotency_key: string | null
+          id: string
+          idempotency_key: string
+          organization_id: string
+          payload_fingerprint: string
+          profile_id: string
+          reason: string
+          requested_session_created_at: string
+          requested_session_id: string
+          requested_user_agent: string | null
+          review_reason: string | null
+          reviewed_at: string | null
+          reviewed_by_profile_id: string | null
+          status: string
+          unlinked_session_ids: string[]
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          auth_user_id: string
+          created_at?: string
+          customer_id: string
+          decision_fingerprint?: string | null
+          decision_idempotency_key?: string | null
+          id?: string
+          idempotency_key: string
+          organization_id: string
+          payload_fingerprint: string
+          profile_id: string
+          reason: string
+          requested_session_created_at: string
+          requested_session_id: string
+          requested_user_agent?: string | null
+          review_reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by_profile_id?: string | null
+          status?: string
+          unlinked_session_ids?: string[]
+          updated_at?: string
+        }
+        Update: {
+          auth_user_id?: string
+          created_at?: string
+          customer_id?: string
+          decision_fingerprint?: string | null
+          decision_idempotency_key?: string | null
+          id?: string
+          idempotency_key?: string
+          organization_id?: string
+          payload_fingerprint?: string
+          profile_id?: string
+          reason?: string
+          requested_session_created_at?: string
+          requested_session_id?: string
+          requested_user_agent?: string | null
+          review_reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by_profile_id?: string | null
+          status?: string
+          unlinked_session_ids?: string[]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_device_change_requests_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_device_change_requests_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_device_change_requests_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_device_change_requests_reviewed_by_profile_id_fkey"
+            columns: ["reviewed_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       customer_interaction_follow_up_events: {
         Row: {
           action: string
@@ -2772,6 +3968,222 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "orders"
             referencedColumns: ["id", "organization_id"]
+          },
+        ]
+      }
+      customer_order_amendment_line_snapshots: {
+        Row: {
+          amendment_id: string
+          created_at: string
+          id: string
+          item_code_snapshot: string | null
+          order_id: string
+          order_item_id: string
+          organization_id: string
+          previous_quantity: number
+          product_name_snapshot: string
+          proposed_quantity: number
+          unit_snapshot: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amendment_id: string
+          created_at: string
+          id?: string
+          item_code_snapshot?: string | null
+          order_id: string
+          order_item_id: string
+          organization_id: string
+          previous_quantity: number
+          product_name_snapshot: string
+          proposed_quantity: number
+          unit_snapshot?: string | null
+        }
+        Update: {
+          amendment_id?: string
+          created_at?: string
+          id?: string
+          item_code_snapshot?: string | null
+          order_id?: string
+          order_item_id?: string
+          organization_id?: string
+          previous_quantity?: number
+          product_name_snapshot?: string
+          proposed_quantity?: number
+          unit_snapshot?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_order_amendment_line_snapshots_amendment_id_fkey"
+            columns: ["amendment_id"]
+            isOneToOne: false
+            referencedRelation: "customer_order_amendments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_order_amendment_line_snapshots_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_order_amendment_line_snapshots_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_order_amendments: {
+        Row: {
+          created_at: string
+          customer_id: string
+          id: string
+          idempotency_key: string
+          line_count: number
+          note: string | null
+          order_id: string
+          organization_id: string
+          review_note: string | null
+          reviewed_at: string | null
+          reviewed_by_profile: string | null
+          status: string
+          submitted_by_profile: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          customer_id: string
+          id?: string
+          idempotency_key: string
+          line_count: number
+          note?: string | null
+          order_id: string
+          organization_id: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by_profile?: string | null
+          status?: string
+          submitted_by_profile: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          customer_id?: string
+          id?: string
+          idempotency_key?: string
+          line_count?: number
+          note?: string | null
+          order_id?: string
+          organization_id?: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by_profile?: string | null
+          status?: string
+          submitted_by_profile?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_order_amendments_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_order_amendments_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_order_amendments_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_order_amendments_reviewed_by_profile_fkey"
+            columns: ["reviewed_by_profile"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_order_amendments_submitted_by_profile_fkey"
+            columns: ["submitted_by_profile"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_order_cancellations: {
+        Row: {
+          cancelled_by_profile: string
+          created_at: string
+          customer_id: string
+          id: string
+          idempotency_key: string
+          order_id: string
+          organization_id: string
+          reason: string
+        }
+        ComputedFields: never
+        Insert: {
+          cancelled_by_profile: string
+          created_at?: string
+          customer_id: string
+          id?: string
+          idempotency_key: string
+          order_id: string
+          organization_id: string
+          reason: string
+        }
+        Update: {
+          cancelled_by_profile?: string
+          created_at?: string
+          customer_id?: string
+          id?: string
+          idempotency_key?: string
+          order_id?: string
+          organization_id?: string
+          reason?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_order_cancellations_cancelled_by_profile_fkey"
+            columns: ["cancelled_by_profile"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_order_cancellations_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_order_cancellations_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_order_cancellations_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -3465,6 +4877,8 @@ export type Database = {
       customer_return_requests: {
         Row: {
           created_at: string
+          customer_cancellation_reason: string | null
+          customer_cancelled_at: string | null
           customer_id: string
           id: string
           idempotency_key: string
@@ -3484,6 +4898,8 @@ export type Database = {
         ComputedFields: never
         Insert: {
           created_at?: string
+          customer_cancellation_reason?: string | null
+          customer_cancelled_at?: string | null
           customer_id: string
           id?: string
           idempotency_key: string
@@ -3502,6 +4918,8 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          customer_cancellation_reason?: string | null
+          customer_cancelled_at?: string | null
           customer_id?: string
           id?: string
           idempotency_key?: string
@@ -4109,6 +5527,7 @@ export type Database = {
           approved_by_profile_id: string | null
           assigned_at: string | null
           candidate_id: string
+          candidate_snapshot: Json | null
           created_at: string
           executed_at: string | null
           expected_outcome: string
@@ -4130,6 +5549,7 @@ export type Database = {
           approved_by_profile_id?: string | null
           assigned_at?: string | null
           candidate_id: string
+          candidate_snapshot?: Json | null
           created_at?: string
           executed_at?: string | null
           expected_outcome: string
@@ -4150,6 +5570,7 @@ export type Database = {
           approved_by_profile_id?: string | null
           assigned_at?: string | null
           candidate_id?: string
+          candidate_snapshot?: Json | null
           created_at?: string
           executed_at?: string | null
           expected_outcome?: string
@@ -4190,6 +5611,703 @@ export type Database = {
           {
             foreignKeyName: "decision_outcomes_proposed_by_profile_id_fkey"
             columns: ["proposed_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      decision_policy_learning_candidates: {
+        Row: {
+          base_profile_version: string
+          candidate_snapshot: NonNullable<Json>
+          candidate_version: number
+          created_at: string
+          created_by_profile_id: string
+          created_by_role: string
+          id: string
+          organization_id: string
+          review_reason: string | null
+          reviewed_at: string | null
+          reviewed_by_profile_id: string | null
+          rule_id: string
+          source_fingerprint: string
+          state: string
+          submitted_at: string | null
+          submitted_by_profile_id: string | null
+          updated_at: string
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          base_profile_version: string
+          candidate_snapshot: NonNullable<Json>
+          candidate_version: number
+          created_at?: string
+          created_by_profile_id: string
+          created_by_role: string
+          id?: string
+          organization_id: string
+          review_reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by_profile_id?: string | null
+          rule_id: string
+          source_fingerprint: string
+          state?: string
+          submitted_at?: string | null
+          submitted_by_profile_id?: string | null
+          updated_at?: string
+          version?: number
+        }
+        Update: {
+          base_profile_version?: string
+          candidate_snapshot?: NonNullable<Json>
+          candidate_version?: number
+          created_at?: string
+          created_by_profile_id?: string
+          created_by_role?: string
+          id?: string
+          organization_id?: string
+          review_reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by_profile_id?: string | null
+          rule_id?: string
+          source_fingerprint?: string
+          state?: string
+          submitted_at?: string | null
+          submitted_by_profile_id?: string | null
+          updated_at?: string
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "decision_policy_learning_candidate_submitted_by_profile_id_fkey"
+            columns: ["submitted_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "decision_policy_learning_candidates_created_by_profile_id_fkey"
+            columns: ["created_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "decision_policy_learning_candidates_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "decision_policy_learning_candidates_reviewed_by_profile_id_fkey"
+            columns: ["reviewed_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      decision_policy_learning_events: {
+        Row: {
+          actor_profile_id: string
+          actor_role: string
+          candidate_id: string
+          command_payload: NonNullable<Json>
+          created_at: string
+          event_id: string
+          event_type: string
+          id: string
+          idempotency_key: string
+          organization_id: string
+          result_snapshot: NonNullable<Json>
+          version_after: number
+        }
+        ComputedFields: never
+        Insert: {
+          actor_profile_id: string
+          actor_role: string
+          candidate_id: string
+          command_payload: NonNullable<Json>
+          created_at?: string
+          event_id: string
+          event_type: string
+          id?: string
+          idempotency_key: string
+          organization_id: string
+          result_snapshot: NonNullable<Json>
+          version_after: number
+        }
+        Update: {
+          actor_profile_id?: string
+          actor_role?: string
+          candidate_id?: string
+          command_payload?: NonNullable<Json>
+          created_at?: string
+          event_id?: string
+          event_type?: string
+          id?: string
+          idempotency_key?: string
+          organization_id?: string
+          result_snapshot?: NonNullable<Json>
+          version_after?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "decision_policy_learning_events_actor_profile_id_fkey"
+            columns: ["actor_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "decision_policy_learning_events_candidate_id_fkey"
+            columns: ["candidate_id"]
+            isOneToOne: false
+            referencedRelation: "decision_policy_learning_candidates"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "decision_policy_learning_events_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      finance_bank_statement_line_matches: {
+        Row: {
+          id: string
+          journal_entry_id: string
+          journal_line_number: number
+          matched_at: string
+          matched_by_profile_id: string
+          organization_id: string
+          statement_line_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          journal_entry_id: string
+          journal_line_number: number
+          matched_at?: string
+          matched_by_profile_id: string
+          organization_id: string
+          statement_line_id: string
+        }
+        Update: {
+          id?: string
+          journal_entry_id?: string
+          journal_line_number?: number
+          matched_at?: string
+          matched_by_profile_id?: string
+          organization_id?: string
+          statement_line_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "finance_bank_statement_line_m_journal_entry_id_journal_lin_fkey"
+            columns: ["journal_entry_id", "journal_line_number"]
+            isOneToOne: false
+            referencedRelation: "accounting_journal_lines"
+            referencedColumns: ["journal_entry_id", "line_number"]
+          },
+          {
+            foreignKeyName: "finance_bank_statement_line_m_organization_id_journal_entr_fkey"
+            columns: ["organization_id", "journal_entry_id"]
+            isOneToOne: false
+            referencedRelation: "accounting_journal_entries"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "finance_bank_statement_line_m_organization_id_statement_li_fkey"
+            columns: ["organization_id", "statement_line_id"]
+            isOneToOne: true
+            referencedRelation: "finance_bank_statement_lines"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "finance_bank_statement_line_matches_matched_by_profile_id_fkey"
+            columns: ["matched_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "finance_bank_statement_line_matches_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      finance_bank_statement_lines: {
+        Row: {
+          created_at: string
+          created_by_profile_id: string
+          description: string
+          external_reference: string | null
+          id: string
+          idempotency_key: string
+          line_number: number
+          organization_id: string
+          payload_fingerprint: string
+          signed_amount: number
+          statement_id: string
+          transaction_date: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by_profile_id: string
+          description: string
+          external_reference?: string | null
+          id?: string
+          idempotency_key: string
+          line_number: number
+          organization_id: string
+          payload_fingerprint: string
+          signed_amount: number
+          statement_id: string
+          transaction_date: string
+        }
+        Update: {
+          created_at?: string
+          created_by_profile_id?: string
+          description?: string
+          external_reference?: string | null
+          id?: string
+          idempotency_key?: string
+          line_number?: number
+          organization_id?: string
+          payload_fingerprint?: string
+          signed_amount?: number
+          statement_id?: string
+          transaction_date?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "finance_bank_statement_lines_created_by_profile_id_fkey"
+            columns: ["created_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "finance_bank_statement_lines_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "finance_bank_statement_lines_organization_id_statement_id_fkey"
+            columns: ["organization_id", "statement_id"]
+            isOneToOne: false
+            referencedRelation: "finance_bank_statements"
+            referencedColumns: ["organization_id", "id"]
+          },
+        ]
+      }
+      finance_bank_statement_reconciliation_runs: {
+        Row: {
+          id: string
+          ledger_difference: number
+          ledger_net_movement: number
+          matched_line_count: number
+          organization_id: string
+          outcome: string
+          reason: string
+          reviewed_at: string
+          reviewed_by_profile_id: string
+          run_number: number
+          statement_difference: number
+          statement_id: string
+          statement_line_count: number
+          statement_net_movement: number
+          unmatched_ledger_lines: number
+          unmatched_statement_lines: number
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          ledger_difference: number
+          ledger_net_movement: number
+          matched_line_count: number
+          organization_id: string
+          outcome: string
+          reason: string
+          reviewed_at?: string
+          reviewed_by_profile_id: string
+          run_number: number
+          statement_difference: number
+          statement_id: string
+          statement_line_count: number
+          statement_net_movement: number
+          unmatched_ledger_lines: number
+          unmatched_statement_lines: number
+        }
+        Update: {
+          id?: string
+          ledger_difference?: number
+          ledger_net_movement?: number
+          matched_line_count?: number
+          organization_id?: string
+          outcome?: string
+          reason?: string
+          reviewed_at?: string
+          reviewed_by_profile_id?: string
+          run_number?: number
+          statement_difference?: number
+          statement_id?: string
+          statement_line_count?: number
+          statement_net_movement?: number
+          unmatched_ledger_lines?: number
+          unmatched_statement_lines?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "finance_bank_statement_reconc_organization_id_statement_id_fkey"
+            columns: ["organization_id", "statement_id"]
+            isOneToOne: false
+            referencedRelation: "finance_bank_statements"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "finance_bank_statement_reconciliati_reviewed_by_profile_id_fkey"
+            columns: ["reviewed_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "finance_bank_statement_reconciliation_runs_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      finance_bank_statement_voids: {
+        Row: {
+          id: string
+          organization_id: string
+          reason: string
+          statement_id: string
+          voided_at: string
+          voided_by_profile_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          organization_id: string
+          reason: string
+          statement_id: string
+          voided_at?: string
+          voided_by_profile_id: string
+        }
+        Update: {
+          id?: string
+          organization_id?: string
+          reason?: string
+          statement_id?: string
+          voided_at?: string
+          voided_by_profile_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "finance_bank_statement_voids_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "finance_bank_statement_voids_organization_id_statement_id_fkey"
+            columns: ["organization_id", "statement_id"]
+            isOneToOne: true
+            referencedRelation: "finance_bank_statements"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "finance_bank_statement_voids_voided_by_profile_id_fkey"
+            columns: ["voided_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      finance_bank_statements: {
+        Row: {
+          created_at: string
+          created_by_profile_id: string
+          currency: string
+          evidence_id: string
+          id: string
+          organization_id: string
+          period_from: string
+          period_to: string
+          settlement_account_mapping_id: string
+          statement_closing_balance: number
+          statement_opening_balance: number
+          statement_reference: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by_profile_id: string
+          currency: string
+          evidence_id: string
+          id?: string
+          organization_id: string
+          period_from: string
+          period_to: string
+          settlement_account_mapping_id: string
+          statement_closing_balance: number
+          statement_opening_balance: number
+          statement_reference: string
+        }
+        Update: {
+          created_at?: string
+          created_by_profile_id?: string
+          currency?: string
+          evidence_id?: string
+          id?: string
+          organization_id?: string
+          period_from?: string
+          period_to?: string
+          settlement_account_mapping_id?: string
+          statement_closing_balance?: number
+          statement_opening_balance?: number
+          statement_reference?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "finance_bank_statements_created_by_profile_id_fkey"
+            columns: ["created_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "finance_bank_statements_organization_id_evidence_id_fkey"
+            columns: ["organization_id", "evidence_id"]
+            isOneToOne: false
+            referencedRelation: "finance_cash_account_evidence"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "finance_bank_statements_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "finance_bank_statements_organization_id_settlement_account_fkey"
+            columns: ["organization_id", "settlement_account_mapping_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_supplier_payment_settlement_accounts"
+            referencedColumns: ["organization_id", "id"]
+          },
+        ]
+      }
+      finance_cash_account_evidence: {
+        Row: {
+          byte_size: number
+          content_sha256: string
+          created_at: string
+          evidence_kind: string
+          file_name: string
+          id: string
+          mime_type: string
+          organization_id: string
+          settlement_account_mapping_id: string
+          storage_path: string
+          uploaded_by_profile_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          byte_size: number
+          content_sha256: string
+          created_at?: string
+          evidence_kind: string
+          file_name: string
+          id?: string
+          mime_type: string
+          organization_id: string
+          settlement_account_mapping_id: string
+          storage_path: string
+          uploaded_by_profile_id: string
+        }
+        Update: {
+          byte_size?: number
+          content_sha256?: string
+          created_at?: string
+          evidence_kind?: string
+          file_name?: string
+          id?: string
+          mime_type?: string
+          organization_id?: string
+          settlement_account_mapping_id?: string
+          storage_path?: string
+          uploaded_by_profile_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "finance_cash_account_evidence_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "finance_cash_account_evidence_organization_id_settlement_a_fkey"
+            columns: ["organization_id", "settlement_account_mapping_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_supplier_payment_settlement_accounts"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "finance_cash_account_evidence_uploaded_by_profile_id_fkey"
+            columns: ["uploaded_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      finance_cash_opening_balance_proposals: {
+        Row: {
+          as_of_date: string
+          created_at: string
+          created_by_profile_id: string
+          currency: string
+          evidence_id: string
+          id: string
+          idempotency_key: string
+          opening_balance: number
+          organization_id: string
+          payload_fingerprint: string
+          settlement_account_mapping_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          as_of_date: string
+          created_at?: string
+          created_by_profile_id: string
+          currency: string
+          evidence_id: string
+          id?: string
+          idempotency_key: string
+          opening_balance: number
+          organization_id: string
+          payload_fingerprint: string
+          settlement_account_mapping_id: string
+        }
+        Update: {
+          as_of_date?: string
+          created_at?: string
+          created_by_profile_id?: string
+          currency?: string
+          evidence_id?: string
+          id?: string
+          idempotency_key?: string
+          opening_balance?: number
+          organization_id?: string
+          payload_fingerprint?: string
+          settlement_account_mapping_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "finance_cash_opening_balance__organization_id_settlement_a_fkey"
+            columns: ["organization_id", "settlement_account_mapping_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_supplier_payment_settlement_accounts"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "finance_cash_opening_balance_p_organization_id_evidence_id_fkey"
+            columns: ["organization_id", "evidence_id"]
+            isOneToOne: false
+            referencedRelation: "finance_cash_account_evidence"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "finance_cash_opening_balance_proposa_created_by_profile_id_fkey"
+            columns: ["created_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "finance_cash_opening_balance_proposals_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      finance_cash_opening_balance_reviews: {
+        Row: {
+          decision: string
+          id: string
+          organization_id: string
+          posted_gl_balance: number
+          posted_gl_line_count: number
+          proposal_id: string
+          reason: string
+          reviewed_at: string
+          reviewer_profile_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          decision: string
+          id?: string
+          organization_id: string
+          posted_gl_balance: number
+          posted_gl_line_count: number
+          proposal_id: string
+          reason: string
+          reviewed_at?: string
+          reviewer_profile_id: string
+        }
+        Update: {
+          decision?: string
+          id?: string
+          organization_id?: string
+          posted_gl_balance?: number
+          posted_gl_line_count?: number
+          proposal_id?: string
+          reason?: string
+          reviewed_at?: string
+          reviewer_profile_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "finance_cash_opening_balance_r_organization_id_proposal_id_fkey"
+            columns: ["organization_id", "proposal_id"]
+            isOneToOne: true
+            referencedRelation: "finance_cash_opening_balance_proposals"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "finance_cash_opening_balance_reviews_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "finance_cash_opening_balance_reviews_reviewer_profile_id_fkey"
+            columns: ["reviewer_profile_id"]
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
@@ -4653,6 +6771,90 @@ export type Database = {
           },
         ]
       }
+      inventory_adjustments: {
+        Row: {
+          created_at: string
+          created_by: string
+          id: string
+          idempotency_key: string
+          new_quantity_on_hand: number
+          notes: string | null
+          organization_id: string
+          previous_quantity_on_hand: number
+          product_id: string
+          quantity_available_after: number
+          quantity_delta: number
+          reason: string
+          reference: string | null
+          reserved_quantity: number
+          warehouse_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          id?: string
+          idempotency_key: string
+          new_quantity_on_hand: number
+          notes?: string | null
+          organization_id: string
+          previous_quantity_on_hand: number
+          product_id: string
+          quantity_available_after: number
+          quantity_delta: number
+          reason: string
+          reference?: string | null
+          reserved_quantity: number
+          warehouse_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          idempotency_key?: string
+          new_quantity_on_hand?: number
+          notes?: string | null
+          organization_id?: string
+          previous_quantity_on_hand?: number
+          product_id?: string
+          quantity_available_after?: number
+          quantity_delta?: number
+          reason?: string
+          reference?: string | null
+          reserved_quantity?: number
+          warehouse_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_adjustments_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_adjustments_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_adjustments_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_adjustments_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       inventory_balances: {
         Row: {
           created_at: string
@@ -4708,12 +6910,120 @@ export type Database = {
           },
         ]
       }
+      inventory_batches: {
+        Row: {
+          batch_number: string | null
+          created_at: string
+          expiry_date: string | null
+          id: string
+          organization_id: string
+          parent_batch_id: string | null
+          product_id: string
+          quantity_available: number | null
+          quantity_on_hand: number
+          quantity_reserved: number
+          receipt_id: string | null
+          receipt_item_id: string | null
+          received_at: string
+          source_reference_id: string | null
+          source_reference_type: string | null
+          source_type: string
+          unit_cost: number | null
+          warehouse_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          batch_number?: string | null
+          created_at?: string
+          expiry_date?: string | null
+          id?: string
+          organization_id: string
+          parent_batch_id?: string | null
+          product_id: string
+          quantity_available?: never
+          quantity_on_hand?: number
+          quantity_reserved?: number
+          receipt_id?: string | null
+          receipt_item_id?: string | null
+          received_at?: string
+          source_reference_id?: string | null
+          source_reference_type?: string | null
+          source_type: string
+          unit_cost?: number | null
+          warehouse_id: string
+        }
+        Update: {
+          batch_number?: string | null
+          created_at?: string
+          expiry_date?: string | null
+          id?: string
+          organization_id?: string
+          parent_batch_id?: string | null
+          product_id?: string
+          quantity_available?: never
+          quantity_on_hand?: number
+          quantity_reserved?: number
+          receipt_id?: string | null
+          receipt_item_id?: string | null
+          received_at?: string
+          source_reference_id?: string | null
+          source_reference_type?: string | null
+          source_type?: string
+          unit_cost?: number | null
+          warehouse_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_batches_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_batches_parent_batch_id_fkey"
+            columns: ["parent_batch_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_batches_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_batches_receipt_id_fkey"
+            columns: ["receipt_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_receipts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_batches_receipt_item_id_fkey"
+            columns: ["receipt_item_id"]
+            isOneToOne: true
+            referencedRelation: "purchase_receipt_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_batches_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       inventory_movements: {
         Row: {
           balance_after: number | null
           created_at: string
           created_by: string | null
           id: string
+          inventory_batch_id: string | null
           movement_type: string
           product_id: string
           quantity: number
@@ -4728,6 +7038,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           id?: string
+          inventory_batch_id?: string | null
           movement_type: string
           product_id: string
           quantity: number
@@ -4741,6 +7052,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           id?: string
+          inventory_batch_id?: string | null
           movement_type?: string
           product_id?: string
           quantity?: number
@@ -4758,6 +7070,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "inventory_movements_inventory_batch_id_fkey"
+            columns: ["inventory_batch_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_batches"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "inventory_movements_product_id_fkey"
             columns: ["product_id"]
             isOneToOne: false
@@ -4766,6 +7085,159 @@ export type Database = {
           },
           {
             foreignKeyName: "inventory_movements_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inventory_opening_balance_approval_lines: {
+        Row: {
+          approval_id: string
+          id: string
+          item_code_snapshot: string
+          opening_movement_created_at: string
+          opening_movement_id: string
+          opening_movement_reason: string
+          opening_quantity: number
+          organization_id: string
+          product_id: string
+          product_name_snapshot: string
+          quantity_available_at_approval: number
+          quantity_on_hand_at_approval: number
+          quantity_reserved_at_approval: number
+          unit_snapshot: string | null
+          warehouse_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          approval_id: string
+          id?: string
+          item_code_snapshot: string
+          opening_movement_created_at: string
+          opening_movement_id: string
+          opening_movement_reason: string
+          opening_quantity: number
+          organization_id: string
+          product_id: string
+          product_name_snapshot: string
+          quantity_available_at_approval: number
+          quantity_on_hand_at_approval: number
+          quantity_reserved_at_approval: number
+          unit_snapshot?: string | null
+          warehouse_id: string
+        }
+        Update: {
+          approval_id?: string
+          id?: string
+          item_code_snapshot?: string
+          opening_movement_created_at?: string
+          opening_movement_id?: string
+          opening_movement_reason?: string
+          opening_quantity?: number
+          organization_id?: string
+          product_id?: string
+          product_name_snapshot?: string
+          quantity_available_at_approval?: number
+          quantity_on_hand_at_approval?: number
+          quantity_reserved_at_approval?: number
+          unit_snapshot?: string | null
+          warehouse_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_opening_balance_approval_lin_opening_movement_id_fkey"
+            columns: ["opening_movement_id"]
+            isOneToOne: true
+            referencedRelation: "inventory_movements"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_opening_balance_approval_lines_approval_id_fkey"
+            columns: ["approval_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_opening_balance_approvals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_opening_balance_approval_lines_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_opening_balance_approval_lines_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_opening_balance_approval_lines_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inventory_opening_balance_approvals: {
+        Row: {
+          approved_at: string
+          approved_by: string
+          id: string
+          organization_id: string
+          product_count: number
+          source_batch_id: string
+          source_marker: string
+          status: string
+          total_opening_quantity: number
+          warehouse_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          approved_at?: string
+          approved_by: string
+          id?: string
+          organization_id: string
+          product_count: number
+          source_batch_id: string
+          source_marker: string
+          status: string
+          total_opening_quantity: number
+          warehouse_id: string
+        }
+        Update: {
+          approved_at?: string
+          approved_by?: string
+          id?: string
+          organization_id?: string
+          product_count?: number
+          source_batch_id?: string
+          source_marker?: string
+          status?: string
+          total_opening_quantity?: number
+          warehouse_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_opening_balance_approvals_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_opening_balance_approvals_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_opening_balance_approvals_warehouse_id_fkey"
             columns: ["warehouse_id"]
             isOneToOne: false
             referencedRelation: "warehouses"
@@ -4926,6 +7398,66 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "onyx_snapshots"
             referencedColumns: ["id", "organization_id"]
+          },
+        ]
+      }
+      inventory_transfer_batch_items: {
+        Row: {
+          created_at: string
+          destination_inventory_batch_id: string
+          id: string
+          inventory_transfer_id: string
+          organization_id: string
+          quantity: number
+          source_inventory_batch_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          destination_inventory_batch_id: string
+          id?: string
+          inventory_transfer_id: string
+          organization_id: string
+          quantity: number
+          source_inventory_batch_id: string
+        }
+        Update: {
+          created_at?: string
+          destination_inventory_batch_id?: string
+          id?: string
+          inventory_transfer_id?: string
+          organization_id?: string
+          quantity?: number
+          source_inventory_batch_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_transfer_batch_item_destination_inventory_batch__fkey"
+            columns: ["destination_inventory_batch_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_batches"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_transfer_batch_items_inventory_transfer_id_fkey"
+            columns: ["inventory_transfer_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_transfers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_transfer_batch_items_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_transfer_batch_items_source_inventory_batch_id_fkey"
+            columns: ["source_inventory_batch_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_batches"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -5123,6 +7655,48 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "warehouses"
             referencedColumns: ["id", "organization_id"]
+          },
+        ]
+      }
+      notification_delivery_suppressions: {
+        Row: {
+          id: string
+          notification_id: string
+          notification_type: string
+          organization_id: string
+          profile_id: string
+          reason: string
+          severity: string
+          suppressed_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          notification_id: string
+          notification_type: string
+          organization_id: string
+          profile_id: string
+          reason: string
+          severity: string
+          suppressed_at?: string
+        }
+        Update: {
+          id?: string
+          notification_id?: string
+          notification_type?: string
+          organization_id?: string
+          profile_id?: string
+          reason?: string
+          severity?: string
+          suppressed_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notification_delivery_suppressions_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -5595,6 +8169,66 @@ export type Database = {
             columns: ["organization_id"]
             isOneToOne: false
             referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      onyx_product_unit_import_applications: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          organization_id: string
+          result: NonNullable<Json>
+          snapshot_id: string
+          source_import_job_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          organization_id: string
+          result: NonNullable<Json>
+          snapshot_id: string
+          source_import_job_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          organization_id?: string
+          result?: NonNullable<Json>
+          snapshot_id?: string
+          source_import_job_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "onyx_product_unit_import_applications_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "onyx_product_unit_import_applications_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "onyx_product_unit_import_applications_snapshot_id_fkey"
+            columns: ["snapshot_id"]
+            isOneToOne: false
+            referencedRelation: "onyx_snapshots"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "onyx_product_unit_import_applications_source_import_job_id_fkey"
+            columns: ["source_import_job_id"]
+            isOneToOne: false
+            referencedRelation: "import_jobs"
             referencedColumns: ["id"]
           },
         ]
@@ -6090,6 +8724,111 @@ export type Database = {
         }
         Relationships: []
       }
+      operational_task_quality_events: {
+        Row: {
+          actionability: string | null
+          actor_profile_id: string
+          actor_role: string
+          alert_verdict: string | null
+          cause_key: string | null
+          command_payload: NonNullable<Json>
+          created_at: string
+          decision_outcome_id: string | null
+          disposition: string | null
+          event_id: string
+          id: string
+          idempotency_key: string
+          organization_id: string
+          reason_code: string | null
+          reason_note: string | null
+          result_snapshot: NonNullable<Json>
+          review_type: string
+          task_id: string
+          task_role_snapshot: string
+          task_status_snapshot: string
+          task_type_snapshot: string
+          task_updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          actionability?: string | null
+          actor_profile_id: string
+          actor_role: string
+          alert_verdict?: string | null
+          cause_key?: string | null
+          command_payload: NonNullable<Json>
+          created_at?: string
+          decision_outcome_id?: string | null
+          disposition?: string | null
+          event_id: string
+          id?: string
+          idempotency_key: string
+          organization_id: string
+          reason_code?: string | null
+          reason_note?: string | null
+          result_snapshot: NonNullable<Json>
+          review_type: string
+          task_id: string
+          task_role_snapshot: string
+          task_status_snapshot: string
+          task_type_snapshot: string
+          task_updated_at: string
+        }
+        Update: {
+          actionability?: string | null
+          actor_profile_id?: string
+          actor_role?: string
+          alert_verdict?: string | null
+          cause_key?: string | null
+          command_payload?: NonNullable<Json>
+          created_at?: string
+          decision_outcome_id?: string | null
+          disposition?: string | null
+          event_id?: string
+          id?: string
+          idempotency_key?: string
+          organization_id?: string
+          reason_code?: string | null
+          reason_note?: string | null
+          result_snapshot?: NonNullable<Json>
+          review_type?: string
+          task_id?: string
+          task_role_snapshot?: string
+          task_status_snapshot?: string
+          task_type_snapshot?: string
+          task_updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "operational_task_quality_events_actor_profile_id_fkey"
+            columns: ["actor_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "operational_task_quality_events_decision_outcome_id_fkey"
+            columns: ["decision_outcome_id"]
+            isOneToOne: false
+            referencedRelation: "decision_outcomes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "operational_task_quality_events_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "operational_task_quality_events_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "ai_tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       order_items: {
         Row: {
           adjusted_at: string | null
@@ -6364,6 +9103,58 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "customers"
             referencedColumns: ["id", "organization_id"]
+          },
+        ]
+      }
+      organization_owner_bindings: {
+        Row: {
+          bound_at: string
+          bound_by: string
+          id: string
+          organization_id: string
+          owner_profile_id: string
+          reason: string
+          revoke_reason: string | null
+          revoked_at: string | null
+          revoked_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          bound_at?: string
+          bound_by: string
+          id?: string
+          organization_id: string
+          owner_profile_id: string
+          reason: string
+          revoke_reason?: string | null
+          revoked_at?: string | null
+          revoked_by?: string | null
+        }
+        Update: {
+          bound_at?: string
+          bound_by?: string
+          id?: string
+          organization_id?: string
+          owner_profile_id?: string
+          reason?: string
+          revoke_reason?: string | null
+          revoked_at?: string | null
+          revoked_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "organization_owner_bindings_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "organization_owner_bindings_owner_profile_id_fkey"
+            columns: ["owner_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -6808,6 +9599,52 @@ export type Database = {
           },
         ]
       }
+      product_unit_conversions: {
+        Row: {
+          base_units_per_unit: number
+          created_at: string
+          id: string
+          organization_id: string
+          product_id: string
+          unit_name: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          base_units_per_unit: number
+          created_at?: string
+          id?: string
+          organization_id: string
+          product_id: string
+          unit_name: string
+          updated_at?: string
+        }
+        Update: {
+          base_units_per_unit?: number
+          created_at?: string
+          id?: string
+          organization_id?: string
+          product_id?: string
+          unit_name?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_unit_conversions_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_unit_conversions_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       products: {
         Row: {
           barcode: string | null
@@ -6817,6 +9654,7 @@ export type Database = {
           created_at: string
           description: string | null
           id: string
+          image_gallery_urls: string[]
           image_url: string | null
           is_featured: boolean
           item_code: string
@@ -6846,6 +9684,7 @@ export type Database = {
           created_at?: string
           description?: string | null
           id?: string
+          image_gallery_urls?: string[]
           image_url?: string | null
           is_featured?: boolean
           item_code: string
@@ -6874,6 +9713,7 @@ export type Database = {
           created_at?: string
           description?: string | null
           id?: string
+          image_gallery_urls?: string[]
           image_url?: string | null
           is_featured?: boolean
           item_code?: string
@@ -6915,6 +9755,120 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "categories"
             referencedColumns: ["id", "organization_id"]
+          },
+        ]
+      }
+      profile_notification_channel_consents: {
+        Row: {
+          channel: string
+          consent_version: string
+          created_at: string
+          data_classes: string[]
+          destination_id: string
+          destination_label: string
+          granted_at: string
+          id: string
+          organization_id: string
+          profile_id: string
+          purpose: string
+          revoked_at: string | null
+          source: string
+        }
+        ComputedFields: never
+        Insert: {
+          channel: string
+          consent_version: string
+          created_at?: string
+          data_classes: string[]
+          destination_id: string
+          destination_label: string
+          granted_at?: string
+          id?: string
+          organization_id: string
+          profile_id: string
+          purpose: string
+          revoked_at?: string | null
+          source?: string
+        }
+        Update: {
+          channel?: string
+          consent_version?: string
+          created_at?: string
+          data_classes?: string[]
+          destination_id?: string
+          destination_label?: string
+          granted_at?: string
+          id?: string
+          organization_id?: string
+          profile_id?: string
+          purpose?: string
+          revoked_at?: string | null
+          source?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "profile_notification_channel_consents_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profile_personalization_preferences: {
+        Row: {
+          detail_level: string
+          external_processing_enabled: boolean
+          notification_channels: string[]
+          notification_level: string
+          organization_id: string
+          personalization_enabled: boolean
+          profile_id: string
+          quiet_hours_enabled: boolean
+          quiet_hours_end: string
+          quiet_hours_start: string
+          quiet_hours_time_zone: string
+          reduced_motion: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          detail_level?: string
+          external_processing_enabled?: boolean
+          notification_channels?: string[]
+          notification_level?: string
+          organization_id: string
+          personalization_enabled?: boolean
+          profile_id: string
+          quiet_hours_enabled?: boolean
+          quiet_hours_end?: string
+          quiet_hours_start?: string
+          quiet_hours_time_zone?: string
+          reduced_motion?: boolean
+          updated_at?: string
+        }
+        Update: {
+          detail_level?: string
+          external_processing_enabled?: boolean
+          notification_channels?: string[]
+          notification_level?: string
+          organization_id?: string
+          personalization_enabled?: boolean
+          profile_id?: string
+          quiet_hours_enabled?: boolean
+          quiet_hours_end?: string
+          quiet_hours_start?: string
+          quiet_hours_time_zone?: string
+          reduced_motion?: boolean
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "profile_personalization_preferences_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -7314,7 +10268,9 @@ export type Database = {
       }
       purchase_receipt_items: {
         Row: {
+          batch_number: string | null
           created_at: string
+          expiry_date: string | null
           id: string
           line_total: number | null
           organization_id: string
@@ -7326,7 +10282,9 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          batch_number?: string | null
           created_at?: string
+          expiry_date?: string | null
           id?: string
           line_total?: number | null
           organization_id: string
@@ -7337,7 +10295,9 @@ export type Database = {
           unit_cost?: number | null
         }
         Update: {
+          batch_number?: string | null
           created_at?: string
+          expiry_date?: string | null
           id?: string
           line_total?: number | null
           organization_id?: string
@@ -7896,6 +10856,78 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "organizations"
             referencedColumns: ["id"]
+          },
+        ]
+      }
+      purchase_supplier_invoice_due_dates: {
+        Row: {
+          due_date: string
+          id: string
+          idempotency_key: string
+          invoice_id: string
+          organization_id: string
+          payload_fingerprint: string
+          reason: string
+          recorded_at: string
+          recorded_by_profile_id: string
+          source_evidence_id: string
+          source_reference: string
+        }
+        ComputedFields: never
+        Insert: {
+          due_date: string
+          id?: string
+          idempotency_key: string
+          invoice_id: string
+          organization_id: string
+          payload_fingerprint: string
+          reason: string
+          recorded_at?: string
+          recorded_by_profile_id: string
+          source_evidence_id: string
+          source_reference: string
+        }
+        Update: {
+          due_date?: string
+          id?: string
+          idempotency_key?: string
+          invoice_id?: string
+          organization_id?: string
+          payload_fingerprint?: string
+          reason?: string
+          recorded_at?: string
+          recorded_by_profile_id?: string
+          source_evidence_id?: string
+          source_reference?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "purchase_supplier_invoice_due_d_organization_id_invoice_id_fkey"
+            columns: ["organization_id", "invoice_id"]
+            isOneToOne: true
+            referencedRelation: "purchase_supplier_invoices"
+            referencedColumns: ["organization_id", "id"]
+          },
+          {
+            foreignKeyName: "purchase_supplier_invoice_due_dates_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_supplier_invoice_due_dates_recorded_by_profile_id_fkey"
+            columns: ["recorded_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "purchase_supplier_invoice_due_organization_id_source_evide_fkey"
+            columns: ["organization_id", "source_evidence_id"]
+            isOneToOne: false
+            referencedRelation: "purchase_supplier_invoice_evidence"
+            referencedColumns: ["organization_id", "id"]
           },
         ]
       }
@@ -9580,6 +12612,7 @@ export type Database = {
           title: string
           updated_at: string
           updated_by: string | null
+          visual_key: string
         }
         ComputedFields: never
         Insert: {
@@ -9598,6 +12631,7 @@ export type Database = {
           title: string
           updated_at?: string
           updated_by?: string | null
+          visual_key?: string
         }
         Update: {
           audience?: string
@@ -9615,6 +12649,7 @@ export type Database = {
           title?: string
           updated_at?: string
           updated_by?: string | null
+          visual_key?: string
         }
         Relationships: [
           {
@@ -9634,6 +12669,205 @@ export type Database = {
           {
             foreignKeyName: "storefront_announcements_updated_by_fkey"
             columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      storefront_product_questions: {
+        Row: {
+          answer_text: string | null
+          answered_at: string | null
+          created_at: string
+          customer_id: string
+          id: string
+          moderated_at: string | null
+          moderation_note: string | null
+          moderation_status: string
+          moderator_profile_id: string | null
+          organization_id: string
+          product_id: string
+          profile_id: string
+          question_text: string
+          updated_at: string
+          verified_purchase: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          answer_text?: string | null
+          answered_at?: string | null
+          created_at?: string
+          customer_id: string
+          id?: string
+          moderated_at?: string | null
+          moderation_note?: string | null
+          moderation_status?: string
+          moderator_profile_id?: string | null
+          organization_id: string
+          product_id: string
+          profile_id: string
+          question_text: string
+          updated_at?: string
+          verified_purchase?: boolean
+        }
+        Update: {
+          answer_text?: string | null
+          answered_at?: string | null
+          created_at?: string
+          customer_id?: string
+          id?: string
+          moderated_at?: string | null
+          moderation_note?: string | null
+          moderation_status?: string
+          moderator_profile_id?: string | null
+          organization_id?: string
+          product_id?: string
+          profile_id?: string
+          question_text?: string
+          updated_at?: string
+          verified_purchase?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "storefront_product_questions_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "storefront_product_questions_moderator_profile_id_fkey"
+            columns: ["moderator_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "storefront_product_questions_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "storefront_product_questions_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "storefront_product_questions_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      storefront_product_reviews: {
+        Row: {
+          body: string
+          created_at: string
+          customer_id: string
+          id: string
+          moderated_at: string | null
+          moderation_note: string | null
+          moderation_status: string
+          moderator_profile_id: string | null
+          order_id: string
+          order_item_id: string
+          organization_id: string
+          product_id: string
+          profile_id: string
+          rating: number
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          customer_id: string
+          id?: string
+          moderated_at?: string | null
+          moderation_note?: string | null
+          moderation_status?: string
+          moderator_profile_id?: string | null
+          order_id: string
+          order_item_id: string
+          organization_id: string
+          product_id: string
+          profile_id: string
+          rating: number
+          title?: string
+          updated_at?: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          customer_id?: string
+          id?: string
+          moderated_at?: string | null
+          moderation_note?: string | null
+          moderation_status?: string
+          moderator_profile_id?: string | null
+          order_id?: string
+          order_item_id?: string
+          organization_id?: string
+          product_id?: string
+          profile_id?: string
+          rating?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "storefront_product_reviews_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "storefront_product_reviews_moderator_profile_id_fkey"
+            columns: ["moderator_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "storefront_product_reviews_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "storefront_product_reviews_order_item_id_fkey"
+            columns: ["order_item_id"]
+            isOneToOne: false
+            referencedRelation: "order_items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "storefront_product_reviews_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "storefront_product_reviews_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "storefront_product_reviews_profile_id_fkey"
+            columns: ["profile_id"]
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
@@ -9738,6 +12972,63 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id", "organization_id"]
+          },
+        ]
+      }
+      storefront_search_demand_coverage: {
+        Row: {
+          organization_id: string
+          tracking_started_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          organization_id: string
+          tracking_started_at?: string
+        }
+        Update: {
+          organization_id?: string
+          tracking_started_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "storefront_search_demand_coverage_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: true
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      storefront_unavailable_product_search_observations: {
+        Row: {
+          created_at: string
+          observed_on: string
+          organization_id: string
+          product_id: string
+          searcher_fingerprint: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          observed_on: string
+          organization_id: string
+          product_id: string
+          searcher_fingerprint: string
+        }
+        Update: {
+          created_at?: string
+          observed_on?: string
+          organization_id?: string
+          product_id?: string
+          searcher_fingerprint?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "storefront_unavailable_product_search_obse_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -9898,6 +13189,27 @@ export type Database = {
         Args: { p_organization_id: string; p_outcome_id: string }
         Returns: Json
       }
+      _decision_policy_learning_candidate_snapshot: {
+        Args: { p_candidate_id: string; p_organization_id: string }
+        Returns: Json
+      }
+      _is_valid_decision_candidate_snapshot: {
+        Args: {
+          p_candidate_id: string
+          p_expected_outcome: string
+          p_rule_id: string
+          p_rule_version: string
+          p_snapshot: Json
+        }
+        Returns: boolean
+      }
+      _my_personalization_profile: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          organization_id: string
+          profile_id: string
+        }[]
+      }
       accept_customer_activation_invitation: {
         Args: { p_token: string }
         Returns: Json
@@ -9910,6 +13222,10 @@ export type Database = {
         Args: { p_handover_id: string; p_idempotency_key: string }
         Returns: Json
       }
+      activate_ai_prompt_version: {
+        Args: { p_command_id: string; p_reason: string; p_version_id: string }
+        Returns: Json
+      }
       add_customer_service_case_staff_message: {
         Args: { p_case_id: string; p_message: string }
         Returns: Json
@@ -9918,8 +13234,56 @@ export type Database = {
         Args: { p_case_id: string; p_message: string }
         Returns: Json
       }
+      adjust_inventory_balance: {
+        Args: {
+          p_expected_quantity: number
+          p_idempotency_key: string
+          p_new_quantity: number
+          p_notes: string
+          p_product_id: string
+          p_reason: string
+          p_reference: string
+          p_warehouse_id: string
+        }
+        Returns: Json
+      }
+      ai_prompt_admin_context: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          actor_profile_id: string
+          organization_id: string
+        }[]
+      }
+      apply_admin_import_snapshot: {
+        Args: {
+          p_idempotency_key: string
+          p_import_kind: string
+          p_snapshot_id: string
+        }
+        Returns: Json
+      }
       apply_onyx_inventory_reconciliation: {
         Args: { p_command_id: string; p_idempotency_key: string }
+        Returns: Json
+      }
+      apply_onyx_product_unit_snapshot: {
+        Args: { p_snapshot_id: string }
+        Returns: Json
+      }
+      approve_ai_prompt_version: {
+        Args: { p_command_id: string; p_reason: string; p_version_id: string }
+        Returns: Json
+      }
+      approve_cash_expense_commitment: {
+        Args: {
+          p_commitment_id: string
+          p_idempotency_key: string
+          p_reason: string
+        }
+        Returns: Json
+      }
+      approve_opening_inventory_baseline: {
+        Args: { p_warehouse_id: string }
         Returns: Json
       }
       approve_pricing_rule: {
@@ -9933,6 +13297,13 @@ export type Database = {
       archive_admin_catalog_product: {
         Args: { p_product_id: string }
         Returns: Json
+      }
+      assert_inventory_transfer_scope_v2: {
+        Args: {
+          p_destination_warehouse_id: string
+          p_source_warehouse_id: string
+        }
+        Returns: undefined
       }
       assert_product_order_quantity: {
         Args: {
@@ -9952,6 +13323,18 @@ export type Database = {
       }
       award_purchase_supplier_quote: {
         Args: { p_notes?: string; p_quote_id: string; p_warehouse_id: string }
+        Returns: Json
+      }
+      bind_organization_owner: {
+        Args: {
+          p_organization_id: string
+          p_owner_profile_id: string
+          p_reason: string
+        }
+        Returns: Json
+      }
+      bootstrap_first_admin_profile: {
+        Args: { p_auth_user_id: string; p_email: string; p_full_name: string }
         Returns: Json
       }
       calculate_active_pricing_rule_price: {
@@ -9981,6 +13364,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: boolean
       }
+      can_read_product_media: {
+        Args: { p_product_id: string }
+        Returns: boolean
+      }
       can_receive_customer_return_request: {
         Args: { p_return_request_id: string }
         Returns: boolean
@@ -9992,6 +13379,26 @@ export type Database = {
       can_view_operational_task_role: {
         Args: { p_task_role: string }
         Returns: boolean
+      }
+      cancel_cash_expense_commitment: {
+        Args: {
+          p_commitment_id: string
+          p_idempotency_key: string
+          p_reason: string
+        }
+        Returns: Json
+      }
+      cancel_customer_order: {
+        Args: {
+          p_idempotency_key: string
+          p_order_id: string
+          p_reason: string
+        }
+        Returns: Json
+      }
+      cancel_customer_return_request: {
+        Args: { p_reason: string; p_return_request_id: string }
+        Returns: Json
       }
       cancel_my_async_export_job: { Args: { p_job_id: string }; Returns: Json }
       cancel_operational_task: {
@@ -10182,6 +13589,17 @@ export type Database = {
         }
         Returns: Json
       }
+      command_decision_policy_learning_candidate: {
+        Args: {
+          p_candidate_id: string
+          p_event_id: string
+          p_event_type: string
+          p_expected_version: number
+          p_idempotency_key: string
+          p_reason: string
+        }
+        Returns: Json
+      }
       commerce_policy_source_snapshot: {
         Args: {
           p_organization_id: string
@@ -10251,6 +13669,10 @@ export type Database = {
         Args: { p_code?: string; p_name: string; p_parent_id?: string }
         Returns: Json
       }
+      create_ai_prompt_draft: {
+        Args: { p_command_id: string; p_content: string; p_prompt_key: string }
+        Returns: Json
+      }
       create_cash_expense_journal_draft: {
         Args: {
           p_expense_account_id: string
@@ -10274,6 +13696,32 @@ export type Database = {
           p_customer_id: string
           p_email: string
           p_expires_hours?: number
+        }
+        Returns: Json
+      }
+      create_customer_asset: {
+        Args: {
+          p_asset_name: string
+          p_coverage_end_date?: string
+          p_coverage_reference?: string
+          p_coverage_start_date?: string
+          p_customer_id: string
+          p_manufacturer?: string
+          p_metadata?: Json
+          p_model?: string
+          p_notes?: string
+          p_product_id?: string
+          p_purchase_date?: string
+          p_purchase_evidence_note?: string
+          p_reason: string
+          p_serial_number?: string
+          p_source_invoice_id?: string
+          p_source_order_id?: string
+          p_warranty_end_date?: string
+          p_warranty_evidence_note?: string
+          p_warranty_provider?: string
+          p_warranty_reference?: string
+          p_warranty_start_date?: string
         }
         Returns: Json
       }
@@ -10328,6 +13776,35 @@ export type Database = {
           p_reason: string
           p_rule_id: string
           p_rule_version: string
+        }
+        Returns: Json
+      }
+      create_decision_outcome_proposal_with_snapshot: {
+        Args: {
+          p_candidate_id: string
+          p_candidate_snapshot: Json
+          p_expected_outcome: string
+          p_idempotency_key: string
+          p_owner_profile_id: string
+          p_reason: string
+          p_rule_id: string
+          p_rule_version: string
+        }
+        Returns: Json
+      }
+      create_decision_policy_learning_candidate: {
+        Args: { p_decision_ids: string[]; p_idempotency_key: string }
+        Returns: Json
+      }
+      create_finance_bank_statement: {
+        Args: {
+          p_closing_balance: number
+          p_evidence_id: string
+          p_opening_balance: number
+          p_period_from: string
+          p_period_to: string
+          p_settlement_account_mapping_id: string
+          p_statement_reference: string
         }
         Returns: Json
       }
@@ -10452,9 +13929,38 @@ export type Database = {
         }
         Returns: Json
       }
+      create_unavailable_product_demand_follow_up_task: {
+        Args: {
+          p_as_of: string
+          p_from: string
+          p_product_id: string
+          p_to: string
+        }
+        Returns: Json
+      }
+      current_actor_has_capability:
+        | { Args: { p_capability_key: string }; Returns: boolean }
+        | {
+            Args: { p_capability_key: string; p_resource_id: string }
+            Returns: boolean
+          }
+      current_actor_is_organization_owner: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       current_auth_session_id: {
         Args: Record<PropertyKey, never>
         Returns: string
+      }
+      current_authorization_decision:
+        | { Args: { p_capability_key: string }; Returns: Json }
+        | {
+            Args: { p_capability_key: string; p_resource_id: string }
+            Returns: Json
+          }
+      current_customer_asset_can_manage: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
       }
       current_customer_can: { Args: { p_capability: string }; Returns: boolean }
       current_customer_id: { Args: Record<PropertyKey, never>; Returns: string }
@@ -10492,6 +13998,16 @@ export type Database = {
         Args: { p_accept: boolean; p_quote_id: string }
         Returns: undefined
       }
+      defer_decision_outcome: {
+        Args: {
+          p_event_id: string
+          p_expected_version: number
+          p_idempotency_key: string
+          p_outcome_id: string
+          p_reason: string
+        }
+        Returns: Json
+      }
       delete_customer_address: {
         Args: { p_address_id: string }
         Returns: boolean
@@ -10500,7 +14016,35 @@ export type Database = {
         Args: { p_contact_id: string }
         Returns: boolean
       }
+      disable_ai_prompt_version: {
+        Args: { p_command_id: string; p_reason: string; p_version_id: string }
+        Returns: Json
+      }
+      ensure_customer_import_profile: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      ensure_my_customer_account: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      ensure_onyx_product_unit_import_profile: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      ensure_onyx_stock_balance_import_profile: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       ensure_profile: { Args: { _full_name?: string }; Returns: Json }
+      evaluate_authorization_profile_decision_v2: {
+        Args: {
+          p_capability_key: string
+          p_resource_id?: string
+          p_target_profile_id: string
+        }
+        Returns: Json
+      }
       fail_async_export_job: {
         Args: { p_error_code: string; p_job_id: string; p_worker: string }
         Returns: Json
@@ -10518,8 +14062,40 @@ export type Database = {
         }
         Returns: Json
       }
+      fetch_business_health_product_revenue_concentration: {
+        Args: { p_as_of?: string; p_from: string; p_to: string }
+        Returns: Json
+      }
+      fetch_business_health_supplier_posted_payable_activity: {
+        Args: { p_as_of: string; p_from: string; p_to: string }
+        Returns: Json
+      }
       fetch_cash_expense_accounting_inbox: {
         Args: { p_limit?: number; p_offset?: number; p_status?: string }
+        Returns: Json
+      }
+      fetch_cash_expense_commitment_cashflow_schedule: {
+        Args: {
+          p_as_of: string
+          p_currency?: string
+          p_from: string
+          p_to: string
+        }
+        Returns: Json
+      }
+      fetch_cash_expense_commitments: {
+        Args: { p_limit?: number; p_offset?: number }
+        Returns: Json
+      }
+      fetch_claim_evidence_drilldown: {
+        Args: {
+          p_as_of?: string
+          p_offset?: number
+          p_period_from?: string
+          p_period_to?: string
+          p_record_id: string
+          p_source_name: string
+        }
         Returns: Json
       }
       fetch_commerce_policy_catalog: {
@@ -10538,6 +14114,10 @@ export type Database = {
         Args: { p_limit?: number; p_search?: string; p_source_table: string }
         Returns: Json
       }
+      fetch_customer_device_change_requests: {
+        Args: { p_limit?: number; p_status?: string }
+        Returns: Json
+      }
       fetch_customer_invoice_accounting_inbox: {
         Args: { p_limit?: number; p_offset?: number; p_status?: string }
         Returns: Json
@@ -10550,12 +14130,36 @@ export type Database = {
         Args: { p_limit?: number; p_offset?: number; p_status?: string }
         Returns: Json
       }
+      fetch_customer_quote_pipeline: {
+        Args: { p_from: string; p_to: string }
+        Returns: Json
+      }
       fetch_customer_return_credit_memo_queue: {
         Args: { p_limit?: number }
         Returns: Json
       }
       fetch_decision_outcomes: {
         Args: { p_limit?: number; p_offset?: number }
+        Returns: Json
+      }
+      fetch_decision_policy_learning_candidates: {
+        Args: { p_limit?: number; p_offset?: number }
+        Returns: Json
+      }
+      fetch_executive_liquidity_workspace: {
+        Args: { p_from?: string; p_to?: string }
+        Returns: Json
+      }
+      fetch_executive_receivable_customer_aging: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      fetch_finance_bank_statement_match_candidates: {
+        Args: { p_statement_id: string; p_statement_line_id: string }
+        Returns: Json
+      }
+      fetch_finance_cash_reconciliation_workspace: {
+        Args: Record<PropertyKey, never>
         Returns: Json
       }
       fetch_general_journal_reversal_links: {
@@ -10575,12 +14179,36 @@ export type Database = {
         }
         Returns: Json
       }
+      fetch_intelligence_sales_order_status_summary: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      fetch_my_customer_device_change_requests: {
+        Args: { p_limit?: number }
+        Returns: Json
+      }
+      fetch_my_personalization_consents: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      fetch_my_personalization_preferences: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      fetch_operational_shift_handover_acceptance: {
+        Args: { p_current_shift_id: string }
+        Returns: Json
+      }
       fetch_operational_shift_snapshot: {
         Args: { p_snapshot_id: string }
         Returns: Json
       }
       fetch_operational_shift_workspace: {
         Args: { p_business_date: string; p_shift_id?: string }
+        Returns: Json
+      }
+      fetch_operational_task_quality_metrics: {
+        Args: Record<PropertyKey, never>
         Returns: Json
       }
       fetch_process_bottleneck_snapshot: {
@@ -10590,6 +14218,10 @@ export type Database = {
           p_from: string
           p_to: string
         }
+        Returns: Json
+      }
+      fetch_product_performance_growth_aggregate: {
+        Args: { p_as_of?: string; p_period_days?: number }
         Returns: Json
       }
       fetch_purchase_order_receipt_history: {
@@ -10611,6 +14243,10 @@ export type Database = {
       }
       fetch_purchase_supplier_invoice_accounting_status: {
         Args: { p_invoice_id: string }
+        Returns: Json
+      }
+      fetch_purchase_supplier_invoice_due_dates: {
+        Args: { p_invoice_id?: string }
         Returns: Json
       }
       fetch_purchase_supplier_invoice_evidence: {
@@ -10652,6 +14288,28 @@ export type Database = {
           p_to?: string
         }
         Returns: Json
+      }
+      fetch_staff_catalog_products: {
+        Args: { p_product_id?: string }
+        Returns: {
+          barcode: string
+          category_id: string
+          created_at: string
+          description: string
+          id: string
+          image_url: string
+          is_featured: boolean
+          item_code: string
+          min_order_quantity: number
+          min_stock: number
+          name: string
+          name_en: string
+          order_quantity_multiple: number
+          sku: string
+          sort_order: number
+          status: string
+          unit: string
+        }[]
       }
       fetch_staff_finance_data: {
         Args: Record<PropertyKey, never>
@@ -10748,6 +14406,7 @@ export type Database = {
           created_at: string
           description: string | null
           id: string
+          image_gallery_urls: string[]
           image_url: string | null
           is_featured: boolean
           item_code: string
@@ -10788,6 +14447,15 @@ export type Database = {
         }
         Returns: Json
       }
+      fetch_supplier_payable_cashflow_schedule: {
+        Args: {
+          p_as_of: string
+          p_currency?: string
+          p_from: string
+          p_to: string
+        }
+        Returns: Json
+      }
       fetch_supplier_performance_snapshot: {
         Args: { p_from: string; p_limit?: number; p_to: string }
         Returns: Json
@@ -10798,6 +14466,18 @@ export type Database = {
       }
       fetch_task_performance_scorecard: {
         Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      fetch_task_performance_scorecard_with_quality: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      fetch_unavailable_product_search_demand: {
+        Args: { p_as_of: string; p_from: string; p_to: string }
+        Returns: Json
+      }
+      finalize_finance_bank_statement_reconciliation: {
+        Args: { p_reason: string; p_statement_id: string }
         Returns: Json
       }
       finalize_import_job:
@@ -10819,6 +14499,10 @@ export type Database = {
         Returns: Json
       }
       generate_order_code: { Args: Record<PropertyKey, never>; Returns: string }
+      get_active_ai_prompt: {
+        Args: { p_prompt_key: string; p_session_id: string; p_user_id: string }
+        Returns: Json
+      }
       get_admin_product_price_grid: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -10830,6 +14514,27 @@ export type Database = {
           price_retail: number
           price_wholesale: number
           price_wholesale_of_wholesale: number
+          unit: string
+        }[]
+      }
+      get_admin_product_price_grid_v2: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          base_price: number
+          category_id: string
+          category_name: string
+          id: string
+          inventory_warehouse_count: number
+          is_active: boolean
+          item_code: string
+          name: string
+          price_retail: number
+          price_wholesale: number
+          price_wholesale_of_wholesale: number
+          quantity_available_total: number
+          quantity_on_hand_total: number
+          quantity_reserved_total: number
+          reorder_point_total: number
           unit: string
         }[]
       }
@@ -10851,6 +14556,26 @@ export type Database = {
           reorder_point_total: number
           unit: string
         }[]
+      }
+      get_admin_products_page: {
+        Args: {
+          p_active_only?: boolean
+          p_category_id?: string
+          p_page?: number
+          p_page_size?: number
+          p_search?: string
+        }
+        Returns: Json
+      }
+      get_admin_products_page_v2: {
+        Args: {
+          p_category_id?: string
+          p_page?: number
+          p_page_size?: number
+          p_search?: string
+          p_status?: string
+        }
+        Returns: Json
       }
       get_admin_promotions: {
         Args: Record<PropertyKey, never>
@@ -10890,7 +14615,12 @@ export type Database = {
           starts_at: string
           title: string
           updated_at: string
+          visual_key: string
         }[]
+      }
+      get_admin_storefront_publication_status: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
       }
       get_ai_gateway_budget: { Args: Record<PropertyKey, never>; Returns: Json }
       get_ai_gateway_runtime_config: {
@@ -10916,6 +14646,14 @@ export type Database = {
       }
       get_customer_payment_receipt_print_options: {
         Args: { p_limit?: number; p_offset?: number }
+        Returns: Json
+      }
+      get_customer_product_questions_context: {
+        Args: { p_product_id: string }
+        Returns: Json
+      }
+      get_customer_product_review_context: {
+        Args: { p_product_id: string }
         Returns: Json
       }
       get_customer_retention_aggregate: {
@@ -10959,10 +14697,18 @@ export type Database = {
         }
         Returns: Json
       }
+      get_customer_service_work_queue_summary: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       get_finance_document_print_options:
         | { Args: { p_limit?: number }; Returns: Json }
         | { Args: { p_limit: number; p_offset: number }; Returns: Json }
       get_intelligence_aggregate: { Args: { p_request: Json }; Returns: Json }
+      get_inventory_adjustment_balances: {
+        Args: { p_warehouse_id: string }
+        Returns: Json
+      }
       get_inventory_intelligence_aggregate: {
         Args: { p_as_of: string; p_period_from: string; p_period_to: string }
         Returns: Json
@@ -10971,8 +14717,23 @@ export type Database = {
         Args: { p_job_id: string }
         Returns: Json
       }
+      get_my_customer_account_profile: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       get_my_customer_service_cases: {
         Args: { p_limit?: number }
+        Returns: Json
+      }
+      get_my_customer_service_cases_page: {
+        Args: {
+          p_after_created_at?: string
+          p_after_id?: string
+          p_case_type?: string
+          p_limit?: number
+          p_search?: string
+          p_status?: string
+        }
         Returns: Json
       }
       get_my_customer_service_portal_context: {
@@ -10994,6 +14755,26 @@ export type Database = {
       get_onyx_snapshot_source_evidence: {
         Args: { p_snapshot_id: string }
         Returns: Json
+      }
+      get_opening_inventory_baseline_preview: {
+        Args: { p_warehouse_id: string }
+        Returns: Json
+      }
+      get_product_unit_conversions: {
+        Args: { p_product_id: string }
+        Returns: Json
+      }
+      get_public_storefront_categories: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          code: string
+          icon: string
+          id: string
+          is_active: boolean
+          name: string
+          parent_id: string
+          sort_order: number
+        }[]
       }
       get_public_storefront_context: {
         Args: Record<PropertyKey, never>
@@ -11061,7 +14842,12 @@ export type Database = {
           priority: number
           starts_at: string
           title: string
+          visual_key: string
         }[]
+      }
+      get_storefront_cart_product_details: {
+        Args: { p_product_ids: string[] }
+        Returns: Json
       }
       get_storefront_catalog_page: {
         Args: {
@@ -11079,6 +14865,14 @@ export type Database = {
           product_id: string
           unit_price: number
         }[]
+      }
+      get_storefront_product_questions: {
+        Args: { p_limit?: number; p_offset?: number; p_product_id: string }
+        Returns: Json
+      }
+      get_storefront_product_reviews: {
+        Args: { p_limit?: number; p_offset?: number; p_product_id: string }
+        Returns: Json
       }
       get_storefront_promotions: {
         Args: Record<PropertyKey, never>
@@ -11099,12 +14893,49 @@ export type Database = {
         Args: { p_value: string }
         Returns: boolean
       }
+      list_ai_gateway_audit: {
+        Args: { p_limit?: number; p_offset?: number; p_result_status?: string }
+        Returns: Json
+      }
+      list_ai_prompt_audit_events: {
+        Args: { p_limit?: number; p_version_id: string }
+        Returns: Json
+      }
+      list_ai_prompt_versions: {
+        Args: {
+          p_limit?: number
+          p_offset?: number
+          p_prompt_key?: string
+          p_status?: string
+        }
+        Returns: Json
+      }
+      list_authorization_capability_registry: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      list_authorization_profile_denials: {
+        Args: { p_target_profile_id: string }
+        Returns: Json
+      }
+      list_authorization_profile_scopes: {
+        Args: { p_target_profile_id: string }
+        Returns: Json
+      }
+      list_authorization_scope_resources: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       list_customer_activation_invitations: {
         Args: { p_customer_id: string }
         Returns: Json
       }
       list_customer_company_members: {
         Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      list_customer_order_amendment_history: {
+        Args: { p_order_id: string }
         Returns: Json
       }
       list_customer_return_receipt_print_history: {
@@ -11117,6 +14948,24 @@ export type Database = {
       }
       list_customer_return_review_queue: {
         Args: { p_limit?: number }
+        Returns: Json
+      }
+      list_customer_return_review_queue_page: {
+        Args: {
+          p_after_created_at?: string
+          p_after_id?: string
+          p_limit?: number
+          p_search?: string
+          p_status?: string
+        }
+        Returns: Json
+      }
+      list_inventory_batch_products: {
+        Args: { p_warehouse_id: string }
+        Returns: Json
+      }
+      list_inventory_batch_stock: {
+        Args: { p_product_id: string; p_warehouse_id: string }
         Returns: Json
       }
       list_inventory_transfer_history: {
@@ -11141,6 +14990,16 @@ export type Database = {
         }[]
       }
       list_my_async_export_jobs: { Args: { p_limit?: number }; Returns: Json }
+      list_my_customer_return_history: {
+        Args: {
+          p_after_created_at?: string
+          p_after_id?: string
+          p_limit?: number
+          p_search?: string
+          p_status?: string
+        }
+        Returns: Json
+      }
       list_my_customer_return_requests: {
         Args: { p_order_id: string }
         Returns: Json
@@ -11166,6 +15025,14 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      list_pending_storefront_product_questions: {
+        Args: { p_limit?: number }
+        Returns: Json
+      }
+      list_pending_storefront_product_reviews: {
+        Args: { p_limit?: number }
+        Returns: Json
+      }
       list_storefront_saved_products: {
         Args: Record<PropertyKey, never>
         Returns: string[]
@@ -11189,6 +15056,32 @@ export type Database = {
           p_resolution_due_at: string
           p_response_due_at: string
         }
+        Returns: Json
+      }
+      match_finance_bank_statement_line: {
+        Args: {
+          p_journal_entry_id: string
+          p_journal_line_number: number
+          p_statement_id: string
+          p_statement_line_id: string
+        }
+        Returns: Json
+      }
+      moderate_storefront_product_question: {
+        Args: {
+          p_answer?: string
+          p_decision: string
+          p_note?: string
+          p_question_id: string
+        }
+        Returns: Json
+      }
+      moderate_storefront_product_review: {
+        Args: { p_decision: string; p_note?: string; p_review_id: string }
+        Returns: Json
+      }
+      mutate_staff_product_gallery_image: {
+        Args: { p_action: string; p_image_url: string; p_product_id: string }
         Returns: Json
       }
       normalize_arabic_search: { Args: { p_value: string }; Returns: string }
@@ -11367,6 +15260,49 @@ export type Database = {
         }
         Returns: Json
       }
+      record_cash_expense_commitment: {
+        Args: {
+          p_amount: number
+          p_category: string
+          p_currency: string
+          p_description: string
+          p_due_date: string
+          p_idempotency_key: string
+          p_payment_method: string
+          p_reference: string
+        }
+        Returns: Json
+      }
+      record_cash_expense_commitment_evidence: {
+        Args: {
+          p_byte_size: number
+          p_commitment_id: string
+          p_content_sha256: string
+          p_file_name: string
+          p_mime_type: string
+          p_storage_path: string
+        }
+        Returns: Json
+      }
+      record_cash_expense_commitment_payment: {
+        Args: {
+          p_commitment_id: string
+          p_idempotency_key: string
+          p_payment_date: string
+        }
+        Returns: Json
+      }
+      record_customer_asset_event: {
+        Args: {
+          p_asset_id: string
+          p_details?: string
+          p_event_type: string
+          p_new_status?: string
+          p_reason: string
+          p_reference?: string
+        }
+        Returns: Json
+      }
       record_customer_interaction: {
         Args: {
           p_customer_id: string
@@ -11397,6 +15333,30 @@ export type Database = {
           p_notes?: string
           p_payment_method: string
           p_reference?: string
+        }
+        Returns: Json
+      }
+      record_finance_bank_statement_line: {
+        Args: {
+          p_description: string
+          p_external_reference: string
+          p_idempotency_key: string
+          p_line_number: number
+          p_signed_amount: number
+          p_statement_id: string
+          p_transaction_date: string
+        }
+        Returns: Json
+      }
+      record_finance_cash_account_evidence: {
+        Args: {
+          p_byte_size: number
+          p_content_sha256: string
+          p_evidence_kind: string
+          p_file_name: string
+          p_mime_type: string
+          p_settlement_account_mapping_id: string
+          p_storage_path: string
         }
         Returns: Json
       }
@@ -11458,6 +15418,17 @@ export type Database = {
         }
         Returns: Json
       }
+      record_operational_task_quality_review: {
+        Args: {
+          p_event_id: string
+          p_expected_task_updated_at: string
+          p_idempotency_key: string
+          p_review: Json
+          p_review_type: string
+          p_task_id: string
+        }
+        Returns: Json
+      }
       record_purchase_supplier_credit_note: {
         Args: {
           p_actual_amount: number
@@ -11479,6 +15450,17 @@ export type Database = {
           p_purchase_order_id: string
           p_supplier_invoice_number: string
           p_tax_amount: number
+        }
+        Returns: Json
+      }
+      record_purchase_supplier_invoice_due_date: {
+        Args: {
+          p_due_date: string
+          p_idempotency_key: string
+          p_invoice_id: string
+          p_reason: string
+          p_source_evidence_id: string
+          p_source_reference: string
         }
         Returns: Json
       }
@@ -11504,6 +15486,14 @@ export type Database = {
           p_payment_reference: string
           p_settlement_account_mapping_id: string
           p_supplier_id: string
+        }
+        Returns: Json
+      }
+      record_storefront_unavailable_product_search: {
+        Args: {
+          p_category_id?: string
+          p_product_ids: string[]
+          p_search: string
         }
         Returns: Json
       }
@@ -11551,8 +15541,24 @@ export type Database = {
         }
         Returns: Json
       }
+      reject_ai_prompt_version: {
+        Args: { p_command_id: string; p_reason: string; p_version_id: string }
+        Returns: Json
+      }
+      reject_cash_expense_commitment: {
+        Args: {
+          p_commitment_id: string
+          p_idempotency_key: string
+          p_reason: string
+        }
+        Returns: Json
+      }
       rename_admin_catalog_category: {
         Args: { p_category_id: string; p_name: string }
+        Returns: Json
+      }
+      reorder_staff_product_gallery_images: {
+        Args: { p_image_urls: string[]; p_product_id: string }
         Returns: Json
       }
       request_async_export_job: {
@@ -11561,6 +15567,10 @@ export type Database = {
           p_filters: Json
           p_idempotency_key: string
         }
+        Returns: Json
+      }
+      request_customer_device_change: {
+        Args: { p_idempotency_key: string; p_reason: string }
         Returns: Json
       }
       request_customer_return: {
@@ -11624,6 +15634,28 @@ export type Database = {
         }
         Returns: undefined
       }
+      restore_admin_catalog_category: {
+        Args: { p_category_id: string }
+        Returns: Json
+      }
+      resume_deferred_decision_outcome: {
+        Args: {
+          p_event_id: string
+          p_expected_version: number
+          p_idempotency_key: string
+          p_outcome_id: string
+          p_reason: string
+        }
+        Returns: Json
+      }
+      retire_ai_prompt_version: {
+        Args: { p_command_id: string; p_reason: string; p_version_id: string }
+        Returns: Json
+      }
+      return_order_for_customer_amendment: {
+        Args: { p_order_id: string; p_reason: string }
+        Returns: Json
+      }
       reverse_customer_return_credit_memo: {
         Args: {
           p_credit_memo_id: string
@@ -11640,12 +15672,34 @@ export type Database = {
         }
         Returns: Json
       }
+      review_cash_expense_commitment_evidence: {
+        Args: {
+          p_commitment_id: string
+          p_content_sha256: string
+          p_evidence_id: string
+          p_idempotency_key: string
+        }
+        Returns: Json
+      }
+      review_customer_device_change_request: {
+        Args: {
+          p_decision: string
+          p_idempotency_key: string
+          p_reason: string
+          p_request_id: string
+        }
+        Returns: Json
+      }
       review_customer_return_request: {
         Args: {
           p_decision: string
           p_return_request_id: string
           p_review_note: string
         }
+        Returns: Json
+      }
+      review_finance_cash_opening_balance: {
+        Args: { p_decision: string; p_proposal_id: string; p_reason: string }
         Returns: Json
       }
       review_order_lines: {
@@ -11676,6 +15730,14 @@ export type Database = {
       revoke_customer_company_member: {
         Args: { p_profile_id: string }
         Returns: boolean
+      }
+      revoke_my_personalization_channel_consent: {
+        Args: { p_consent_id: string; p_expected_granted_at: string }
+        Returns: Json
+      }
+      revoke_organization_owner_binding: {
+        Args: { p_organization_id: string; p_reason: string }
+        Returns: Json
       }
       revoke_organization_session: {
         Args: { p_session_id: string }
@@ -11748,7 +15810,15 @@ export type Database = {
         }
         Returns: Json
       }
+      save_my_personalization_preferences: {
+        Args: { p_changes: Json; p_expected_updated_at: string }
+        Returns: Json
+      }
       save_product_price_grid: { Args: { p_changes: Json }; Returns: Json }
+      save_product_unit_conversions: {
+        Args: { p_product_id: string; p_units: Json }
+        Returns: Json
+      }
       save_promotion: {
         Args: {
           p_category_ids: string[]
@@ -11768,20 +15838,45 @@ export type Database = {
         Args: { p_lines: Json; p_name: string; p_source_order_id?: string }
         Returns: string
       }
-      save_storefront_announcement: {
-        Args: {
-          p_announcement_id: string
-          p_audience: string
-          p_color: string
-          p_content: string
-          p_ends_at: string
-          p_href: string
-          p_is_active: boolean
-          p_priority: number
-          p_starts_at: string
-          p_title: string
-        }
-        Returns: string
+      save_storefront_announcement:
+        | {
+            Args: {
+              p_announcement_id: string
+              p_audience: string
+              p_color: string
+              p_content: string
+              p_ends_at: string
+              p_href: string
+              p_is_active: boolean
+              p_priority: number
+              p_starts_at: string
+              p_title: string
+            }
+            Returns: string
+          }
+        | {
+            Args: {
+              p_announcement_id: string
+              p_audience: string
+              p_color: string
+              p_content: string
+              p_ends_at: string
+              p_href: string
+              p_is_active: boolean
+              p_priority: number
+              p_starts_at: string
+              p_title: string
+              p_visual_key: string
+            }
+            Returns: string
+          }
+      search_admin_workspace: {
+        Args: { p_limit?: number; p_query: string }
+        Returns: Json
+      }
+      set_admin_catalog_category_artwork: {
+        Args: { p_artwork_key: string; p_category_id: string }
+        Returns: Json
       }
       set_admin_customer_status: {
         Args: {
@@ -11798,6 +15893,28 @@ export type Database = {
           p_expected_tier: string
           p_reason: string
           p_tier: string
+        }
+        Returns: Json
+      }
+      set_authorization_profile_denial: {
+        Args: {
+          p_capability_key: string
+          p_expires_at: string
+          p_is_active: boolean
+          p_reason: string
+          p_target_profile_id: string
+        }
+        Returns: Json
+      }
+      set_authorization_profile_scope: {
+        Args: {
+          p_expected_revision: number
+          p_expires_at: string
+          p_is_active: boolean
+          p_reason: string
+          p_scope_id: string
+          p_scope_kind: string
+          p_target_profile_id: string
         }
         Returns: Json
       }
@@ -11822,9 +15939,33 @@ export type Database = {
         Args: { p_profile_id: string; p_roles: string[] }
         Returns: Json
       }
+      set_organization_user_roles_v2: {
+        Args: {
+          p_expected_roles: string[]
+          p_profile_id: string
+          p_roles: string[]
+        }
+        Returns: Json
+      }
       set_promotion_active: {
         Args: { p_is_active: boolean; p_promotion_id: string }
         Returns: string
+      }
+      set_staff_product_image: {
+        Args: {
+          p_expected_image_url: string
+          p_image_url: string
+          p_product_id: string
+        }
+        Returns: Json
+      }
+      set_staff_product_primary_from_gallery: {
+        Args: {
+          p_expected_image_url: string
+          p_image_url: string
+          p_product_id: string
+        }
+        Returns: Json
       }
       set_stock_count_line: {
         Args: {
@@ -11864,6 +16005,10 @@ export type Database = {
         Args: { p_candidate: string; p_query: string }
         Returns: boolean
       }
+      submit_ai_prompt_version: {
+        Args: { p_command_id: string; p_version_id: string }
+        Returns: Json
+      }
       submit_customer_order: {
         Args: {
           _business_name: string
@@ -11877,9 +16022,61 @@ export type Database = {
         }
         Returns: Json
       }
+      submit_customer_order_amendment: {
+        Args: {
+          p_idempotency_key?: string
+          p_lines: Json
+          p_note?: string
+          p_order_id: string
+        }
+        Returns: Json
+      }
+      submit_finance_cash_opening_balance: {
+        Args: {
+          p_as_of_date: string
+          p_evidence_id: string
+          p_idempotency_key: string
+          p_opening_balance: number
+          p_settlement_account_mapping_id: string
+        }
+        Returns: Json
+      }
       submit_purchase_order: {
         Args: { p_purchase_order_id: string }
         Returns: Json
+      }
+      submit_storefront_product_question: {
+        Args: { p_product_id: string; p_question_text: string }
+        Returns: Json
+      }
+      submit_storefront_product_review: {
+        Args: {
+          p_body: string
+          p_order_item_id: string
+          p_product_id: string
+          p_rating: number
+          p_title: string
+        }
+        Returns: Json
+      }
+      supplier_invoice_verified_due_receipts: {
+        Args: { p_currency?: string; p_organization_id: string }
+        Returns: {
+          currency: string
+          due_date: string
+          due_date_evidence_id: string
+          due_date_recorded_at: string
+          invoice_created_at: string
+          invoice_id: string
+          invoice_number: string
+          outstanding_payable: number
+          receipt_date: string
+          receipt_id: string
+          receipt_number: string
+          source_journal_entry_id: string
+          supplier_id: string
+          supplier_name: string
+        }[]
       }
       supplier_payment_open_receipts: {
         Args: {
@@ -11916,6 +16113,15 @@ export type Database = {
         }[]
       }
       sync_customer_cart: { Args: { p_items: Json }; Returns: Json }
+      transfer_customer_asset: {
+        Args: {
+          p_asset_id: string
+          p_new_customer_id: string
+          p_reason: string
+          p_reference?: string
+        }
+        Returns: Json
+      }
       transfer_inventory: {
         Args: {
           p_destination_warehouse_id: string
@@ -11937,6 +16143,29 @@ export type Database = {
         }
         Returns: Json
       }
+      update_customer_asset_details: {
+        Args: {
+          p_asset_id: string
+          p_asset_name: string
+          p_coverage_end_date?: string
+          p_coverage_reference?: string
+          p_coverage_start_date?: string
+          p_manufacturer?: string
+          p_metadata?: Json
+          p_model?: string
+          p_notes?: string
+          p_purchase_date?: string
+          p_purchase_evidence_note?: string
+          p_reason: string
+          p_serial_number?: string
+          p_warranty_end_date?: string
+          p_warranty_evidence_note?: string
+          p_warranty_provider?: string
+          p_warranty_reference?: string
+          p_warranty_start_date?: string
+        }
+        Returns: Json
+      }
       update_customer_service_case: {
         Args: {
           p_case_id: string
@@ -11948,6 +16177,16 @@ export type Database = {
       }
       update_manual_operational_task: {
         Args: { p_description?: string; p_task_id: string; p_title: string }
+        Returns: Json
+      }
+      update_my_customer_account_profile: {
+        Args: {
+          p_business_name: string
+          p_contact_name: string
+          p_email: string
+          p_expected_updated_at: string
+          p_phone: string
+        }
         Returns: Json
       }
       update_operational_task_details: {
@@ -11983,6 +16222,10 @@ export type Database = {
         }
         Returns: string
       }
+      validate_ai_prompt_content: {
+        Args: { p_content: string }
+        Returns: string
+      }
       validate_checkout_cart: { Args: { p_items: Json }; Returns: Json }
       void_cash_expense: {
         Args: { p_expense_id: string; p_reason: string }
@@ -11990,6 +16233,10 @@ export type Database = {
       }
       void_customer_return_credit_memo_draft: {
         Args: { p_credit_memo_id: string; p_reason: string }
+        Returns: Json
+      }
+      void_finance_bank_statement: {
+        Args: { p_reason: string; p_statement_id: string }
         Returns: Json
       }
       void_general_journal_draft: {

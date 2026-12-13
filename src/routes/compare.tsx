@@ -1,8 +1,9 @@
+import { completeRouteMeta } from "@/lib/route-metadata";
 import { ClientOnly, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Storefront } from "@/components/Storefront";
 
 export const Route = createFileRoute("/compare")({
-  head: () => ({ meta: [{ title: "مقارنة المنتجات | الأغبري" }] }),
+  head: () => ({ meta: completeRouteMeta([{ title: "مقارنة المنتجات | الأغبري" }]) }),
   component: ComparePage,
 });
 

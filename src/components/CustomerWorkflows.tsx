@@ -1,3 +1,4 @@
+import { invokeCommerceService } from "@/lib/commerce-service";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate } from "@tanstack/react-router";
@@ -3625,7 +3626,7 @@ async function searchAssistantCatalog(question: string): Promise<string> {
 
 async function requestGeneralAssistant(question: string): Promise<string> {
   try {
-    const { data, error } = await supabase.functions.invoke("ai-gateway", {
+    const { data, error } = await invokeCommerceService("ai-gateway", {
       body: { action: "ask", question },
     });
     const result = data as { answer?: unknown } | null;

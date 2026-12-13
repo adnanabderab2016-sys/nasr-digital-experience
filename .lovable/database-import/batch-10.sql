@@ -5539,3 +5539,9 @@ GRANT EXECUTE ON FUNCTION public.get_my_customer_service_cases_page(timestamptz,
 COMMENT ON FUNCTION public.get_my_customer_service_cases_page(timestamptz,uuid,integer,text,text,text) IS
   'Customer-only same-tenant paged service case read. Uses stable created_at/id keyset, validated status/type filters and search over case fields/public messages. Includes only last 50 public messages per case; no internal notes, assignee, escalation or finance data. Read-only.';
 NOTIFY pgrst, 'reload schema';
+-- Deployment safety: isolate anonymous gallery visibility from staff-only helpers.
+DROP POLICY IF EXISTS product_media_tenant_read ON public.product_media;
+CREATE POLICY product_media_public_read ON public.product_media FOR SELECT TO anon
+USING (EXISTS (SELECT 1 FROM public.products p WHERE p.id=product_media.product_id AND p.organization_id=public.public_storefront_organization_id() AND p.status='active'));
+CREATE POLICY product_media_authenticated_read ON public.product_media FOR SELECT TO authenticated
+USING (EXISTS (SELECT 1 FROM public.products p WHERE p.id=product_media.product_id AND ((p.organization_id=public.public_storefront_organization_id() AND p.status='active') OR (p.organization_id=public.current_organization_id() AND public.is_staff()))));

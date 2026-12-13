@@ -1,3 +1,4 @@
+import { completeRouteMeta } from "@/lib/route-metadata";
 import { ClientOnly, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Storefront } from "@/components/Storefront";
 import { parseCatalogSearch } from "@/lib/catalog-search";
@@ -5,10 +6,10 @@ import { parseCatalogSearch } from "@/lib/catalog-search";
 export const Route = createFileRoute("/catalog")({
   validateSearch: (search: Record<string, unknown>) => parseCatalogSearch(search),
   head: () => ({
-    meta: [
+    meta: completeRouteMeta([
       { title: "الكتالوج | متجر الأغبري" },
       { name: "description", content: "كتالوج حي لأصناف متجر الأغبري مع بحث وتصنيف وفق بيانات الخادم." },
-    ],
+    ]),
   }),
   component: CatalogPage,
 });

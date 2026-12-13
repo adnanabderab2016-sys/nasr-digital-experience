@@ -1,3 +1,4 @@
+import { invokeCommerceService } from "@/lib/commerce-service";
 import { getCurrentTenantScope, getStorefrontDataScope, supabase, type StorefrontDataScope } from './supabase';
 
 import { fetchStorefrontCatalogPage } from './storefront-catalog';
@@ -910,7 +911,7 @@ export class ProductImageCleanupError extends Error {
 }
 
 async function deleteProductImageObject(productId: string, objectPath: string): Promise<void> {
-  const { data, error } = await supabase.functions.invoke("product-image-upload", {
+  const { data, error } = await invokeCommerceService("product-image-upload", {
     body: { action: "delete", product_id: productId, object_path: objectPath },
   });
   if (error || data?.deleted !== true) {
@@ -938,7 +939,7 @@ export async function uploadProductImage(
   const scope = await getCurrentTenantScope();
   if (!scope.isStaff) throw new Error("صلاحية إدارة المنتجات مطلوبة لرفع الصورة.");
 
-  const { data, error } = await supabase.functions.invoke("product-image-upload", {
+  const { data, error } = await invokeCommerceService("product-image-upload", {
     body: image,
     headers: {
       "content-type": "image/webp",
@@ -993,7 +994,7 @@ export async function uploadProductGalleryImage(productId: string, image: Blob):
   }
   const scope = await getCurrentTenantScope();
   if (!scope.isStaff) throw new Error("صلاحية إدارة المنتجات مطلوبة لرفع صور المعرض.");
-  const { data, error } = await supabase.functions.invoke("product-image-upload", {
+  const { data, error } = await invokeCommerceService("product-image-upload", {
     body: image,
     headers: { "content-type": "image/webp", "x-product-id": productId, "x-image-mode": "gallery" },
   });
@@ -1123,7 +1124,7 @@ export async function removeProductImage(
     scope.organizationId,
     productId,
   );
-  const { data, error } = await supabase.functions.invoke("product-image-upload", {
+  const { data, error } = await invokeCommerceService("product-image-upload", {
     body: {
       action: "unlink",
       product_id: productId,
@@ -2042,7 +2043,7 @@ export async function configureAiGatewayBudget(settings: {
 }
 
 export async function testAiGatewayConnection(): Promise<{ status: string; provider?: string; model?: string; fallback_used?: boolean }> {
-  const { data, error } = await supabase.functions.invoke('ai-gateway', { body: { action: 'test_connection' } });
+  const { data, error } = await invokeCommerceService('ai-gateway', { body: { action: 'test_connection' } });
   if (error || !data || typeof data !== 'object' || (data as Record<string, unknown>).status !== 'connection_ok') {
     throw new Error('فشل اختبار الاتصال. تحقق من تفعيل الذكاء والميزانية وأسرار المزود في بيئة Edge Function.');
   }

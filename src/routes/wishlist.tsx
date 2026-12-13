@@ -1,8 +1,9 @@
+import { completeRouteMeta } from "@/lib/route-metadata";
 import { ClientOnly, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Storefront } from "@/components/Storefront";
 
 export const Route = createFileRoute("/wishlist")({
-  head: () => ({ meta: [{ title: "المفضلة | الأغبري" }] }),
+  head: () => ({ meta: completeRouteMeta([{ title: "المفضلة | الأغبري" }]) }),
   component: WishlistPage,
 });
 

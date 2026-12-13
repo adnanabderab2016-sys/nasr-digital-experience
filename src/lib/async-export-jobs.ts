@@ -1,3 +1,4 @@
+import { invokeCommerceService } from "@/lib/commerce-service";
 import { supabase } from "@/lib/supabase";
 import {
   validateOrdersExportFilters,
@@ -54,7 +55,7 @@ export async function requestAsyncOrdersCsvExport(
   if (error || !result || !jobId) {
     throw new Error("تعذر إنشاء طلب التصدير. تحقق من صلاحيات المستخدم وفترة الطلب.");
   }
-  const kicked = await supabase.functions.invoke("async-export-worker", {
+  const kicked = await invokeCommerceService("async-export-worker", {
     body: { job_id: jobId },
   });
   // The queued job is durable even if the worker endpoint is not yet deployed.
@@ -94,7 +95,7 @@ export async function cancelMyAsyncExportJob(jobId: string): Promise<{ status: s
 
 export async function triggerAsyncExportWorker(jobId: string): Promise<boolean> {
   if (!uuid(jobId)) throw new Error("معرّف طلب التصدير غير صالح.");
-  const { data, error } = await supabase.functions.invoke("async-export-worker", { body: { job_id: jobId } });
+  const { data, error } = await invokeCommerceService("async-export-worker", { body: { job_id: jobId } });
   if (error || !data || typeof data !== "object") return false;
   return (data as Record<string, unknown>).accepted === true;
 }
@@ -105,7 +106,7 @@ export async function getMyAsyncExportDownload(jobId: string): Promise<{
   fileName: string;
 }> {
   if (!uuid(jobId)) throw new Error("معرّف طلب التصدير غير صالح.");
-  const { data, error } = await supabase.functions.invoke("async-export-download", {
+  const { data, error } = await invokeCommerceService("async-export-download", {
     body: { job_id: jobId },
   });
   if (error || !data || typeof data !== "object") {

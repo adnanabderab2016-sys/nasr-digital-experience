@@ -1,3 +1,4 @@
+import { invokeCommerceService } from "@/lib/commerce-service";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { ArrowRight, Download, FileSpreadsheet, FileText, PackageCheck, RefreshCw, ShieldCheck } from "lucide-react";
@@ -276,7 +277,7 @@ export function OnyxProExchangeWorkspace({ onBack, onOpenImport, canManageImport
         if (item.currency && !currency) {
           return { id: item.id, label: item.label, state: "blocked", errorCode: "CURRENCY_SCOPE_REQUIRED", checkpointVersion: null, completedWatermark: null, pendingWatermark: null, lastSuccessfulReadAt: null, receipts: [], failures: [] };
         }
-        const { data, error } = await supabase.functions.invoke("erp-read-sync", {
+        const { data, error } = await invokeCommerceService("erp-read-sync", {
           body: {
             provider: statusProvider,
             object_type: item.id,

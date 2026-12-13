@@ -1,13 +1,14 @@
+import { completeRouteMeta } from "@/lib/route-metadata";
 import { ClientOnly, createFileRoute } from "@tanstack/react-router";
 import { CustomerActivationInvitationPage } from "@/components/CustomerActivationInvitationPage";
 
 export const Route = createFileRoute("/customer/activate/$token")({
   head: () => ({
-    meta: [
+    meta: completeRouteMeta([
       { title: "تفعيل حساب العميل | متجر الأغبري" },
       { name: "robots", content: "noindex, nofollow" },
       { name: "referrer", content: "no-referrer" },
-    ],
+    ]),
   }),
   component: CustomerActivationRoutePage,
 });

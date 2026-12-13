@@ -1,8 +1,9 @@
+import { completeRouteMeta } from "@/lib/route-metadata";
 import { ClientOnly, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Storefront } from "@/components/Storefront";
 
 export const Route = createFileRoute("/product/$id")({
-  head: () => ({ meta: [{ title: "تفاصيل المنتج | الأغبري" }] }),
+  head: () => ({ meta: completeRouteMeta([{ title: "تفاصيل المنتج | الأغبري" }]) }),
   component: ProductPage,
 });
 

@@ -1,3 +1,4 @@
+import { completeRouteMeta } from "@/lib/route-metadata";
 import { ClientOnly, createFileRoute, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
 import { Storefront } from "@/components/Storefront";
 import { MAX_CATALOG_SEARCH_LENGTH } from "@/lib/commerce-utils";
@@ -8,12 +9,12 @@ export const Route = createFileRoute("/search")({
       ? { q: search.q.slice(0, MAX_CATALOG_SEARCH_LENGTH) }
       : {},
   head: () => ({
-    meta: [
+    meta: completeRouteMeta([
       {
         title: "البحث | متجر الأغبري",
         description: "ابحث بالاسم أو رمز الصنف ضمن الكتالوج المنشور.",
       },
-    ],
+    ]),
   }),
   component: SearchPage,
 });

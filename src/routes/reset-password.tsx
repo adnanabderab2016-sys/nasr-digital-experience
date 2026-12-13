@@ -1,17 +1,18 @@
+import { completeRouteMeta } from "@/lib/route-metadata";
 import { useState, type FormEvent } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
-    meta: [
+    meta: completeRouteMeta([
       { title: "تعيين كلمة مرور جديدة | الأغبري" },
       { name: "robots", content: "noindex, nofollow" },
       { name: "referrer", content: "no-referrer" },
       { name: "description", content: "أعد تعيين كلمة مرور حسابك في الأغبري." },
       { property: "og:title", content: "تعيين كلمة مرور جديدة | الأغبري" },
       { property: "og:description", content: "أعد تعيين كلمة مرور حسابك." },
-    ],
+    ]),
   }),
   component: ResetPage,
 });
