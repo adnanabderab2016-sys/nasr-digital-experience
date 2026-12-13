@@ -2775,6 +2775,94 @@ export type Database = {
           },
         ]
       }
+      customer_order_amendments: {
+        Row: {
+          created_at: string
+          customer_id: string
+          id: string
+          idempotency_key: string
+          line_count: number
+          note: string | null
+          order_id: string
+          organization_id: string
+          review_note: string | null
+          reviewed_at: string | null
+          reviewed_by_profile: string | null
+          status: string
+          submitted_by_profile: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          customer_id: string
+          id?: string
+          idempotency_key: string
+          line_count: number
+          note?: string | null
+          order_id: string
+          organization_id: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by_profile?: string | null
+          status?: string
+          submitted_by_profile: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          customer_id?: string
+          id?: string
+          idempotency_key?: string
+          line_count?: number
+          note?: string | null
+          order_id?: string
+          organization_id?: string
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by_profile?: string | null
+          status?: string
+          submitted_by_profile?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_order_amendments_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_order_amendments_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_order_amendments_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_order_amendments_reviewed_by_profile_fkey"
+            columns: ["reviewed_by_profile"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_order_amendments_submitted_by_profile_fkey"
+            columns: ["submitted_by_profile"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       customer_payment_receipts: {
         Row: {
           allocation_count: number
@@ -3465,6 +3553,8 @@ export type Database = {
       customer_return_requests: {
         Row: {
           created_at: string
+          customer_cancellation_reason: string | null
+          customer_cancelled_at: string | null
           customer_id: string
           id: string
           idempotency_key: string
@@ -3484,6 +3574,8 @@ export type Database = {
         ComputedFields: never
         Insert: {
           created_at?: string
+          customer_cancellation_reason?: string | null
+          customer_cancelled_at?: string | null
           customer_id: string
           id?: string
           idempotency_key: string
@@ -3502,6 +3594,8 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          customer_cancellation_reason?: string | null
+          customer_cancelled_at?: string | null
           customer_id?: string
           id?: string
           idempotency_key?: string
@@ -6090,6 +6184,111 @@ export type Database = {
         }
         Relationships: []
       }
+      operational_task_quality_events: {
+        Row: {
+          actionability: string | null
+          actor_profile_id: string
+          actor_role: string
+          alert_verdict: string | null
+          cause_key: string | null
+          command_payload: NonNullable<Json>
+          created_at: string
+          decision_outcome_id: string | null
+          disposition: string | null
+          event_id: string
+          id: string
+          idempotency_key: string
+          organization_id: string
+          reason_code: string | null
+          reason_note: string | null
+          result_snapshot: NonNullable<Json>
+          review_type: string
+          task_id: string
+          task_role_snapshot: string
+          task_status_snapshot: string
+          task_type_snapshot: string
+          task_updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          actionability?: string | null
+          actor_profile_id: string
+          actor_role: string
+          alert_verdict?: string | null
+          cause_key?: string | null
+          command_payload: NonNullable<Json>
+          created_at?: string
+          decision_outcome_id?: string | null
+          disposition?: string | null
+          event_id: string
+          id?: string
+          idempotency_key: string
+          organization_id: string
+          reason_code?: string | null
+          reason_note?: string | null
+          result_snapshot: NonNullable<Json>
+          review_type: string
+          task_id: string
+          task_role_snapshot: string
+          task_status_snapshot: string
+          task_type_snapshot: string
+          task_updated_at: string
+        }
+        Update: {
+          actionability?: string | null
+          actor_profile_id?: string
+          actor_role?: string
+          alert_verdict?: string | null
+          cause_key?: string | null
+          command_payload?: NonNullable<Json>
+          created_at?: string
+          decision_outcome_id?: string | null
+          disposition?: string | null
+          event_id?: string
+          id?: string
+          idempotency_key?: string
+          organization_id?: string
+          reason_code?: string | null
+          reason_note?: string | null
+          result_snapshot?: NonNullable<Json>
+          review_type?: string
+          task_id?: string
+          task_role_snapshot?: string
+          task_status_snapshot?: string
+          task_type_snapshot?: string
+          task_updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "operational_task_quality_events_actor_profile_id_fkey"
+            columns: ["actor_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "operational_task_quality_events_decision_outcome_id_fkey"
+            columns: ["decision_outcome_id"]
+            isOneToOne: false
+            referencedRelation: "decision_outcomes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "operational_task_quality_events_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "operational_task_quality_events_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "ai_tasks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       order_items: {
         Row: {
           adjusted_at: string | null
@@ -6808,6 +7007,52 @@ export type Database = {
           },
         ]
       }
+      product_unit_conversions: {
+        Row: {
+          base_units_per_unit: number
+          created_at: string
+          id: string
+          organization_id: string
+          product_id: string
+          unit_name: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          base_units_per_unit: number
+          created_at?: string
+          id?: string
+          organization_id: string
+          product_id: string
+          unit_name: string
+          updated_at?: string
+        }
+        Update: {
+          base_units_per_unit?: number
+          created_at?: string
+          id?: string
+          organization_id?: string
+          product_id?: string
+          unit_name?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_unit_conversions_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_unit_conversions_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       products: {
         Row: {
           barcode: string | null
@@ -6817,6 +7062,7 @@ export type Database = {
           created_at: string
           description: string | null
           id: string
+          image_gallery_urls: string[]
           image_url: string | null
           is_featured: boolean
           item_code: string
@@ -6846,6 +7092,7 @@ export type Database = {
           created_at?: string
           description?: string | null
           id?: string
+          image_gallery_urls?: string[]
           image_url?: string | null
           is_featured?: boolean
           item_code: string
@@ -6874,6 +7121,7 @@ export type Database = {
           created_at?: string
           description?: string | null
           id?: string
+          image_gallery_urls?: string[]
           image_url?: string | null
           is_featured?: boolean
           item_code?: string
@@ -7314,7 +7562,9 @@ export type Database = {
       }
       purchase_receipt_items: {
         Row: {
+          batch_number: string | null
           created_at: string
+          expiry_date: string | null
           id: string
           line_total: number | null
           organization_id: string
@@ -7326,7 +7576,9 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          batch_number?: string | null
           created_at?: string
+          expiry_date?: string | null
           id?: string
           line_total?: number | null
           organization_id: string
@@ -7337,7 +7589,9 @@ export type Database = {
           unit_cost?: number | null
         }
         Update: {
+          batch_number?: string | null
           created_at?: string
+          expiry_date?: string | null
           id?: string
           line_total?: number | null
           organization_id?: string
@@ -9741,6 +9995,63 @@ export type Database = {
           },
         ]
       }
+      storefront_search_demand_coverage: {
+        Row: {
+          organization_id: string
+          tracking_started_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          organization_id: string
+          tracking_started_at?: string
+        }
+        Update: {
+          organization_id?: string
+          tracking_started_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "storefront_search_demand_coverage_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: true
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      storefront_unavailable_product_search_observations: {
+        Row: {
+          created_at: string
+          observed_on: string
+          organization_id: string
+          product_id: string
+          searcher_fingerprint: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          observed_on: string
+          organization_id: string
+          product_id: string
+          searcher_fingerprint: string
+        }
+        Update: {
+          created_at?: string
+          observed_on?: string
+          organization_id?: string
+          product_id?: string
+          searcher_fingerprint?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "storefront_unavailable_product_search_obse_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       suppliers: {
         Row: {
           address: string | null
@@ -9992,6 +10303,10 @@ export type Database = {
       can_view_operational_task_role: {
         Args: { p_task_role: string }
         Returns: boolean
+      }
+      cancel_customer_return_request: {
+        Args: { p_reason: string; p_return_request_id: string }
+        Returns: Json
       }
       cancel_my_async_export_job: { Args: { p_job_id: string }; Returns: Json }
       cancel_operational_task: {
@@ -10492,6 +10807,16 @@ export type Database = {
         Args: { p_accept: boolean; p_quote_id: string }
         Returns: undefined
       }
+      defer_decision_outcome: {
+        Args: {
+          p_event_id: string
+          p_expected_version: number
+          p_idempotency_key: string
+          p_outcome_id: string
+          p_reason: string
+        }
+        Returns: Json
+      }
       delete_customer_address: {
         Args: { p_address_id: string }
         Returns: boolean
@@ -10516,6 +10841,14 @@ export type Database = {
           p_event_id: string
           p_worker: string
         }
+        Returns: Json
+      }
+      fetch_business_health_product_revenue_concentration: {
+        Args: { p_as_of?: string; p_from: string; p_to: string }
+        Returns: Json
+      }
+      fetch_business_health_supplier_posted_payable_activity: {
+        Args: { p_as_of: string; p_from: string; p_to: string }
         Returns: Json
       }
       fetch_cash_expense_accounting_inbox: {
@@ -10550,6 +10883,10 @@ export type Database = {
         Args: { p_limit?: number; p_offset?: number; p_status?: string }
         Returns: Json
       }
+      fetch_customer_quote_pipeline: {
+        Args: { p_from: string; p_to: string }
+        Returns: Json
+      }
       fetch_customer_return_credit_memo_queue: {
         Args: { p_limit?: number }
         Returns: Json
@@ -10575,12 +10912,24 @@ export type Database = {
         }
         Returns: Json
       }
+      fetch_intelligence_sales_order_status_summary: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      fetch_operational_shift_handover_acceptance: {
+        Args: { p_current_shift_id: string }
+        Returns: Json
+      }
       fetch_operational_shift_snapshot: {
         Args: { p_snapshot_id: string }
         Returns: Json
       }
       fetch_operational_shift_workspace: {
         Args: { p_business_date: string; p_shift_id?: string }
+        Returns: Json
+      }
+      fetch_operational_task_quality_metrics: {
+        Args: Record<PropertyKey, never>
         Returns: Json
       }
       fetch_process_bottleneck_snapshot: {
@@ -10590,6 +10939,10 @@ export type Database = {
           p_from: string
           p_to: string
         }
+        Returns: Json
+      }
+      fetch_product_performance_growth_aggregate: {
+        Args: { p_as_of?: string; p_period_days?: number }
         Returns: Json
       }
       fetch_purchase_order_receipt_history: {
@@ -10748,6 +11101,7 @@ export type Database = {
           created_at: string
           description: string | null
           id: string
+          image_gallery_urls: string[]
           image_url: string | null
           is_featured: boolean
           item_code: string
@@ -10798,6 +11152,14 @@ export type Database = {
       }
       fetch_task_performance_scorecard: {
         Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      fetch_task_performance_scorecard_with_quality: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      fetch_unavailable_product_search_demand: {
+        Args: { p_as_of: string; p_from: string; p_to: string }
         Returns: Json
       }
       finalize_import_job:
@@ -10959,6 +11321,10 @@ export type Database = {
         }
         Returns: Json
       }
+      get_customer_service_work_queue_summary: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       get_finance_document_print_options:
         | { Args: { p_limit?: number }; Returns: Json }
         | { Args: { p_limit: number; p_offset: number }; Returns: Json }
@@ -10971,8 +11337,23 @@ export type Database = {
         Args: { p_job_id: string }
         Returns: Json
       }
+      get_my_customer_account_profile: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       get_my_customer_service_cases: {
         Args: { p_limit?: number }
+        Returns: Json
+      }
+      get_my_customer_service_cases_page: {
+        Args: {
+          p_after_created_at?: string
+          p_after_id?: string
+          p_case_type?: string
+          p_limit?: number
+          p_search?: string
+          p_status?: string
+        }
         Returns: Json
       }
       get_my_customer_service_portal_context: {
@@ -10993,6 +11374,10 @@ export type Database = {
       }
       get_onyx_snapshot_source_evidence: {
         Args: { p_snapshot_id: string }
+        Returns: Json
+      }
+      get_product_unit_conversions: {
+        Args: { p_product_id: string }
         Returns: Json
       }
       get_public_storefront_context: {
@@ -11141,6 +11526,16 @@ export type Database = {
         }[]
       }
       list_my_async_export_jobs: { Args: { p_limit?: number }; Returns: Json }
+      list_my_customer_return_history: {
+        Args: {
+          p_after_created_at?: string
+          p_after_id?: string
+          p_limit?: number
+          p_search?: string
+          p_status?: string
+        }
+        Returns: Json
+      }
       list_my_customer_return_requests: {
         Args: { p_order_id: string }
         Returns: Json
@@ -11189,6 +11584,10 @@ export type Database = {
           p_resolution_due_at: string
           p_response_due_at: string
         }
+        Returns: Json
+      }
+      mutate_staff_product_gallery_image: {
+        Args: { p_action: string; p_image_url: string; p_product_id: string }
         Returns: Json
       }
       normalize_arabic_search: { Args: { p_value: string }; Returns: string }
@@ -11458,6 +11857,17 @@ export type Database = {
         }
         Returns: Json
       }
+      record_operational_task_quality_review: {
+        Args: {
+          p_event_id: string
+          p_expected_task_updated_at: string
+          p_idempotency_key: string
+          p_review: Json
+          p_review_type: string
+          p_task_id: string
+        }
+        Returns: Json
+      }
       record_purchase_supplier_credit_note: {
         Args: {
           p_actual_amount: number
@@ -11504,6 +11914,14 @@ export type Database = {
           p_payment_reference: string
           p_settlement_account_mapping_id: string
           p_supplier_id: string
+        }
+        Returns: Json
+      }
+      record_storefront_unavailable_product_search: {
+        Args: {
+          p_category_id?: string
+          p_product_ids: string[]
+          p_search: string
         }
         Returns: Json
       }
@@ -11623,6 +12041,20 @@ export type Database = {
           p_valid_until?: string
         }
         Returns: undefined
+      }
+      restore_admin_catalog_category: {
+        Args: { p_category_id: string }
+        Returns: Json
+      }
+      resume_deferred_decision_outcome: {
+        Args: {
+          p_event_id: string
+          p_expected_version: number
+          p_idempotency_key: string
+          p_outcome_id: string
+          p_reason: string
+        }
+        Returns: Json
       }
       reverse_customer_return_credit_memo: {
         Args: {
@@ -11749,6 +12181,10 @@ export type Database = {
         Returns: Json
       }
       save_product_price_grid: { Args: { p_changes: Json }; Returns: Json }
+      save_product_unit_conversions: {
+        Args: { p_product_id: string; p_units: Json }
+        Returns: Json
+      }
       save_promotion: {
         Args: {
           p_category_ids: string[]
@@ -11782,6 +12218,10 @@ export type Database = {
           p_title: string
         }
         Returns: string
+      }
+      search_admin_workspace: {
+        Args: { p_limit?: number; p_query: string }
+        Returns: Json
       }
       set_admin_customer_status: {
         Args: {
@@ -11825,6 +12265,14 @@ export type Database = {
       set_promotion_active: {
         Args: { p_is_active: boolean; p_promotion_id: string }
         Returns: string
+      }
+      set_staff_product_image: {
+        Args: {
+          p_expected_image_url: string
+          p_image_url: string
+          p_product_id: string
+        }
+        Returns: Json
       }
       set_stock_count_line: {
         Args: {
@@ -11874,6 +12322,15 @@ export type Database = {
           _notes: string
           _payment_terms?: string
           _phone: string
+        }
+        Returns: Json
+      }
+      submit_customer_order_amendment: {
+        Args: {
+          p_idempotency_key?: string
+          p_lines: Json
+          p_note?: string
+          p_order_id: string
         }
         Returns: Json
       }
@@ -11948,6 +12405,16 @@ export type Database = {
       }
       update_manual_operational_task: {
         Args: { p_description?: string; p_task_id: string; p_title: string }
+        Returns: Json
+      }
+      update_my_customer_account_profile: {
+        Args: {
+          p_business_name: string
+          p_contact_name: string
+          p_email: string
+          p_expected_updated_at: string
+          p_phone: string
+        }
         Returns: Json
       }
       update_operational_task_details: {
