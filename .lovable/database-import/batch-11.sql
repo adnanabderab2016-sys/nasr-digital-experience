@@ -6635,3 +6635,12 @@ DROP POLICY IF EXISTS product_media_public_read ON public.product_media;
 DROP POLICY IF EXISTS product_media_authenticated_read ON public.product_media;
 CREATE POLICY product_media_staff_scope_read ON public.product_media FOR SELECT TO authenticated
 USING (public.is_staff() AND EXISTS (SELECT 1 FROM public.products p WHERE p.id=product_media.product_id AND p.organization_id=public.current_organization_id()));
+-- The source locks identity helpers; public clients use the allowlisted SECURITY DEFINER projections.
+DROP POLICY IF EXISTS public_storefront_scope_categories ON public.categories;
+DROP POLICY IF EXISTS public_storefront_scope_inventory_balances ON public.inventory_balances;
+DROP POLICY IF EXISTS public_storefront_scope_organizations ON public.organizations;
+DROP POLICY IF EXISTS public_storefront_scope_product_media ON public.product_media;
+DROP POLICY IF EXISTS public_storefront_scope_product_prices ON public.product_prices;
+DROP POLICY IF EXISTS public_storefront_scope_products ON public.products;
+DROP POLICY IF EXISTS public_storefront_scope_promotions ON public.promotions;
+DROP POLICY IF EXISTS public_storefront_scope_warehouses ON public.warehouses;
