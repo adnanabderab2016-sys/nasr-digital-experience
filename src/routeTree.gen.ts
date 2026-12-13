@@ -86,7 +86,9 @@ import { Route as SearchAdvancedRouteImport } from './routes/search.advanced'
 import { Route as ApiInvoicePdfInvoiceIdRouteImport } from './routes/api.invoice-pdf.$invoiceId'
 import { Route as CustomerActivateTokenRouteImport } from './routes/customer.activate.$token'
 import { Route as StaffActivateTokenRouteImport } from './routes/staff.activate.$token'
+import { Route as ApiPublicCommerceServiceRouteImport } from './routes/api.public.commerce.$service'
 import { Route as CategorySlugSubcategorySubcategorySlugRouteImport } from './routes/category.$slug.subcategory.$subcategorySlug'
+import { Route as ApiPublicObjectPublicProductImagesSplatRouteImport } from './routes/api.public.object.public.product-images.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -473,11 +475,23 @@ const StaffActivateTokenRoute = StaffActivateTokenRouteImport.update({
   path: '/staff/activate/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCommerceServiceRoute =
+  ApiPublicCommerceServiceRouteImport.update({
+    id: '/api/public/commerce/$service',
+    path: '/api/public/commerce/$service',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CategorySlugSubcategorySubcategorySlugRoute =
   CategorySlugSubcategorySubcategorySlugRouteImport.update({
     id: '/subcategory/$subcategorySlug',
     path: '/subcategory/$subcategorySlug',
     getParentRoute: () => CategorySlugRoute,
+  } as any)
+const ApiPublicObjectPublicProductImagesSplatRoute =
+  ApiPublicObjectPublicProductImagesSplatRouteImport.update({
+    id: '/api/public/object/public/product-images/$',
+    path: '/api/public/object/public/product-images/$',
+    getParentRoute: () => rootRouteImport,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -558,7 +572,9 @@ export interface FileRoutesByFullPath {
   '/api/invoice-pdf/$invoiceId': typeof ApiInvoicePdfInvoiceIdRoute
   '/customer/activate/$token': typeof CustomerActivateTokenRoute
   '/staff/activate/$token': typeof StaffActivateTokenRoute
+  '/api/public/commerce/$service': typeof ApiPublicCommerceServiceRoute
   '/category/$slug/subcategory/$subcategorySlug': typeof CategorySlugSubcategorySubcategorySlugRoute
+  '/api/public/object/public/product-images/$': typeof ApiPublicObjectPublicProductImagesSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -637,7 +653,9 @@ export interface FileRoutesByTo {
   '/api/invoice-pdf/$invoiceId': typeof ApiInvoicePdfInvoiceIdRoute
   '/customer/activate/$token': typeof CustomerActivateTokenRoute
   '/staff/activate/$token': typeof StaffActivateTokenRoute
+  '/api/public/commerce/$service': typeof ApiPublicCommerceServiceRoute
   '/category/$slug/subcategory/$subcategorySlug': typeof CategorySlugSubcategorySubcategorySlugRoute
+  '/api/public/object/public/product-images/$': typeof ApiPublicObjectPublicProductImagesSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -718,7 +736,9 @@ export interface FileRoutesById {
   '/api/invoice-pdf/$invoiceId': typeof ApiInvoicePdfInvoiceIdRoute
   '/customer/activate/$token': typeof CustomerActivateTokenRoute
   '/staff/activate/$token': typeof StaffActivateTokenRoute
+  '/api/public/commerce/$service': typeof ApiPublicCommerceServiceRoute
   '/category/$slug/subcategory/$subcategorySlug': typeof CategorySlugSubcategorySubcategorySlugRoute
+  '/api/public/object/public/product-images/$': typeof ApiPublicObjectPublicProductImagesSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -800,7 +820,9 @@ export interface FileRouteTypes {
     | '/api/invoice-pdf/$invoiceId'
     | '/customer/activate/$token'
     | '/staff/activate/$token'
+    | '/api/public/commerce/$service'
     | '/category/$slug/subcategory/$subcategorySlug'
+    | '/api/public/object/public/product-images/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -879,7 +901,9 @@ export interface FileRouteTypes {
     | '/api/invoice-pdf/$invoiceId'
     | '/customer/activate/$token'
     | '/staff/activate/$token'
+    | '/api/public/commerce/$service'
     | '/category/$slug/subcategory/$subcategorySlug'
+    | '/api/public/object/public/product-images/$'
   id:
     | '__root__'
     | '/'
@@ -959,7 +983,9 @@ export interface FileRouteTypes {
     | '/api/invoice-pdf/$invoiceId'
     | '/customer/activate/$token'
     | '/staff/activate/$token'
+    | '/api/public/commerce/$service'
     | '/category/$slug/subcategory/$subcategorySlug'
+    | '/api/public/object/public/product-images/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1037,6 +1063,8 @@ export interface RootRouteChildren {
   ApiInvoicePdfInvoiceIdRoute: typeof ApiInvoicePdfInvoiceIdRoute
   CustomerActivateTokenRoute: typeof CustomerActivateTokenRoute
   StaffActivateTokenRoute: typeof StaffActivateTokenRoute
+  ApiPublicCommerceServiceRoute: typeof ApiPublicCommerceServiceRoute
+  ApiPublicObjectPublicProductImagesSplatRoute: typeof ApiPublicObjectPublicProductImagesSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1580,12 +1608,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StaffActivateTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/commerce/$service': {
+      id: '/api/public/commerce/$service'
+      path: '/api/public/commerce/$service'
+      fullPath: '/api/public/commerce/$service'
+      preLoaderRoute: typeof ApiPublicCommerceServiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/category/$slug/subcategory/$subcategorySlug': {
       id: '/category/$slug/subcategory/$subcategorySlug'
       path: '/subcategory/$subcategorySlug'
       fullPath: '/category/$slug/subcategory/$subcategorySlug'
       preLoaderRoute: typeof CategorySlugSubcategorySubcategorySlugRouteImport
       parentRoute: typeof CategorySlugRoute
+    }
+    '/api/public/object/public/product-images/$': {
+      id: '/api/public/object/public/product-images/$'
+      path: '/api/public/object/public/product-images/$'
+      fullPath: '/api/public/object/public/product-images/$'
+      preLoaderRoute: typeof ApiPublicObjectPublicProductImagesSplatRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -1702,6 +1744,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiInvoicePdfInvoiceIdRoute: ApiInvoicePdfInvoiceIdRoute,
   CustomerActivateTokenRoute: CustomerActivateTokenRoute,
   StaffActivateTokenRoute: StaffActivateTokenRoute,
+  ApiPublicCommerceServiceRoute: ApiPublicCommerceServiceRoute,
+  ApiPublicObjectPublicProductImagesSplatRoute:
+    ApiPublicObjectPublicProductImagesSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
