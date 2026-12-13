@@ -746,6 +746,58 @@ export type Database = {
           },
         ]
       }
+      admin_runtime_error_events: {
+        Row: {
+          actor_profile_id: string
+          boundary: string | null
+          created_at: string
+          error_name: string
+          event_key: string
+          http_status: number | null
+          id: string
+          organization_id: string
+          source: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_profile_id: string
+          boundary?: string | null
+          created_at?: string
+          error_name: string
+          event_key: string
+          http_status?: number | null
+          id?: string
+          organization_id: string
+          source?: string
+        }
+        Update: {
+          actor_profile_id?: string
+          boundary?: string | null
+          created_at?: string
+          error_name?: string
+          event_key?: string
+          http_status?: number | null
+          id?: string
+          organization_id?: string
+          source?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "admin_runtime_error_events_actor_profile_id_fkey"
+            columns: ["actor_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "admin_runtime_error_events_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       admin_settings: {
         Row: {
           category: string
@@ -3655,6 +3707,372 @@ export type Database = {
           },
         ]
       }
+      customer_financial_source_bindings: {
+        Row: {
+          branch_external_ref: string | null
+          company_external_ref: string | null
+          created_at: string
+          created_by: string | null
+          customer_id: string
+          external_account_ref: string | null
+          last_synced_at: string | null
+          organization_id: string
+          revision: number
+          source_as_of: string | null
+          source_evidence_sha256: string | null
+          source_mode: string
+          source_status: string
+          updated_at: string
+          updated_by: string | null
+          verified_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          branch_external_ref?: string | null
+          company_external_ref?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id: string
+          external_account_ref?: string | null
+          last_synced_at?: string | null
+          organization_id: string
+          revision?: number
+          source_as_of?: string | null
+          source_evidence_sha256?: string | null
+          source_mode?: string
+          source_status?: string
+          updated_at?: string
+          updated_by?: string | null
+          verified_at?: string | null
+        }
+        Update: {
+          branch_external_ref?: string | null
+          company_external_ref?: string | null
+          created_at?: string
+          created_by?: string | null
+          customer_id?: string
+          external_account_ref?: string | null
+          last_synced_at?: string | null
+          organization_id?: string
+          revision?: number
+          source_as_of?: string | null
+          source_evidence_sha256?: string | null
+          source_mode?: string
+          source_status?: string
+          updated_at?: string
+          updated_by?: string | null
+          verified_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_financial_source_bindings_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_financial_source_bindings_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_financial_source_customer_tenant_fk"
+            columns: ["customer_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id", "organization_id"]
+          },
+        ]
+      }
+      customer_financial_source_change_requests: {
+        Row: {
+          current_source_mode: string
+          customer_id: string
+          expected_binding_revision: number
+          id: string
+          idempotency_key: string
+          latest_evidence_id: string | null
+          organization_id: string
+          reason: string
+          request_fingerprint: string
+          requested_at: string
+          requested_by: string
+          review_reason: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          target_branch_external_ref: string | null
+          target_company_external_ref: string | null
+          target_external_account_ref: string | null
+          target_source_mode: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          current_source_mode: string
+          customer_id: string
+          expected_binding_revision: number
+          id?: string
+          idempotency_key: string
+          latest_evidence_id?: string | null
+          organization_id: string
+          reason: string
+          request_fingerprint: string
+          requested_at?: string
+          requested_by: string
+          review_reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          target_branch_external_ref?: string | null
+          target_company_external_ref?: string | null
+          target_external_account_ref?: string | null
+          target_source_mode: string
+          updated_at?: string
+        }
+        Update: {
+          current_source_mode?: string
+          customer_id?: string
+          expected_binding_revision?: number
+          id?: string
+          idempotency_key?: string
+          latest_evidence_id?: string | null
+          organization_id?: string
+          reason?: string
+          request_fingerprint?: string
+          requested_at?: string
+          requested_by?: string
+          review_reason?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          target_branch_external_ref?: string | null
+          target_company_external_ref?: string | null
+          target_external_account_ref?: string | null
+          target_source_mode?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_financial_source_chan_customer_id_organization_id_fkey"
+            columns: ["customer_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "customer_financial_source_change_requests_requested_by_fkey"
+            columns: ["requested_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_financial_source_change_requests_reviewed_by_fkey"
+            columns: ["reviewed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_source_request_latest_evidence_fk"
+            columns: ["id", "latest_evidence_id"]
+            isOneToOne: false
+            referencedRelation: "customer_financial_source_reconciliation_evidence"
+            referencedColumns: ["request_id", "id"]
+          },
+        ]
+      }
+      customer_financial_source_reconciliation_evidence: {
+        Row: {
+          balances_by_currency: NonNullable<Json>
+          branch_external_ref: string | null
+          company_external_ref: string | null
+          currency_codes: string[]
+          current_source_mode: string
+          customer_id: string
+          evidence_sha256: string
+          id: string
+          organization_id: string
+          reconciliation_result: string
+          record_counts: NonNullable<Json>
+          recorded_at: string
+          request_id: string
+          source_as_of: string
+          source_reference: string | null
+          target_source_mode: string
+        }
+        ComputedFields: never
+        Insert: {
+          balances_by_currency: NonNullable<Json>
+          branch_external_ref?: string | null
+          company_external_ref?: string | null
+          currency_codes: string[]
+          current_source_mode: string
+          customer_id: string
+          evidence_sha256: string
+          id?: string
+          organization_id: string
+          reconciliation_result: string
+          record_counts: NonNullable<Json>
+          recorded_at?: string
+          request_id: string
+          source_as_of: string
+          source_reference?: string | null
+          target_source_mode: string
+        }
+        Update: {
+          balances_by_currency?: NonNullable<Json>
+          branch_external_ref?: string | null
+          company_external_ref?: string | null
+          currency_codes?: string[]
+          current_source_mode?: string
+          customer_id?: string
+          evidence_sha256?: string
+          id?: string
+          organization_id?: string
+          reconciliation_result?: string
+          record_counts?: NonNullable<Json>
+          recorded_at?: string
+          request_id?: string
+          source_as_of?: string
+          source_reference?: string | null
+          target_source_mode?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_financial_source_reco_customer_id_organization_id_fkey"
+            columns: ["customer_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "customer_financial_source_recon_organization_id_request_id_fkey"
+            columns: ["organization_id", "request_id"]
+            isOneToOne: false
+            referencedRelation: "customer_financial_source_change_requests"
+            referencedColumns: ["organization_id", "id"]
+          },
+        ]
+      }
+      customer_financial_source_statement_scopes: {
+        Row: {
+          binding_revision: number
+          branch_external_ref: string
+          checkpoint_version: number
+          company_external_ref: string
+          completed_watermark: string
+          currency_code: string
+          customer_id: string
+          external_account_ref: string
+          organization_id: string
+          recorded_at: string
+          scope_key: string
+          source_mode: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          binding_revision: number
+          branch_external_ref: string
+          checkpoint_version: number
+          company_external_ref: string
+          completed_watermark: string
+          currency_code: string
+          customer_id: string
+          external_account_ref: string
+          organization_id: string
+          recorded_at?: string
+          scope_key: string
+          source_mode: string
+          updated_at?: string
+        }
+        Update: {
+          binding_revision?: number
+          branch_external_ref?: string
+          checkpoint_version?: number
+          company_external_ref?: string
+          completed_watermark?: string
+          currency_code?: string
+          customer_id?: string
+          external_account_ref?: string
+          organization_id?: string
+          recorded_at?: string
+          scope_key?: string
+          source_mode?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_financial_source_stat_organization_id_customer_id_fkey"
+            columns: ["organization_id", "customer_id"]
+            isOneToOne: false
+            referencedRelation: "customer_financial_source_bindings"
+            referencedColumns: ["organization_id", "customer_id"]
+          },
+        ]
+      }
+      customer_financial_source_sync_evidence: {
+        Row: {
+          branch_external_ref: string
+          company_external_ref: string
+          currency_codes: string[]
+          customer_id: string
+          evidence_sha256: string
+          external_account_ref: string
+          id: string
+          organization_id: string
+          record_count: number
+          recorded_at: string
+          source_as_of: string
+          source_mode: string
+          source_reference: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          branch_external_ref: string
+          company_external_ref: string
+          currency_codes: string[]
+          customer_id: string
+          evidence_sha256: string
+          external_account_ref: string
+          id?: string
+          organization_id: string
+          record_count: number
+          recorded_at?: string
+          source_as_of: string
+          source_mode: string
+          source_reference?: string | null
+        }
+        Update: {
+          branch_external_ref?: string
+          company_external_ref?: string
+          currency_codes?: string[]
+          customer_id?: string
+          evidence_sha256?: string
+          external_account_ref?: string
+          id?: string
+          organization_id?: string
+          record_count?: number
+          recorded_at?: string
+          source_as_of?: string
+          source_mode?: string
+          source_reference?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_financial_source_sync_organization_id_customer_id_fkey"
+            columns: ["organization_id", "customer_id"]
+            isOneToOne: false
+            referencedRelation: "customer_financial_source_bindings"
+            referencedColumns: ["organization_id", "customer_id"]
+          },
+        ]
+      }
       customer_interaction_follow_up_events: {
         Row: {
           action: string
@@ -6177,6 +6595,295 @@ export type Database = {
           },
         ]
       }
+      erp_sync_checkpoints: {
+        Row: {
+          branch_external_id: string
+          company_external_id: string
+          completed_watermark: string | null
+          created_at: string
+          currency_code: string | null
+          cursor_ciphertext: string | null
+          object_type: string
+          organization_id: string
+          pending_watermark: string | null
+          provider: string
+          scope_key: string
+          updated_at: string
+          version: number
+          warehouse_external_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          branch_external_id: string
+          company_external_id: string
+          completed_watermark?: string | null
+          created_at?: string
+          currency_code?: string | null
+          cursor_ciphertext?: string | null
+          object_type: string
+          organization_id: string
+          pending_watermark?: string | null
+          provider: string
+          scope_key: string
+          updated_at?: string
+          version?: number
+          warehouse_external_id?: string | null
+        }
+        Update: {
+          branch_external_id?: string
+          company_external_id?: string
+          completed_watermark?: string | null
+          created_at?: string
+          currency_code?: string | null
+          cursor_ciphertext?: string | null
+          object_type?: string
+          organization_id?: string
+          pending_watermark?: string | null
+          provider?: string
+          scope_key?: string
+          updated_at?: string
+          version?: number
+          warehouse_external_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "erp_sync_checkpoints_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      erp_sync_failures: {
+        Row: {
+          branch_external_id: string
+          company_external_id: string
+          currency_code: string | null
+          error_code: string
+          http_status: number
+          id: string
+          object_type: string
+          organization_id: string
+          provider: string
+          recorded_at: string
+          retryable: boolean
+          scope_key: string
+          warehouse_external_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          branch_external_id: string
+          company_external_id: string
+          currency_code?: string | null
+          error_code: string
+          http_status: number
+          id?: string
+          object_type: string
+          organization_id: string
+          provider: string
+          recorded_at?: string
+          retryable: boolean
+          scope_key: string
+          warehouse_external_id?: string | null
+        }
+        Update: {
+          branch_external_id?: string
+          company_external_id?: string
+          currency_code?: string | null
+          error_code?: string
+          http_status?: number
+          id?: string
+          object_type?: string
+          organization_id?: string
+          provider?: string
+          recorded_at?: string
+          retryable?: boolean
+          scope_key?: string
+          warehouse_external_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "erp_sync_failures_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      erp_sync_page_receipts: {
+        Row: {
+          committed_version: number
+          completed: boolean
+          completed_watermark: string | null
+          conflicted_count: number
+          created_count: number
+          external_request_id: string | null
+          http_status: number
+          next_cursor_present: boolean
+          organization_id: string
+          page_fingerprint: string
+          pending_watermark: string | null
+          recorded_at: string
+          records_received: number
+          rejected_count: number
+          response_sha256: string
+          scope_key: string
+          unchanged_count: number
+          updated_count: number
+        }
+        ComputedFields: never
+        Insert: {
+          committed_version: number
+          completed: boolean
+          completed_watermark?: string | null
+          conflicted_count: number
+          created_count: number
+          external_request_id?: string | null
+          http_status: number
+          next_cursor_present: boolean
+          organization_id: string
+          page_fingerprint: string
+          pending_watermark?: string | null
+          recorded_at?: string
+          records_received: number
+          rejected_count: number
+          response_sha256: string
+          scope_key: string
+          unchanged_count: number
+          updated_count: number
+        }
+        Update: {
+          committed_version?: number
+          completed?: boolean
+          completed_watermark?: string | null
+          conflicted_count?: number
+          created_count?: number
+          external_request_id?: string | null
+          http_status?: number
+          next_cursor_present?: boolean
+          organization_id?: string
+          page_fingerprint?: string
+          pending_watermark?: string | null
+          recorded_at?: string
+          records_received?: number
+          rejected_count?: number
+          response_sha256?: string
+          scope_key?: string
+          unchanged_count?: number
+          updated_count?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "erp_sync_page_receipts_organization_id_scope_key_fkey"
+            columns: ["organization_id", "scope_key"]
+            isOneToOne: false
+            referencedRelation: "erp_sync_checkpoints"
+            referencedColumns: ["organization_id", "scope_key"]
+          },
+        ]
+      }
+      erp_sync_page_record_outcomes: {
+        Row: {
+          disposition: string
+          disposition_reason: string | null
+          external_id: string
+          fields: NonNullable<Json>
+          organization_id: string
+          page_fingerprint: string
+          recorded_at: string
+          scope_key: string
+          source_updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          disposition: string
+          disposition_reason?: string | null
+          external_id: string
+          fields: NonNullable<Json>
+          organization_id: string
+          page_fingerprint: string
+          recorded_at?: string
+          scope_key: string
+          source_updated_at: string
+        }
+        Update: {
+          disposition?: string
+          disposition_reason?: string | null
+          external_id?: string
+          fields?: NonNullable<Json>
+          organization_id?: string
+          page_fingerprint?: string
+          recorded_at?: string
+          scope_key?: string
+          source_updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "erp_sync_page_record_outcomes_organization_id_scope_key_pa_fkey"
+            columns: ["organization_id", "scope_key", "page_fingerprint"]
+            isOneToOne: false
+            referencedRelation: "erp_sync_page_receipts"
+            referencedColumns: [
+              "organization_id",
+              "scope_key",
+              "page_fingerprint",
+            ]
+          },
+        ]
+      }
+      erp_sync_staged_records: {
+        Row: {
+          external_id: string
+          fields: NonNullable<Json>
+          first_seen_at: string
+          id: string
+          idempotency_key: string
+          last_seen_at: string
+          object_type: string
+          organization_id: string
+          provider: string
+          scope_key: string
+          source_updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          external_id: string
+          fields: NonNullable<Json>
+          first_seen_at?: string
+          id?: string
+          idempotency_key: string
+          last_seen_at?: string
+          object_type: string
+          organization_id: string
+          provider: string
+          scope_key: string
+          source_updated_at: string
+        }
+        Update: {
+          external_id?: string
+          fields?: NonNullable<Json>
+          first_seen_at?: string
+          id?: string
+          idempotency_key?: string
+          last_seen_at?: string
+          object_type?: string
+          organization_id?: string
+          provider?: string
+          scope_key?: string
+          source_updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "erp_sync_staged_records_organization_id_scope_key_fkey"
+            columns: ["organization_id", "scope_key"]
+            isOneToOne: false
+            referencedRelation: "erp_sync_checkpoints"
+            referencedColumns: ["organization_id", "scope_key"]
+          },
+        ]
+      }
       finance_bank_statement_line_matches: {
         Row: {
           id: string
@@ -7644,6 +8351,118 @@ export type Database = {
           },
         ]
       }
+      inventory_order_reservation_reallocations: {
+        Row: {
+          created_at: string
+          created_by: string
+          id: string
+          idempotency_key: string
+          order_id: string
+          organization_id: string
+          request_payload: NonNullable<Json>
+          result: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          id?: string
+          idempotency_key: string
+          order_id: string
+          organization_id: string
+          request_payload: NonNullable<Json>
+          result: NonNullable<Json>
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          idempotency_key?: string
+          order_id?: string
+          organization_id?: string
+          request_payload?: NonNullable<Json>
+          result?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_order_reservation_reallocations_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_order_reservation_reallocations_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_order_reservation_reallocations_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inventory_order_reservation_reconciliations: {
+        Row: {
+          created_at: string
+          created_by: string
+          id: string
+          idempotency_key: string
+          order_id: string
+          organization_id: string
+          request_payload: NonNullable<Json>
+          result: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          id?: string
+          idempotency_key: string
+          order_id: string
+          organization_id: string
+          request_payload: NonNullable<Json>
+          result: NonNullable<Json>
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          id?: string
+          idempotency_key?: string
+          order_id?: string
+          organization_id?: string
+          request_payload?: NonNullable<Json>
+          result?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_order_reservation_reconciliation_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_order_reservation_reconciliations_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_order_reservation_reconciliations_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       inventory_reconciliation_items: {
         Row: {
           created_at: string
@@ -8178,6 +8997,7 @@ export type Database = {
           snapshot_report_type: string
           snapshot_row_count: number
           snapshot_source_hash: string
+          source_as_of_date: string | null
           source_row_count: number
           status: string
           warehouse_id: string
@@ -8203,6 +9023,7 @@ export type Database = {
           snapshot_report_type: string
           snapshot_row_count: number
           snapshot_source_hash: string
+          source_as_of_date?: string | null
           source_row_count?: number
           status?: string
           warehouse_id: string
@@ -8227,6 +9048,7 @@ export type Database = {
           snapshot_report_type?: string
           snapshot_row_count?: number
           snapshot_source_hash?: string
+          source_as_of_date?: string | null
           source_row_count?: number
           status?: string
           warehouse_id?: string
@@ -8299,6 +9121,7 @@ export type Database = {
       }
       onyx_inventory_reconciliation_items: {
         Row: {
+          applied_batch_manifest: Json | null
           applied_delta: number | null
           applied_last_movement_at: string | null
           applied_movement_created_at: string | null
@@ -8307,6 +9130,7 @@ export type Database = {
           applied_quantity_reserved: number | null
           applied_updated_at: string | null
           baseline_balance_exists: boolean
+          baseline_batch_manifest: Json | null
           baseline_last_movement_at: string | null
           baseline_latest_movement_at: string | null
           baseline_movement_count: number
@@ -8322,11 +9146,13 @@ export type Database = {
           rollback_movement_id: string | null
           rolled_back_at: string | null
           snapshot_row_id: string
+          source_as_of_date: string | null
           source_quantity: number
           source_row_hash: string
         }
         ComputedFields: never
         Insert: {
+          applied_batch_manifest?: Json | null
           applied_delta?: number | null
           applied_last_movement_at?: string | null
           applied_movement_created_at?: string | null
@@ -8335,6 +9161,7 @@ export type Database = {
           applied_quantity_reserved?: number | null
           applied_updated_at?: string | null
           baseline_balance_exists: boolean
+          baseline_batch_manifest?: Json | null
           baseline_last_movement_at?: string | null
           baseline_latest_movement_at?: string | null
           baseline_movement_count: number
@@ -8350,10 +9177,12 @@ export type Database = {
           rollback_movement_id?: string | null
           rolled_back_at?: string | null
           snapshot_row_id: string
+          source_as_of_date?: string | null
           source_quantity: number
           source_row_hash: string
         }
         Update: {
+          applied_batch_manifest?: Json | null
           applied_delta?: number | null
           applied_last_movement_at?: string | null
           applied_movement_created_at?: string | null
@@ -8362,6 +9191,7 @@ export type Database = {
           applied_quantity_reserved?: number | null
           applied_updated_at?: string | null
           baseline_balance_exists?: boolean
+          baseline_batch_manifest?: Json | null
           baseline_last_movement_at?: string | null
           baseline_latest_movement_at?: string | null
           baseline_movement_count?: number
@@ -8377,6 +9207,7 @@ export type Database = {
           rollback_movement_id?: string | null
           rolled_back_at?: string | null
           snapshot_row_id?: string
+          source_as_of_date?: string | null
           source_quantity?: number
           source_row_hash?: string
         }
@@ -9551,6 +10382,87 @@ export type Database = {
           {
             foreignKeyName: "organization_owner_bindings_owner_profile_id_fkey"
             columns: ["owner_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      organization_staff_invitations: {
+        Row: {
+          accepted_at: string | null
+          accepted_by_profile_id: string | null
+          created_at: string
+          expires_at: string
+          id: string
+          invited_by_profile_id: string
+          invited_email: string
+          invited_role: string
+          organization_id: string
+          profile_id: string | null
+          revoked_at: string | null
+          status: string
+          token_hash: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string | null
+          accepted_by_profile_id?: string | null
+          created_at?: string
+          expires_at: string
+          id?: string
+          invited_by_profile_id: string
+          invited_email: string
+          invited_role: string
+          organization_id: string
+          profile_id?: string | null
+          revoked_at?: string | null
+          status?: string
+          token_hash: string
+          updated_at?: string
+        }
+        Update: {
+          accepted_at?: string | null
+          accepted_by_profile_id?: string | null
+          created_at?: string
+          expires_at?: string
+          id?: string
+          invited_by_profile_id?: string
+          invited_email?: string
+          invited_role?: string
+          organization_id?: string
+          profile_id?: string | null
+          revoked_at?: string | null
+          status?: string
+          token_hash?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "organization_staff_invitations_accepted_by_profile_id_fkey"
+            columns: ["accepted_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "organization_staff_invitations_invited_by_profile_id_fkey"
+            columns: ["invited_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "organization_staff_invitations_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "organization_staff_invitations_profile_id_fkey"
+            columns: ["profile_id"]
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
@@ -13850,6 +14762,10 @@ export type Database = {
         Args: { p_handover_id: string; p_idempotency_key: string }
         Returns: Json
       }
+      accept_organization_staff_invitation: {
+        Args: { p_token: string }
+        Returns: Json
+      }
       activate_ai_prompt_version: {
         Args: { p_command_id: string; p_reason: string; p_version_id: string }
         Returns: Json
@@ -13898,6 +14814,10 @@ export type Database = {
         Args: { p_command_id: string; p_idempotency_key: string }
         Returns: Json
       }
+      apply_onyx_inventory_reconciliation_unwrapped: {
+        Args: { p_command_id: string; p_idempotency_key: string }
+        Returns: Json
+      }
       apply_onyx_product_unit_snapshot: {
         Args: { p_snapshot_id: string }
         Returns: Json
@@ -13929,6 +14849,26 @@ export type Database = {
       archive_admin_catalog_product: {
         Args: { p_product_id: string }
         Returns: Json
+      }
+      assert_customer_account_profile_actor: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      assert_customer_app_only_customer_journal_source: {
+        Args: {
+          p_organization_id: string
+          p_source_reference: string
+          p_source_type: string
+        }
+        Returns: boolean
+      }
+      assert_customer_app_only_financial_write: {
+        Args: { p_customer_id: string; p_organization_id: string }
+        Returns: undefined
+      }
+      assert_customer_asset_replacement_request_keys_unique: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
       }
       assert_inventory_transfer_scope_v2: {
         Args: {
@@ -14521,6 +15461,10 @@ export type Database = {
         }
         Returns: string
       }
+      create_organization_staff_invitation: {
+        Args: { p_email: string; p_expires_hours?: number; p_role: string }
+        Returns: Json
+      }
       create_purchase_order: {
         Args: {
           p_idempotency_key: string
@@ -14613,6 +15557,14 @@ export type Database = {
         Args: { p_token: string }
         Returns: string
       }
+      customer_app_only_invoice_read_allowed: {
+        Args: { p_customer_id: string; p_organization_id: string }
+        Returns: boolean
+      }
+      customer_app_only_receipt_read_allowed: {
+        Args: { p_customer_id: string; p_organization_id: string }
+        Returns: boolean
+      }
       customer_company_invitation_sha256: {
         Args: { p_token: string }
         Returns: string
@@ -14677,6 +15629,10 @@ export type Database = {
         Returns: string
       }
       ensure_profile: { Args: { _full_name?: string }; Returns: Json }
+      ensure_supplier_import_profile: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       evaluate_authorization_profile_decision_v2: {
         Args: {
           p_capability_key: string
@@ -14860,6 +15816,10 @@ export type Database = {
         }
         Returns: Json
       }
+      fetch_product_gross_margin_by_invoice_source: {
+        Args: { p_as_of?: string; p_from: string; p_to: string }
+        Returns: Json
+      }
       fetch_product_performance_growth_aggregate: {
         Args: { p_as_of?: string; p_period_days?: number }
         Returns: Json
@@ -14898,6 +15858,16 @@ export type Database = {
           p_limit?: number
           p_offset?: number
           p_purchase_order_id?: string
+        }
+        Returns: Json
+      }
+      fetch_purchase_supplier_invoice_workspace_filtered: {
+        Args: {
+          p_limit: number
+          p_match_status: string
+          p_offset: number
+          p_purchase_order_id: string
+          p_search: string
         }
         Returns: Json
       }
@@ -15264,6 +16234,10 @@ export type Database = {
         Args: { p_product_id: string }
         Returns: Json
       }
+      get_admin_storefront_product_details_v2_legacy: {
+        Args: { p_product_id: string }
+        Returns: Json
+      }
       get_admin_storefront_publication_status: {
         Args: Record<PropertyKey, never>
         Returns: Json
@@ -15281,7 +16255,28 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      get_customer_account_statement_app_only_internal: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       get_customer_cart: { Args: Record<PropertyKey, never>; Returns: Json }
+      get_customer_financial_source_change_history: {
+        Args: { p_customer_id: string; p_limit?: number }
+        Returns: Json
+      }
+      get_customer_financial_source_change_history_page: {
+        Args: {
+          p_before_request_id?: string
+          p_before_requested_at?: string
+          p_customer_id: string
+          p_limit?: number
+        }
+        Returns: Json
+      }
+      get_customer_financial_source_for_staff: {
+        Args: { p_customer_id: string }
+        Returns: Json
+      }
       get_customer_interaction_history: {
         Args: { p_customer_id: string; p_limit?: number }
         Returns: Json
@@ -15347,6 +16342,21 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      get_erp_sync_scope_status: {
+        Args: {
+          p_branch_external_id: string
+          p_company_external_id: string
+          p_currency_code: string
+          p_limit: number
+          p_object_type: string
+          p_offset: number
+          p_organization_id: string
+          p_provider: string
+          p_scope_key: string
+          p_warehouse_external_id: string
+        }
+        Returns: Json
+      }
       get_finance_document_print_options:
         | { Args: { p_limit?: number }; Returns: Json }
         | { Args: { p_limit: number; p_offset: number }; Returns: Json }
@@ -15367,6 +16377,18 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      get_my_customer_financial_source: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      get_my_customer_payment_receipt_print_data: {
+        Args: { p_receipt_id: string }
+        Returns: Json
+      }
+      get_my_customer_payment_receipt_print_options: {
+        Args: { p_limit?: number; p_offset?: number }
+        Returns: Json
+      }
       get_my_customer_service_cases: {
         Args: { p_limit?: number }
         Returns: Json
@@ -15384,6 +16406,14 @@ export type Database = {
       }
       get_my_customer_service_portal_context: {
         Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      get_onyx_inventory_batch_manifest: {
+        Args: {
+          p_organization_id: string
+          p_product_id: string
+          p_warehouse_id: string
+        }
         Returns: Json
       }
       get_onyx_live_sync_attempt_evidence: {
@@ -15543,6 +16573,10 @@ export type Database = {
         Args: { p_value: string }
         Returns: boolean
       }
+      list_admin_runtime_error_events: {
+        Args: { p_error_name?: string; p_limit?: number; p_offset?: number }
+        Returns: Json
+      }
       list_ai_gateway_audit: {
         Args: { p_limit?: number; p_offset?: number; p_result_status?: string }
         Returns: Json
@@ -15614,6 +16648,36 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      list_erp_sync_page_receipts: {
+        Args: {
+          p_branch_external_id: string
+          p_company_external_id: string
+          p_currency_code: string
+          p_limit?: number
+          p_object_type: string
+          p_offset?: number
+          p_organization_id: string
+          p_provider: string
+          p_scope_key: string
+          p_warehouse_external_id: string
+        }
+        Returns: Json
+      }
+      list_erp_sync_staged_records: {
+        Args: {
+          p_branch_external_id: string
+          p_company_external_id: string
+          p_currency_code: string
+          p_limit?: number
+          p_object_type: string
+          p_offset?: number
+          p_organization_id: string
+          p_provider: string
+          p_scope_key: string
+          p_warehouse_external_id: string
+        }
+        Returns: Json
+      }
       list_inventory_batch_products: {
         Args: { p_warehouse_id: string }
         Returns: Json
@@ -15666,6 +16730,14 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Json
       }
+      list_orders_with_expired_fefo_reservations: {
+        Args: { p_limit?: number; p_offset?: number }
+        Returns: Json
+      }
+      list_orders_with_incomplete_inventory_reservations: {
+        Args: { p_limit?: number; p_offset?: number }
+        Returns: Json
+      }
       list_organization_sessions: {
         Args: {
           p_after_activity_at?: string
@@ -15673,6 +16745,10 @@ export type Database = {
           p_after_session_id?: string
           p_limit?: number
         }
+        Returns: Json
+      }
+      list_organization_staff_invitations: {
+        Args: Record<PropertyKey, never>
         Returns: Json
       }
       list_organization_user_roles: {
@@ -15690,6 +16766,19 @@ export type Database = {
       list_storefront_saved_products: {
         Args: Record<PropertyKey, never>
         Returns: string[]
+      }
+      load_erp_sync_checkpoint: {
+        Args: {
+          p_branch_external_id: string
+          p_company_external_id: string
+          p_currency_code: string
+          p_object_type: string
+          p_organization_id: string
+          p_provider: string
+          p_scope_key: string
+          p_warehouse_external_id: string
+        }
+        Returns: Json
       }
       manage_customer_interaction_follow_up: {
         Args: {
@@ -15751,9 +16840,36 @@ export type Database = {
         Args: { p_value: string }
         Returns: string
       }
+      normalize_supplier_invoice_search: {
+        Args: { p_value: string }
+        Returns: string
+      }
       operational_tasks_can_manage: {
         Args: Record<PropertyKey, never>
         Returns: boolean
+      }
+      persist_erp_sync_page_atomically: {
+        Args: {
+          p_branch_external_id: string
+          p_company_external_id: string
+          p_completed: boolean
+          p_completed_watermark: string
+          p_currency_code: string
+          p_expected_version: number
+          p_external_request_id: string
+          p_http_status: number
+          p_next_cursor_ciphertext: string
+          p_object_type: string
+          p_organization_id: string
+          p_page_fingerprint: string
+          p_pending_watermark: string
+          p_provider: string
+          p_records: Json
+          p_response_sha256: string
+          p_scope_key: string
+          p_warehouse_external_id: string
+        }
+        Returns: Json
       }
       place_order: {
         Args: {
@@ -15873,6 +16989,14 @@ export type Database = {
         Args: { p_return_id: string }
         Returns: Json
       }
+      reallocate_expired_order_reservations: {
+        Args: {
+          p_idempotency_key: string
+          p_order_id: string
+          p_reason: string
+        }
+        Returns: Json
+      }
       receive_customer_return: {
         Args: {
           p_idempotency_key: string
@@ -15892,6 +17016,14 @@ export type Database = {
         }
         Returns: Json
       }
+      reconcile_incomplete_order_reservations: {
+        Args: {
+          p_idempotency_key: string
+          p_order_id: string
+          p_reason: string
+        }
+        Returns: Json
+      }
       reconcile_purchase_supplier_payment: {
         Args: {
           p_action: string
@@ -15902,6 +17034,15 @@ export type Database = {
           p_observed_amount: number
           p_payment_id: string
           p_reason: string
+        }
+        Returns: Json
+      }
+      record_admin_runtime_error_event: {
+        Args: {
+          p_boundary?: string
+          p_error_name: string
+          p_event_key: string
+          p_http_status?: number
         }
         Returns: Json
       }
@@ -15965,6 +17106,35 @@ export type Database = {
         }
         Returns: Json
       }
+      record_customer_financial_source_reconciliation_evidence: {
+        Args: {
+          p_balances_by_currency: Json
+          p_currency_codes: string[]
+          p_evidence_sha256: string
+          p_reconciliation_result: string
+          p_record_counts: Json
+          p_request_id: string
+          p_source_as_of: string
+          p_source_reference?: string
+        }
+        Returns: Json
+      }
+      record_customer_financial_source_sync: {
+        Args: {
+          p_branch_external_ref: string
+          p_company_external_ref: string
+          p_currency_codes: string[]
+          p_customer_id: string
+          p_evidence_sha256: string
+          p_external_account_ref: string
+          p_organization_id: string
+          p_record_count: number
+          p_source_as_of: string
+          p_source_mode: string
+          p_source_reference?: string
+        }
+        Returns: Json
+      }
       record_customer_interaction: {
         Args: {
           p_customer_id: string
@@ -15997,6 +17167,43 @@ export type Database = {
           p_reference?: string
         }
         Returns: Json
+      }
+      record_customer_payment_allocation_app_only_internal: {
+        Args: {
+          p_allocations: Json
+          p_idempotency_key: string
+          p_notes?: string
+          p_payment_method: string
+          p_reference?: string
+        }
+        Returns: Json
+      }
+      record_customer_payment_app_only_internal: {
+        Args: {
+          p_amount: number
+          p_idempotency_key: string
+          p_invoice_id: string
+          p_notes?: string
+          p_payment_method: string
+          p_reference?: string
+        }
+        Returns: string
+      }
+      record_erp_sync_failure: {
+        Args: {
+          p_branch_external_id: string
+          p_company_external_id: string
+          p_currency_code: string
+          p_error_code: string
+          p_http_status: number
+          p_object_type: string
+          p_organization_id: string
+          p_provider: string
+          p_retryable: boolean
+          p_scope_key: string
+          p_warehouse_external_id: string
+        }
+        Returns: string
       }
       record_finance_bank_statement_line: {
         Args: {
@@ -16159,6 +17366,10 @@ export type Database = {
         }
         Returns: Json
       }
+      refresh_customer_financial_source_statement_scopes: {
+        Args: { p_customer_id: string; p_organization_id: string }
+        Returns: undefined
+      }
       refresh_operational_tasks: {
         Args: Record<PropertyKey, never>
         Returns: Json
@@ -16215,6 +17426,14 @@ export type Database = {
         }
         Returns: Json
       }
+      release_excess_order_reservations: {
+        Args: {
+          p_idempotency_key: string
+          p_order_id: string
+          p_reason: string
+        }
+        Returns: Json
+      }
       remove_customer_shopping_list_share: {
         Args: { p_list_id: string; p_member_profile_id: string }
         Returns: boolean
@@ -16227,6 +17446,33 @@ export type Database = {
         Args: { p_image_urls: string[]; p_product_id: string }
         Returns: Json
       }
+      replace_customer_asset: {
+        Args: {
+          p_asset_name: string
+          p_coverage_end_date?: string
+          p_coverage_reference?: string
+          p_coverage_start_date?: string
+          p_manufacturer?: string
+          p_metadata?: Json
+          p_model?: string
+          p_notes?: string
+          p_old_asset_id: string
+          p_product_id?: string
+          p_purchase_date?: string
+          p_purchase_evidence_note?: string
+          p_reason: string
+          p_request_key: string
+          p_serial_number?: string
+          p_source_invoice_id?: string
+          p_source_order_id?: string
+          p_warranty_end_date?: string
+          p_warranty_evidence_note?: string
+          p_warranty_provider?: string
+          p_warranty_reference?: string
+          p_warranty_start_date?: string
+        }
+        Returns: Json
+      }
       request_async_export_job: {
         Args: {
           p_export_type: string
@@ -16237,6 +17483,19 @@ export type Database = {
       }
       request_customer_device_change: {
         Args: { p_idempotency_key: string; p_reason: string }
+        Returns: Json
+      }
+      request_customer_financial_source_change: {
+        Args: {
+          p_customer_id: string
+          p_expected_binding_revision: number
+          p_idempotency_key: string
+          p_reason: string
+          p_target_branch_external_ref: string
+          p_target_company_external_ref: string
+          p_target_external_account_ref: string
+          p_target_source_mode: string
+        }
         Returns: Json
       }
       request_customer_return: {
@@ -16266,6 +17525,14 @@ export type Database = {
       reserve_order_inventory: {
         Args: { p_order_id: string }
         Returns: undefined
+      }
+      reset_erp_sync_expired_cursor: {
+        Args: {
+          p_expected_version: number
+          p_organization_id: string
+          p_scope_key: string
+        }
+        Returns: Json
       }
       resolve_active_promotion_price: {
         Args: {
@@ -16356,6 +17623,10 @@ export type Database = {
         }
         Returns: Json
       }
+      review_customer_financial_source_change: {
+        Args: { p_decision: string; p_reason: string; p_request_id: string }
+        Returns: Json
+      }
       review_customer_return_request: {
         Args: {
           p_decision: string
@@ -16413,6 +17684,10 @@ export type Database = {
         Args: { p_session_id: string }
         Returns: Json
       }
+      revoke_organization_staff_invitation: {
+        Args: { p_invitation_id: string }
+        Returns: boolean
+      }
       revoke_other_auth_sessions: {
         Args: Record<PropertyKey, never>
         Returns: Json
@@ -16422,6 +17697,14 @@ export type Database = {
         Returns: Json
       }
       rollback_onyx_inventory_reconciliation: {
+        Args: {
+          p_command_id: string
+          p_idempotency_key: string
+          p_reason: string
+        }
+        Returns: Json
+      }
+      rollback_onyx_inventory_reconciliation_unwrapped: {
         Args: {
           p_command_id: string
           p_idempotency_key: string
@@ -16454,6 +17737,23 @@ export type Database = {
         Returns: Json
       }
       save_admin_storefront_product_details: {
+        Args: {
+          p_brand_name?: string
+          p_brand_name_en?: string
+          p_carton_unit_name?: string
+          p_country_of_origin_code?: string
+          p_origin_verified?: boolean
+          p_package_size_unit?: string
+          p_package_size_value?: number
+          p_packaging_verified?: boolean
+          p_product_id: string
+          p_relations?: Json
+          p_specifications?: Json
+          p_specifications_verified?: boolean
+        }
+        Returns: Json
+      }
+      save_admin_storefront_product_details_v2_legacy: {
         Args: {
           p_brand_name?: string
           p_brand_name_en?: string
@@ -16701,6 +18001,22 @@ export type Database = {
       simulate_commerce_policy: {
         Args: { p_input: Json; p_simulation_type: string }
         Returns: Json
+      }
+      staff_customer_app_only_customer_journal_read_allowed: {
+        Args: {
+          p_organization_id: string
+          p_source_reference: string
+          p_source_type: string
+        }
+        Returns: boolean
+      }
+      staff_customer_app_only_financial_rows_read_allowed: {
+        Args: { p_customer_id: string; p_organization_id: string }
+        Returns: boolean
+      }
+      staff_customer_app_only_journal_line_read_allowed: {
+        Args: { p_journal_entry_id: string; p_organization_id: string }
+        Returns: boolean
       }
       start_operational_shift: {
         Args: {
