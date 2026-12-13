@@ -1668,6 +1668,104 @@ export type Database = {
           },
         ]
       }
+      authorization_profile_scopes: {
+        Row: {
+          created_at: string
+          created_by: string
+          customer_id: string | null
+          expires_at: string | null
+          id: string
+          is_active: boolean
+          organization_id: string
+          profile_id: string
+          reason: string
+          revision: number
+          scope_kind: string
+          updated_at: string
+          updated_by: string
+          valid_from: string
+          warehouse_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          customer_id?: string | null
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean
+          organization_id: string
+          profile_id: string
+          reason: string
+          revision?: number
+          scope_kind: string
+          updated_at?: string
+          updated_by: string
+          valid_from?: string
+          warehouse_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          customer_id?: string | null
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean
+          organization_id?: string
+          profile_id?: string
+          reason?: string
+          revision?: number
+          scope_kind?: string
+          updated_at?: string
+          updated_by?: string
+          valid_from?: string
+          warehouse_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "authorization_profile_scopes_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "authorization_profile_scopes_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "authorization_profile_scopes_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "authorization_profile_scopes_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "authorization_profile_scopes_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "authorization_profile_scopes_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       authorization_role_capabilities: {
         Row: {
           capability_key: string
@@ -6230,6 +6328,159 @@ export type Database = {
           },
           {
             foreignKeyName: "inventory_movements_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inventory_opening_balance_approval_lines: {
+        Row: {
+          approval_id: string
+          id: string
+          item_code_snapshot: string
+          opening_movement_created_at: string
+          opening_movement_id: string
+          opening_movement_reason: string
+          opening_quantity: number
+          organization_id: string
+          product_id: string
+          product_name_snapshot: string
+          quantity_available_at_approval: number
+          quantity_on_hand_at_approval: number
+          quantity_reserved_at_approval: number
+          unit_snapshot: string | null
+          warehouse_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          approval_id: string
+          id?: string
+          item_code_snapshot: string
+          opening_movement_created_at: string
+          opening_movement_id: string
+          opening_movement_reason: string
+          opening_quantity: number
+          organization_id: string
+          product_id: string
+          product_name_snapshot: string
+          quantity_available_at_approval: number
+          quantity_on_hand_at_approval: number
+          quantity_reserved_at_approval: number
+          unit_snapshot?: string | null
+          warehouse_id: string
+        }
+        Update: {
+          approval_id?: string
+          id?: string
+          item_code_snapshot?: string
+          opening_movement_created_at?: string
+          opening_movement_id?: string
+          opening_movement_reason?: string
+          opening_quantity?: number
+          organization_id?: string
+          product_id?: string
+          product_name_snapshot?: string
+          quantity_available_at_approval?: number
+          quantity_on_hand_at_approval?: number
+          quantity_reserved_at_approval?: number
+          unit_snapshot?: string | null
+          warehouse_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_opening_balance_approval_lin_opening_movement_id_fkey"
+            columns: ["opening_movement_id"]
+            isOneToOne: true
+            referencedRelation: "inventory_movements"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_opening_balance_approval_lines_approval_id_fkey"
+            columns: ["approval_id"]
+            isOneToOne: false
+            referencedRelation: "inventory_opening_balance_approvals"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_opening_balance_approval_lines_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_opening_balance_approval_lines_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_opening_balance_approval_lines_warehouse_id_fkey"
+            columns: ["warehouse_id"]
+            isOneToOne: false
+            referencedRelation: "warehouses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inventory_opening_balance_approvals: {
+        Row: {
+          approved_at: string
+          approved_by: string
+          id: string
+          organization_id: string
+          product_count: number
+          source_batch_id: string
+          source_marker: string
+          status: string
+          total_opening_quantity: number
+          warehouse_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          approved_at?: string
+          approved_by: string
+          id?: string
+          organization_id: string
+          product_count: number
+          source_batch_id: string
+          source_marker: string
+          status: string
+          total_opening_quantity: number
+          warehouse_id: string
+        }
+        Update: {
+          approved_at?: string
+          approved_by?: string
+          id?: string
+          organization_id?: string
+          product_count?: number
+          source_batch_id?: string
+          source_marker?: string
+          status?: string
+          total_opening_quantity?: number
+          warehouse_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_opening_balance_approvals_approved_by_fkey"
+            columns: ["approved_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_opening_balance_approvals_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "inventory_opening_balance_approvals_warehouse_id_fkey"
             columns: ["warehouse_id"]
             isOneToOne: false
             referencedRelation: "warehouses"
@@ -12083,6 +12334,10 @@ export type Database = {
         Args: { p_command_id: string; p_reason: string; p_version_id: string }
         Returns: Json
       }
+      approve_opening_inventory_baseline: {
+        Args: { p_warehouse_id: string }
+        Returns: Json
+      }
       approve_pricing_rule: {
         Args: { p_approval_note: string; p_rule_id: string }
         Returns: Json
@@ -12094,6 +12349,13 @@ export type Database = {
       archive_admin_catalog_product: {
         Args: { p_product_id: string }
         Returns: Json
+      }
+      assert_inventory_transfer_scope_v2: {
+        Args: {
+          p_destination_warehouse_id: string
+          p_source_warehouse_id: string
+        }
+        Returns: undefined
       }
       assert_product_order_quantity: {
         Args: {
@@ -12697,14 +12959,22 @@ export type Database = {
         }
         Returns: Json
       }
-      current_actor_has_capability: {
-        Args: { p_capability_key: string }
-        Returns: boolean
-      }
+      current_actor_has_capability:
+        | { Args: { p_capability_key: string }; Returns: boolean }
+        | {
+            Args: { p_capability_key: string; p_resource_id: string }
+            Returns: boolean
+          }
       current_auth_session_id: {
         Args: Record<PropertyKey, never>
         Returns: string
       }
+      current_authorization_decision:
+        | { Args: { p_capability_key: string }; Returns: Json }
+        | {
+            Args: { p_capability_key: string; p_resource_id: string }
+            Returns: Json
+          }
       current_customer_asset_can_manage: {
         Args: Record<PropertyKey, never>
         Returns: boolean
@@ -12776,6 +13046,14 @@ export type Database = {
         Returns: Json
       }
       ensure_profile: { Args: { _full_name?: string }; Returns: Json }
+      evaluate_authorization_profile_decision_v2: {
+        Args: {
+          p_capability_key: string
+          p_resource_id?: string
+          p_target_profile_id: string
+        }
+        Returns: Json
+      }
       fail_async_export_job: {
         Args: { p_error_code: string; p_job_id: string; p_worker: string }
         Returns: Json
@@ -12983,6 +13261,28 @@ export type Database = {
           p_to?: string
         }
         Returns: Json
+      }
+      fetch_staff_catalog_products: {
+        Args: { p_product_id?: string }
+        Returns: {
+          barcode: string
+          category_id: string
+          created_at: string
+          description: string
+          id: string
+          image_url: string
+          is_featured: boolean
+          item_code: string
+          min_order_quantity: number
+          min_stock: number
+          name: string
+          name_en: string
+          order_quantity_multiple: number
+          sku: string
+          sort_order: number
+          status: string
+          unit: string
+        }[]
       }
       fetch_staff_finance_data: {
         Args: Record<PropertyKey, never>
@@ -13209,6 +13509,16 @@ export type Database = {
           unit: string
         }[]
       }
+      get_admin_products_page: {
+        Args: {
+          p_active_only?: boolean
+          p_category_id?: string
+          p_page?: number
+          p_page_size?: number
+          p_search?: string
+        }
+        Returns: Json
+      }
       get_admin_promotions: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -13248,6 +13558,10 @@ export type Database = {
           title: string
           updated_at: string
         }[]
+      }
+      get_admin_storefront_publication_status: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
       }
       get_ai_gateway_budget: { Args: Record<PropertyKey, never>; Returns: Json }
       get_ai_gateway_runtime_config: {
@@ -13381,6 +13695,10 @@ export type Database = {
       }
       get_onyx_snapshot_source_evidence: {
         Args: { p_snapshot_id: string }
+        Returns: Json
+      }
+      get_opening_inventory_baseline_preview: {
+        Args: { p_warehouse_id: string }
         Returns: Json
       }
       get_product_unit_conversions: {
@@ -13525,6 +13843,22 @@ export type Database = {
           p_prompt_key?: string
           p_status?: string
         }
+        Returns: Json
+      }
+      list_authorization_capability_registry: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      list_authorization_profile_denials: {
+        Args: { p_target_profile_id: string }
+        Returns: Json
+      }
+      list_authorization_profile_scopes: {
+        Args: { p_target_profile_id: string }
+        Returns: Json
+      }
+      list_authorization_scope_resources: {
+        Args: Record<PropertyKey, never>
         Returns: Json
       }
       list_customer_activation_invitations: {
@@ -14100,6 +14434,10 @@ export type Database = {
         Args: { p_category_id: string; p_name: string }
         Returns: Json
       }
+      reorder_staff_product_gallery_images: {
+        Args: { p_image_urls: string[]; p_product_id: string }
+        Returns: Json
+      }
       request_async_export_job: {
         Args: {
           p_export_type: string
@@ -14388,6 +14726,28 @@ export type Database = {
         }
         Returns: Json
       }
+      set_authorization_profile_denial: {
+        Args: {
+          p_capability_key: string
+          p_expires_at: string
+          p_is_active: boolean
+          p_reason: string
+          p_target_profile_id: string
+        }
+        Returns: Json
+      }
+      set_authorization_profile_scope: {
+        Args: {
+          p_expected_revision: number
+          p_expires_at: string
+          p_is_active: boolean
+          p_reason: string
+          p_scope_id: string
+          p_scope_kind: string
+          p_target_profile_id: string
+        }
+        Returns: Json
+      }
       set_customer_service_sla_policy: {
         Args: {
           p_first_response_minutes: number
@@ -14409,11 +14769,27 @@ export type Database = {
         Args: { p_profile_id: string; p_roles: string[] }
         Returns: Json
       }
+      set_organization_user_roles_v2: {
+        Args: {
+          p_expected_roles: string[]
+          p_profile_id: string
+          p_roles: string[]
+        }
+        Returns: Json
+      }
       set_promotion_active: {
         Args: { p_is_active: boolean; p_promotion_id: string }
         Returns: string
       }
       set_staff_product_image: {
+        Args: {
+          p_expected_image_url: string
+          p_image_url: string
+          p_product_id: string
+        }
+        Returns: Json
+      }
+      set_staff_product_primary_from_gallery: {
         Args: {
           p_expected_image_url: string
           p_image_url: string
