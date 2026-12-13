@@ -61,7 +61,7 @@ function exportError(code: string): Error & { exportCode: string } {
 }
 
 async function loadPaged<T>(
-  pageFactory: (from: number, to: number) => Promise<{ data: T[] | null; error: { message: string } | null }>,
+  pageFactory: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>,
   maxRows: number,
   overflowCode: string,
 ): Promise<T[]> {
