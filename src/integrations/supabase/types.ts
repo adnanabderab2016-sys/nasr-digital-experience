@@ -504,9 +504,11 @@ export type Database = {
           organization_id: string
           original_journal_entry_id: string
           payload_fingerprint: string
+          posted_at: string | null
+          posted_by_profile_id: string | null
           reason: string
           reversal_journal_entry_id: string
-          reversed_at: string
+          reversed_at: string | null
           source_amount: number
           source_currency: string
         }
@@ -520,9 +522,11 @@ export type Database = {
           organization_id: string
           original_journal_entry_id: string
           payload_fingerprint: string
+          posted_at?: string | null
+          posted_by_profile_id?: string | null
           reason: string
           reversal_journal_entry_id: string
-          reversed_at?: string
+          reversed_at?: string | null
           source_amount: number
           source_currency: string
         }
@@ -535,9 +539,11 @@ export type Database = {
           organization_id?: string
           original_journal_entry_id?: string
           payload_fingerprint?: string
+          posted_at?: string | null
+          posted_by_profile_id?: string | null
           reason?: string
           reversal_journal_entry_id?: string
-          reversed_at?: string
+          reversed_at?: string | null
           source_amount?: number
           source_currency?: string
         }
@@ -545,6 +551,13 @@ export type Database = {
           {
             foreignKeyName: "accounting_return_credit_memo_revers_created_by_profile_id_fkey"
             columns: ["created_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "accounting_return_credit_memo_reversa_posted_by_profile_id_fkey"
+            columns: ["posted_by_profile_id"]
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
@@ -5234,6 +5247,392 @@ export type Database = {
           },
         ]
       }
+      customer_shopping_list_items: {
+        Row: {
+          base_units_per_unit: number
+          created_at: string
+          customer_id: string
+          id: string
+          list_id: string
+          organization_id: string
+          product_id: string
+          quantity: number
+          unit_name: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          base_units_per_unit: number
+          created_at?: string
+          customer_id: string
+          id?: string
+          list_id: string
+          organization_id: string
+          product_id: string
+          quantity: number
+          unit_name: string
+          updated_at?: string
+        }
+        Update: {
+          base_units_per_unit?: number
+          created_at?: string
+          customer_id?: string
+          id?: string
+          list_id?: string
+          organization_id?: string
+          product_id?: string
+          quantity?: number
+          unit_name?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_shopping_list_items_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_shopping_list_items_list_id_organization_id_custo_fkey"
+            columns: ["list_id", "organization_id", "customer_id"]
+            isOneToOne: false
+            referencedRelation: "customer_shopping_lists"
+            referencedColumns: ["id", "organization_id", "customer_id"]
+          },
+          {
+            foreignKeyName: "customer_shopping_list_items_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_shopping_list_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_shopping_list_run_items: {
+        Row: {
+          base_unit_snapshot: string
+          base_units_per_unit: number
+          created_at: string
+          customer_id: string
+          id: string
+          item_code_snapshot: string
+          organization_id: string
+          product_id: string
+          product_name_snapshot: string
+          quantity: number
+          run_id: string
+          unit_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          base_unit_snapshot: string
+          base_units_per_unit: number
+          created_at?: string
+          customer_id: string
+          id?: string
+          item_code_snapshot: string
+          organization_id: string
+          product_id: string
+          product_name_snapshot: string
+          quantity: number
+          run_id: string
+          unit_name: string
+        }
+        Update: {
+          base_unit_snapshot?: string
+          base_units_per_unit?: number
+          created_at?: string
+          customer_id?: string
+          id?: string
+          item_code_snapshot?: string
+          organization_id?: string
+          product_id?: string
+          product_name_snapshot?: string
+          quantity?: number
+          run_id?: string
+          unit_name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_shopping_list_run_items_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_shopping_list_run_items_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_shopping_list_run_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_shopping_list_run_items_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "customer_shopping_list_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_shopping_list_runs: {
+        Row: {
+          cart_loaded_at: string | null
+          created_at: string
+          created_by_profile_id: string
+          customer_id: string
+          due_on: string | null
+          id: string
+          list_id: string
+          organization_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          cart_loaded_at?: string | null
+          created_at?: string
+          created_by_profile_id: string
+          customer_id: string
+          due_on?: string | null
+          id?: string
+          list_id: string
+          organization_id: string
+          status?: string
+        }
+        Update: {
+          cart_loaded_at?: string | null
+          created_at?: string
+          created_by_profile_id?: string
+          customer_id?: string
+          due_on?: string | null
+          id?: string
+          list_id?: string
+          organization_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_shopping_list_runs_created_by_profile_id_fkey"
+            columns: ["created_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_shopping_list_runs_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_shopping_list_runs_list_id_organization_id_custom_fkey"
+            columns: ["list_id", "organization_id", "customer_id"]
+            isOneToOne: false
+            referencedRelation: "customer_shopping_lists"
+            referencedColumns: ["id", "organization_id", "customer_id"]
+          },
+          {
+            foreignKeyName: "customer_shopping_list_runs_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_shopping_list_scheduler_state: {
+        Row: {
+          last_customer_id: string | null
+          last_organization_id: string | null
+          singleton_id: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          last_customer_id?: string | null
+          last_organization_id?: string | null
+          singleton_id?: boolean
+          updated_at?: string
+        }
+        Update: {
+          last_customer_id?: string | null
+          last_organization_id?: string | null
+          singleton_id?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      customer_shopping_list_shares: {
+        Row: {
+          access_level: string
+          created_at: string
+          customer_id: string
+          id: string
+          list_id: string
+          member_profile_id: string
+          organization_id: string
+          shared_by_profile_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          access_level: string
+          created_at?: string
+          customer_id: string
+          id?: string
+          list_id: string
+          member_profile_id: string
+          organization_id: string
+          shared_by_profile_id: string
+          updated_at?: string
+        }
+        Update: {
+          access_level?: string
+          created_at?: string
+          customer_id?: string
+          id?: string
+          list_id?: string
+          member_profile_id?: string
+          organization_id?: string
+          shared_by_profile_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_shopping_list_shares_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_shopping_list_shares_list_id_organization_id_cust_fkey"
+            columns: ["list_id", "organization_id", "customer_id"]
+            isOneToOne: false
+            referencedRelation: "customer_shopping_lists"
+            referencedColumns: ["id", "organization_id", "customer_id"]
+          },
+          {
+            foreignKeyName: "customer_shopping_list_shares_member_profile_id_fkey"
+            columns: ["member_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_shopping_list_shares_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_shopping_list_shares_shared_by_profile_id_fkey"
+            columns: ["shared_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      customer_shopping_lists: {
+        Row: {
+          category: string
+          created_at: string
+          created_by_profile_id: string
+          customer_id: string
+          id: string
+          is_draft: boolean
+          name: string
+          next_run_on: string | null
+          organization_id: string
+          owner_profile_id: string
+          recurrence: string
+          status: string
+          timezone: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string
+          created_at?: string
+          created_by_profile_id: string
+          customer_id: string
+          id?: string
+          is_draft?: boolean
+          name: string
+          next_run_on?: string | null
+          organization_id: string
+          owner_profile_id: string
+          recurrence?: string
+          status?: string
+          timezone?: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          created_by_profile_id?: string
+          customer_id?: string
+          id?: string
+          is_draft?: boolean
+          name?: string
+          next_run_on?: string | null
+          organization_id?: string
+          owner_profile_id?: string
+          recurrence?: string
+          status?: string
+          timezone?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "customer_shopping_lists_created_by_profile_id_fkey"
+            columns: ["created_by_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_shopping_lists_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_shopping_lists_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "customer_shopping_lists_owner_profile_id_fkey"
+            columns: ["owner_profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       customers: {
         Row: {
           address: string | null
@@ -9518,6 +9917,55 @@ export type Database = {
           },
         ]
       }
+      product_brands: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          is_active: boolean
+          name: string
+          name_en: string | null
+          organization_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean
+          name: string
+          name_en?: string | null
+          organization_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_active?: boolean
+          name?: string
+          name_en?: string | null
+          organization_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_brands_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_brands_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       product_media: {
         Row: {
           alt_text: string | null
@@ -9599,6 +10047,176 @@ export type Database = {
           },
         ]
       }
+      product_storefront_details: {
+        Row: {
+          carton_unit_name: string | null
+          country_of_origin_code: string | null
+          created_at: string
+          organization_id: string
+          origin_verified_at: string | null
+          origin_verified_by: string | null
+          package_size_unit: string | null
+          package_size_value: number | null
+          packaging_verified_at: string | null
+          packaging_verified_by: string | null
+          product_id: string
+          specifications: NonNullable<Json>
+          specifications_verified_at: string | null
+          specifications_verified_by: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          carton_unit_name?: string | null
+          country_of_origin_code?: string | null
+          created_at?: string
+          organization_id: string
+          origin_verified_at?: string | null
+          origin_verified_by?: string | null
+          package_size_unit?: string | null
+          package_size_value?: number | null
+          packaging_verified_at?: string | null
+          packaging_verified_by?: string | null
+          product_id: string
+          specifications?: NonNullable<Json>
+          specifications_verified_at?: string | null
+          specifications_verified_by?: string | null
+          updated_at?: string
+        }
+        Update: {
+          carton_unit_name?: string | null
+          country_of_origin_code?: string | null
+          created_at?: string
+          organization_id?: string
+          origin_verified_at?: string | null
+          origin_verified_by?: string | null
+          package_size_unit?: string | null
+          package_size_value?: number | null
+          packaging_verified_at?: string | null
+          packaging_verified_by?: string | null
+          product_id?: string
+          specifications?: NonNullable<Json>
+          specifications_verified_at?: string | null
+          specifications_verified_by?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_storefront_details_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_storefront_details_origin_verified_by_fkey"
+            columns: ["origin_verified_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_storefront_details_packaging_verified_by_fkey"
+            columns: ["packaging_verified_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_storefront_details_specifications_verified_by_fkey"
+            columns: ["specifications_verified_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_storefront_details_tenant_product_fk"
+            columns: ["product_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id", "organization_id"]
+          },
+        ]
+      }
+      product_storefront_relations: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          is_published: boolean
+          organization_id: string
+          relation_type: string
+          sort_order: number
+          source_product_id: string
+          target_product_id: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_published?: boolean
+          organization_id: string
+          relation_type: string
+          sort_order?: number
+          source_product_id: string
+          target_product_id: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_published?: boolean
+          organization_id?: string
+          relation_type?: string
+          sort_order?: number
+          source_product_id?: string
+          target_product_id?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_storefront_relations_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_storefront_relations_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_storefront_relations_source_tenant_fk"
+            columns: ["source_product_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "product_storefront_relations_target_tenant_fk"
+            columns: ["target_product_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id", "organization_id"]
+          },
+          {
+            foreignKeyName: "product_storefront_relations_updated_by_fkey"
+            columns: ["updated_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       product_unit_conversions: {
         Row: {
           base_units_per_unit: number
@@ -9649,6 +10267,7 @@ export type Database = {
         Row: {
           barcode: string | null
           base_price: number
+          brand_id: string | null
           category_id: string | null
           cost_price: number | null
           created_at: string
@@ -9679,6 +10298,7 @@ export type Database = {
         Insert: {
           barcode?: string | null
           base_price?: number
+          brand_id?: string | null
           category_id?: string | null
           cost_price?: number | null
           created_at?: string
@@ -9708,6 +10328,7 @@ export type Database = {
         Update: {
           barcode?: string | null
           base_price?: number
+          brand_id?: string | null
           category_id?: string | null
           cost_price?: number | null
           created_at?: string
@@ -9735,6 +10356,13 @@ export type Database = {
           wholesale_price?: number
         }
         Relationships: [
+          {
+            foreignKeyName: "products_brand_organization_fk"
+            columns: ["brand_id", "organization_id"]
+            isOneToOne: false
+            referencedRelation: "product_brands"
+            referencedColumns: ["id", "organization_id"]
+          },
           {
             foreignKeyName: "products_category_id_fkey"
             columns: ["category_id"]
@@ -13262,6 +13890,10 @@ export type Database = {
         }
         Returns: Json
       }
+      apply_customer_shopping_list_run_to_cart: {
+        Args: { p_run_id: string }
+        Returns: Json
+      }
       apply_onyx_inventory_reconciliation: {
         Args: { p_command_id: string; p_idempotency_key: string }
         Returns: Json
@@ -13758,6 +14390,10 @@ export type Database = {
         }
         Returns: Json
       }
+      create_customer_shopping_list_run: {
+        Args: { p_list_id: string }
+        Returns: string
+      }
       create_customer_source_reversal_draft: {
         Args: {
           p_idempotency_key: string
@@ -13997,6 +14633,10 @@ export type Database = {
       customer_respond_to_quote: {
         Args: { p_accept: boolean; p_quote_id: string }
         Returns: undefined
+      }
+      customer_shopping_list_can_access: {
+        Args: { p_list_id: string; p_require_edit?: boolean }
+        Returns: boolean
       }
       defer_decision_outcome: {
         Args: {
@@ -14309,6 +14949,7 @@ export type Database = {
           sort_order: number
           status: string
           unit: string
+          updated_at: string
         }[]
       }
       fetch_staff_finance_data: {
@@ -14401,6 +15042,7 @@ export type Database = {
         Returns: {
           barcode: string | null
           base_price: number
+          brand_id: string | null
           category_id: string | null
           cost_price: number | null
           created_at: string
@@ -14617,6 +15259,10 @@ export type Database = {
           updated_at: string
           visual_key: string
         }[]
+      }
+      get_admin_storefront_product_details: {
+        Args: { p_product_id: string }
+        Returns: Json
       }
       get_admin_storefront_publication_status: {
         Args: Record<PropertyKey, never>
@@ -14852,10 +15498,14 @@ export type Database = {
       get_storefront_catalog_page: {
         Args: {
           p_available_only?: boolean
+          p_brand_id?: string
           p_category_id?: string
           p_page?: number
           p_page_size?: number
+          p_price_displayable_only?: boolean
+          p_product_id?: string
           p_search?: string
+          p_unit?: string
         }
         Returns: Json
       }
@@ -14958,6 +15608,10 @@ export type Database = {
           p_search?: string
           p_status?: string
         }
+        Returns: Json
+      }
+      list_customer_shopping_lists: {
+        Args: Record<PropertyKey, never>
         Returns: Json
       }
       list_inventory_batch_products: {
@@ -15067,6 +15721,10 @@ export type Database = {
         }
         Returns: Json
       }
+      materialize_due_customer_shopping_list_runs: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       moderate_storefront_product_question: {
         Args: {
           p_answer?: string
@@ -15107,6 +15765,10 @@ export type Database = {
           _payment_terms?: string
           _phone: string
         }
+        Returns: Json
+      }
+      post_customer_return_credit_memo_reversal: {
+        Args: { p_credit_memo_id: string }
         Returns: Json
       }
       post_general_journal_entry: {
@@ -15553,6 +16215,10 @@ export type Database = {
         }
         Returns: Json
       }
+      remove_customer_shopping_list_share: {
+        Args: { p_list_id: string; p_member_profile_id: string }
+        Returns: boolean
+      }
       rename_admin_catalog_category: {
         Args: { p_category_id: string; p_name: string }
         Returns: Json
@@ -15698,6 +16364,10 @@ export type Database = {
         }
         Returns: Json
       }
+      review_customer_shopping_list_run: {
+        Args: { p_run_id: string }
+        Returns: Json
+      }
       review_finance_cash_opening_balance: {
         Args: { p_decision: string; p_proposal_id: string; p_reason: string }
         Returns: Json
@@ -15759,6 +16429,10 @@ export type Database = {
         }
         Returns: Json
       }
+      run_due_customer_shopping_list_scheduler: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       run_inventory_reconciliation: {
         Args: { p_snapshot_id: string }
         Returns: Json
@@ -15767,8 +16441,33 @@ export type Database = {
         Args: { p_payload: Json; p_product_id: string }
         Returns: Json
       }
+      save_admin_catalog_product_with_storefront_details: {
+        Args: {
+          p_catalog_payload: Json
+          p_product_id: string
+          p_storefront_details: Json
+        }
+        Returns: Json
+      }
       save_admin_product_with_metadata: {
         Args: { p_payload: Json; p_product_id: string }
+        Returns: Json
+      }
+      save_admin_storefront_product_details: {
+        Args: {
+          p_brand_name?: string
+          p_brand_name_en?: string
+          p_carton_unit_name?: string
+          p_country_of_origin_code?: string
+          p_origin_verified?: boolean
+          p_package_size_unit?: string
+          p_package_size_value?: number
+          p_packaging_verified?: boolean
+          p_product_id: string
+          p_relations?: Json
+          p_specifications?: Json
+          p_specifications_verified?: boolean
+        }
         Returns: Json
       }
       save_customer_address: {
@@ -15797,6 +16496,18 @@ export type Database = {
           p_is_primary: boolean
           p_job_title: string
           p_phone: string
+        }
+        Returns: string
+      }
+      save_customer_shopping_list: {
+        Args: {
+          p_category: string
+          p_is_draft: boolean
+          p_items: Json
+          p_list_id: string
+          p_name: string
+          p_next_run_on: string
+          p_recurrence: string
         }
         Returns: string
       }
@@ -15978,6 +16689,14 @@ export type Database = {
       set_storefront_saved_product: {
         Args: { p_product_id: string; p_saved: boolean }
         Returns: Json
+      }
+      share_customer_shopping_list: {
+        Args: {
+          p_access_level: string
+          p_list_id: string
+          p_member_profile_id: string
+        }
+        Returns: boolean
       }
       simulate_commerce_policy: {
         Args: { p_input: Json; p_simulation_type: string }
